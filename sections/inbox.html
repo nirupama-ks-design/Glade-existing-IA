@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glade — Inbox Screen Map</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+
+<!-- Page header -->
+<div class="page-header">
+  <div class="logo-row">
+    <div class="logo">G</div>
+    <h1 id="page-title">Glade — Inbox Screen Map</h1>
+  </div>
+  <div class="hint">click dropdowns ▾ to expand</div>
+</div>
+
+<div class="screen-outer">
+
+  <!-- NAV -->
+  <div class="zone zone-nav">
+    <div class="zone-header">
+      <div class="zone-tag" style="background:#EEF2FF;color:#4338CA;">Nav</div>
+      <div class="zone-title">Main Nav Bar</div>
+      <div class="zone-desc">Persistent on every page.</div>
+    </div>
+    <div class="zone-body">
+      <a class="nav-item" href="home.html"><span class="nav-icon">🏠</span>Home</a>
+      <div class="nav-item nav-active"><span class="nav-icon">📬</span>Inbox<span class="nav-badge">n</span></div>
+      <a class="nav-item" href="supportchats.html"><span class="nav-icon">💬</span>Support Chats</a>
+      <a class="nav-item" href="workflows.html"><span class="nav-icon">🔀</span>Workflows</a>
+      <a class="nav-item" href="contacts.html"><span class="nav-icon">👥</span>Contacts</a>
+      <a class="nav-item" href="payments.html"><span class="nav-icon">💰</span>Transactions</a>
+      <a class="nav-item" href="bookings.html"><span class="nav-icon">📅</span>Bookings</a>
+      <a class="nav-item" href="workreporting.html"><span class="nav-icon">📊</span>Workflow Reporting</a>
+      <div class="divider"></div>
+      <a class="nav-item" href="youraccount.html"><span class="nav-icon">👤</span>Your Account</a>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="screen-inner two-col-wide">
+
+    <!-- LEFT COL -->
+    <div class="col-left">
+
+      <!-- CONTROLS -->
+      <div class="zone zone-blue">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+          <div class="zone-title">Section Header</div>
+      <div class="zone-desc">Quick actions and view switching for the Workflows section. Contains Initiate Case, Views selector (List / Table / Tasks), and Search &amp; Filter. Initiate Case opens a modal.</div>
+          <div class="zone-desc">Search and filter inbox messages by type.</div>
+        </div>
+        <div class="zone-body">
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('i-dd-filters', this)">
+              <span class="row-icon">🔍</span>
+              <div class="row-text"><div class="row-label">Search & Filter</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="i-dd-filters">
+              <div class="dd-item"><span class="dd-icon">☐</span> Discussion comments</div>
+              <div class="dd-item"><span class="dd-icon">☐</span> Glade Broadcasts</div>
+              <div class="dd-item"><span class="dd-icon">☐</span> Notifications</div>
+              <div class="dd-item"><span class="dd-icon">☐</span> Workflow tasks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow-connector">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+      </div>
+
+      <!-- LIST -->
+      <div class="zone zone-list">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">List</div>
+          <div class="zone-title">Inbox List</div>
+          <div class="zone-desc">All message types in reverse chronological order. Unread items have a blue dot. Click a message to open its detail on the right.</div>
+        </div>
+        <div class="zone-body">
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggleWithDetail('i-dd-list-discussion', this, 'i-detail-discussion')">
+              <span class="row-icon">💬</span>
+              <div class="row-text"><div class="row-label">Discussion comment</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="i-dd-list-discussion">
+              <div class="dd-item"><span class="dd-icon">🔵</span> Read / Unread status</div>
+              <div class="dd-item"><span class="dd-icon">📌</span> Header text</div>
+              <div class="dd-item"><span class="dd-icon">📝</span> Description text</div>
+              <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+              <div class="dd-item"><span class="dd-icon">🕐</span> Timestamp</div>
+              <div class="dd-item dd-destructive"><span class="dd-icon">✕</span> Dismiss message</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggleWithDetail('i-dd-list-notification', this, 'i-detail-notification')">
+              <span class="row-icon">🔔</span>
+              <div class="row-text"><div class="row-label">Notification</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="i-dd-list-notification">
+              <div class="dd-item"><span class="dd-icon">🔵</span> Read / Unread status</div>
+              <div class="dd-item"><span class="dd-icon">📌</span> Header text</div>
+              <div class="dd-item"><span class="dd-icon">📝</span> Description text</div>
+              <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+              <div class="dd-item"><span class="dd-icon">🕐</span> Timestamp</div>
+              <div class="dd-item dd-destructive"><span class="dd-icon">✕</span> Dismiss message</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggleWithDetail('i-dd-list-broadcast', this, 'i-detail-broadcast')">
+              <span class="row-icon">📢</span>
+              <div class="row-text"><div class="row-label">Glade Broadcast</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="i-dd-list-broadcast">
+              <div class="dd-item"><span class="dd-icon">🔵</span> Read / Unread status</div>
+              <div class="dd-item"><span class="dd-icon">📌</span> Header text</div>
+              <div class="dd-item"><span class="dd-icon">📝</span> Description text</div>
+              <div class="dd-item"><span class="dd-icon">🟢</span> Glade icon</div>
+              <div class="dd-item"><span class="dd-icon">🕐</span> Timestamp</div>
+              <div class="dd-item dd-destructive"><span class="dd-icon">✕</span> Dismiss message</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggleWithDetail('i-dd-list-task', this, 'i-detail-task')">
+              <span class="row-icon">✅</span>
+              <div class="row-text"><div class="row-label">Workflow task</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="i-dd-list-task">
+              <div class="dd-item"><span class="dd-icon">🔵</span> Read / Unread status</div>
+              <div class="dd-item"><span class="dd-icon">📌</span> Header text</div>
+              <div class="dd-item"><span class="dd-icon">📝</span> Description text</div>
+              <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+              <div class="dd-item"><span class="dd-icon">🕐</span> Timestamp</div>
+              <div class="dd-item dd-destructive"><span class="dd-icon">✕</span> Dismiss message</div>
+            </div>
+          </div>
+
+          <div style="font-size:11px;color:#aaa;padding:4px 2px;">Pagination controls</div>
+        </div>
+      </div>
+
+    </div><!-- /col-left -->
+
+    <!-- RIGHT COL: Detail -->
+    <div class="col-stack">
+      <div class="zone zone-detail">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Detail</div>
+          <div class="zone-title">Message Detail</div>
+          <div class="zone-desc">Opens on the right when a message is selected. Content varies by message type.</div>
+        </div>
+        <div class="zone-body">
+
+          <!-- Discussion -->
+          <div class="sub-section" id="i-detail-discussion" style="display:none;">
+            <div class="sub-section-header">💬 Discussion Comment — opens contact's Workflow page</div>
+            <div class="sub-section-body">
+              <div class="row"><span class="row-icon">📍</span><div class="row-text"><div class="row-label">Workflow breadcrumb trail</div><div class="row-sublabel">e.g. Initial Phone Consultation → Chapter 13 Retainer → Chapter 13 Bankruptcy with Filing</div></div></div>
+              <div class="row"><span class="row-icon">👤</span><div class="row-text"><div class="row-label">Contact name + Workflow type + Version</div></div></div>
+              <div class="row"><span class="row-icon">⚡</span><div class="row-text"><div class="row-label">Quick action buttons</div><div class="row-sublabel">Current stage · Next follow-up · Assign team member · Assign attorney · Initiated by</div></div></div>
+              <div class="row"><span class="row-icon">🧾</span><div class="row-text"><div class="row-label">Case Invoices summary</div><div class="row-sublabel">Count + Total remaining balance</div></div></div>
+              <div class="row"><span class="row-icon">✅</span><div class="row-text"><div class="row-label">Active workflow step group</div><div class="row-sublabel">Tasks to complete before moving on, with individual task rows</div></div></div>
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggle('i-dd-disc-panel', this)">
+                  <span class="row-icon">💬</span>
+                  <div class="row-text"><div class="row-label">Discussion panel (right side)</div></div>
+                  <span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="i-dd-disc-panel">
+                  <div class="dd-item"><span class="dd-icon">💬</span> Discussion tab (active)</div>
+                  <div class="dd-item"><span class="dd-icon">👥</span> Assignees tab</div>
+                  <div class="dd-item"><span class="dd-icon">📁</span> Documents tab</div>
+                  <div class="dd-item"><span class="dd-icon">📝</span> Notes tab</div>
+                  <div class="dd-item"><span class="dd-icon">⚙️</span> Settings tab</div>
+                  <div class="dd-item"><span class="dd-icon">✉️</span> Message input (Type your message)</div>
+                </div>
+              </div>
+              <div class="note-label">Unread discussion messages have a light blue background. After opening, state resets to white.</div>
+            </div>
+          </div>
+
+          <!-- Notification -->
+          <div class="sub-section" id="i-detail-notification" style="display:none;">
+            <div class="sub-section-header">🔔 Notification — opens contact's Workflow page</div>
+            <div class="sub-section-body">
+              <div class="row"><span class="row-icon">📍</span><div class="row-text"><div class="row-label">Workflow breadcrumb trail</div></div></div>
+              <div class="row"><span class="row-icon">👤</span><div class="row-text"><div class="row-label">Contact name + Workflow type + Version + Case number</div></div></div>
+              <div class="row"><span class="row-icon">⚡</span><div class="row-text"><div class="row-label">Quick action buttons</div><div class="row-sublabel">Case Filed · Show all follow-ups · Assignees · Attorney · Initiated by</div></div></div>
+              <div class="row"><span class="row-icon">🧾</span><div class="row-text"><div class="row-label">Case Invoices summary</div></div></div>
+              <div class="row"><span class="row-icon">✅</span><div class="row-text"><div class="row-label">Active workflow step group</div></div></div>
+              <div class="note-label">Landing page is the general workflow view — not anchored to a specific step.</div>
+            </div>
+          </div>
+
+          <!-- Broadcast -->
+          <div class="sub-section" id="i-detail-broadcast" style="display:none;">
+            <div class="sub-section-header">📢 Glade Broadcast — standalone announcement, no contact context</div>
+            <div class="sub-section-body">
+              <div class="row"><span class="row-icon">🗓</span><div class="row-text"><div class="row-label">Sender: Glade · Date and time</div></div></div>
+              <div class="row"><span class="row-icon">📰</span><div class="row-text"><div class="row-label">Announcement title (large heading)</div></div></div>
+              <div class="row"><span class="row-icon">📝</span><div class="row-text"><div class="row-label">Rich text body</div><div class="row-sublabel">Description of the feature or update</div></div></div>
+              <div class="row"><span class="row-icon">🎥</span><div class="row-text"><div class="row-label">Embedded Loom video (optional)</div><div class="row-sublabel">Walkthrough of the new feature</div></div></div>
+              <div class="note-label">Does not navigate to a contact or workflow. Self-contained.</div>
+            </div>
+          </div>
+
+          <!-- Workflow Task -->
+          <div class="sub-section" id="i-detail-task" style="display:none;">
+            <div class="sub-section-header">✅ Workflow Task — opens a task page associated with the workflow</div>
+            <div class="sub-section-body">
+              <div class="note-label" style="margin-bottom:4px;">Each task type has a distinct page layout. Two structural patterns exist across all types.</div>
+
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggle('i-dd-task-doc', this)">
+                  <span class="row-icon">📤</span><div class="row-text"><div class="row-label">Document Upload Request</div></div><span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="i-dd-task-doc">
+                  <div class="dd-item"><span class="dd-icon">📋</span> Task title + Last activity timestamp</div>
+                  <div class="dd-item"><span class="dd-icon">👤</span> Contact chip + Type chip</div>
+                  <div class="dd-item"><span class="dd-icon">➕</span> Add an item (button)</div>
+                  <div class="dd-item"><span class="dd-icon">⬇️</span> Download PDF (button)</div>
+                  <div class="dd-item"><span class="dd-icon">📂</span> Outstanding items list — each with Required label, Upload button, ••• menu</div>
+                  <div class="dd-item"><span class="dd-icon">✅</span> Uploaded items — each with AI approval status, file name, Open + Delete actions</div>
+                  <div class="dd-item"><span class="dd-icon">💬</span> Discussion panel (right) — message thread + input</div>
+                </div>
+              </div>
+
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggle('i-dd-task-pay', this)">
+                  <span class="row-icon">💰</span><div class="row-text"><div class="row-label">Pay Organiser</div></div><span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="i-dd-task-pay">
+                  <div class="dd-item"><span class="dd-icon">📋</span> Task title + Last activity timestamp</div>
+                  <div class="dd-item"><span class="dd-icon">👤</span> Contact chip + Type chip</div>
+                  <div class="dd-item"><span class="dd-icon">✅</span> Mark document request as completed (button)</div>
+                  <div class="dd-item"><span class="dd-icon">➕</span> Add Income Source (button)</div>
+                  <div class="dd-item"><span class="dd-icon">⬇️</span> Download PDF (button)</div>
+                  <div class="dd-item"><span class="dd-icon">⊞</span> Table view (button)</div>
+                  <div class="dd-item"><span class="dd-icon">🤖</span> AI banner — "Run Rename Documents Agent" (conditional, when all docs submitted)</div>
+                  <div class="dd-item"><span class="dd-icon">📂</span> Income Sources list — each with monthly amount, Upload button, required label</div>
+                  <div class="dd-item"><span class="dd-icon">✅</span> Uploaded items — with Needs Review / Approved by Glade AI status, Download</div>
+                  <div class="dd-item"><span class="dd-icon">💬</span> Discussion panel (right) — message thread + input</div>
+                </div>
+              </div>
+
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggle('i-dd-task-form', this)">
+                  <span class="row-icon">📝</span><div class="row-text"><div class="row-label">Form Request Template</div></div><span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="i-dd-task-form">
+                  <div class="dd-item"><span class="dd-icon">🔙</span> Go back to workflow (link)</div>
+                  <div class="dd-item"><span class="dd-icon">📋</span> Form title + Version number</div>
+                  <div class="dd-item"><span class="dd-icon">👤</span> Contact chip + Type chip</div>
+                  <div class="dd-item"><span class="dd-icon">✅</span> Submit Questionnaire (button)</div>
+                  <div class="dd-item"><span class="dd-icon">🔀</span> Show External Data toggle</div>
+                  <div class="dd-item"><span class="dd-icon">🗂</span> Source Data dropdown (right)</div>
+                  <div class="dd-item"><span class="dd-icon">🗃</span> Section tabs — Personal Information, Statement of Financial Affairs, Dependents, Monthly Expenses, Property, Debts & Liabilities, Leases, Judgments, Domestic Support, Co-debtors, Additional Info</div>
+                  <div class="dd-item"><span class="dd-icon">📄</span> Form fields per section — structured input fields</div>
+                </div>
+              </div>
+
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggle('i-dd-task-sign', this)">
+                  <span class="row-icon">✍️</span><div class="row-text"><div class="row-label">E-Signature Request</div></div><span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="i-dd-task-sign">
+                  <div class="dd-item"><span class="dd-icon">📋</span> Document title (e.g. Chapter 7 Bankruptcy Terms & Conditions)</div>
+                  <div class="dd-item"><span class="dd-icon">👤</span> Contact chip + Type chip</div>
+                  <div class="dd-item"><span class="dd-icon">✍️</span> Agree and Sign (button — top + bottom)</div>
+                  <div class="dd-item"><span class="dd-icon">✏️</span> Edit Details (button)</div>
+                  <div class="dd-item"><span class="dd-icon">📄</span> Legal document body — rich text with fee details, terms, signature fields</div>
+                  <div class="dd-item"><span class="dd-icon">🖊</span> Signature fields — By, Name, Date (client + law firm)</div>
+                </div>
+              </div>
+
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggle('i-dd-task-credit', this)">
+                  <span class="row-icon">📈</span><div class="row-text"><div class="row-label">Credit Report Pull Request</div></div><span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="i-dd-task-credit">
+                  <div class="dd-item"><span class="dd-icon">📋</span> "Credit Report" title + Main debtor chip</div>
+                  <div class="dd-item"><span class="dd-icon">🗂</span> Tabs — Credit Report · Previous Bankruptcies · Property Data</div>
+                  <div class="dd-item"><span class="dd-icon">📄</span> Embedded PDF viewer — powered by Equifax (Three Bureau Credit Report)</div>
+                  <div class="dd-item"><span class="dd-icon">⬇️</span> Download (button)</div>
+                  <div class="dd-item"><span class="dd-icon">📊</span> View Extracted Data panel (right side, collapsible)</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div id="i-detail-empty" class="note-label" style="padding:16px;text-align:center;">← Select a message type from the list to see its detail view</div>
+
+        </div>
+      </div>
+    </div><!-- /right col -->
+
+  </div><!-- /screen-inner -->
+</div><!-- /screen-outer -->
+
+<script src="../shared/overlays.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  const inboxDetailPanels = ['i-detail-discussion', 'i-detail-notification', 'i-detail-broadcast', 'i-detail-task'];
+  function toggleWithDetail(dropdownId, rowEl, detailId) {
+    toggleDetail(dropdownId, rowEl, detailId, inboxDetailPanels, 'i-detail-empty');
+  }
+</script>
+</body>
+</html>

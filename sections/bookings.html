@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glade — Bookings Screen Map</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+
+<!-- Page header -->
+<div class="page-header">
+  <div class="logo-row">
+    <div class="logo">G</div>
+    <h1 id="page-title">Glade — Bookings Screen Map</h1>
+  </div>
+  <div class="hint">click dropdowns ▾ to expand</div>
+</div>
+
+<div class="screen-outer">
+
+  <!-- NAV -->
+  <div class="zone zone-nav">
+    <div class="zone-header">
+      <div class="zone-tag" style="background:#EEF2FF;color:#4338CA;">Nav</div>
+      <div class="zone-title">Main Nav Bar</div>
+      <div class="zone-desc">Persistent on every page.</div>
+    </div>
+    <div class="zone-body">
+      <a class="nav-item" href="home.html"><span class="nav-icon">🏠</span>Home</a>
+      <a class="nav-item" href="inbox.html"><span class="nav-icon">📬</span>Inbox<span class="nav-badge">n</span></a>
+      <a class="nav-item" href="supportchats.html"><span class="nav-icon">💬</span>Support Chats</a>
+      <a class="nav-item" href="workflows.html"><span class="nav-icon">🔀</span>Workflows</a>
+      <a class="nav-item" href="contacts.html"><span class="nav-icon">👥</span>Contacts</a>
+      <a class="nav-item" href="payments.html"><span class="nav-icon">💰</span>Transactions</a>
+      <div class="nav-item nav-active"><span class="nav-icon">📅</span>Bookings</div>
+      <a class="nav-item" href="workreporting.html"><span class="nav-icon">📊</span>Workflow Reporting</a>
+      <div class="divider"></div>
+      <a class="nav-item" href="youraccount.html"><span class="nav-icon">👤</span>Your Account</a>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="screen-inner two-col-wide">
+
+    <!-- LEFT COL -->
+    <div class="col-left">
+
+      <!-- CONTROLS -->
+      <div class="zone zone-blue">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+          <div class="zone-title">Section Header</div>
+          <div class="zone-desc">Initiate bookings and filter the list.</div>
+        </div>
+        <div class="zone-body">
+
+          <!-- Initiate Booking -->
+          <div class="dd-item dd-button-primary dd-item-spaced" style="cursor:pointer;">
+            <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">📅</span> Initiate Booking</span>
+            <span style="font-size:9px;font-weight:700;color:#aaa;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:4px;padding:2px 5px;flex-shrink:0;">B</span>
+          </div>
+
+          <!-- Search & Filter -->
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('bk-search-filter',this)">
+              <span class="row-icon">🔍</span>
+              <div class="row-text"><div class="row-label">Search &amp; Filter by: Type</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="bk-search-filter">
+              <div class="dd-item" style="color:#999;font-style:italic;">Filter…</div>
+              <div class="dd-item"><span class="dd-icon">☐</span> Select All</div>
+              <div style="height:1px;background:#F0EDE8;margin:2px 0;"></div>
+
+              <!-- Time filter group -->
+              <div style="font-size:9px;font-weight:700;color:#aaa;padding:4px 4px 2px;letter-spacing:0.5px;">TIME</div>
+              <div class="dd-item"><span class="dd-icon">○</span> All</div>
+              <div class="dd-item"><span class="dd-icon">○</span> Past</div>
+              <div class="dd-item" style="background:#EEF2FF;border-radius:6px;border:1px solid #C7D2FE;"><span class="dd-icon" style="color:#6366F1;">●</span> Upcoming <span style="font-size:10px;color:#6366F1;margin-left:4px;">selected</span></div>
+
+              <div style="height:1px;background:#F0EDE8;margin:2px 0;"></div>
+
+              <!-- Team member filter group -->
+              <div style="font-size:9px;font-weight:700;color:#aaa;padding:4px 4px 2px;letter-spacing:0.5px;">TEAM MEMBER</div>
+              <div class="dd-item" style="color:#999;font-style:italic;">Filter…</div>
+              <div class="dd-item" style="background:#EEF2FF;border-radius:6px;border:1px solid #C7D2FE;"><span class="dd-icon" style="color:#6366F1;">●</span> All <span style="font-size:10px;color:#6366F1;margin-left:4px;">selected</span></div>
+              <div class="dd-item"><span class="dd-icon">○</span> Team member name</div>
+              <div class="dd-item"><span class="dd-icon">○</span> Team member name</div>
+              <div class="dd-item"><span class="dd-icon">○</span> Team member name</div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow-connector">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+      </div>
+
+      <!-- LIST -->
+      <div class="zone zone-list" style="margin-top:0;">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">List</div>
+          <div class="zone-title">Booking List</div>
+        </div>
+        <div class="zone-body">
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggleWithDetail('bk-list-item',this,'bk-detail')">
+              <span class="row-icon">📋</span>
+              <div class="row-text"><div class="row-label">Booking row</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel show" id="bk-list-item">
+              <div class="dd-item"><span class="dd-icon">🕐</span> Date, time, timezone</div>
+              <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+              <div class="dd-item"><span class="dd-icon">👥</span> with [Team member]</div>
+            </div>
+          </div>
+          <div class="note-label" style="padding-top:4px;">Pagination controls below list.</div>
+        </div>
+      </div>
+
+    </div><!-- /col-left -->
+
+    <!-- RIGHT COL: stacked contact header + detail panel -->
+    <div style="display:flex;flex-direction:column;flex:1;gap:12px;min-width:0;">
+
+    <!-- CONTACT HEADER ZONE -->
+    <div class="zone zone-detail">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Detail</div>
+        <div class="zone-title">Contact Header</div>
+        <div class="zone-desc">Shown at the top of the detail view.</div>
+      </div>
+      <div class="zone-body">
+        <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+        <div class="dd-item"><span class="dd-icon">👥</span> with [Team member] · Created n days ago</div>
+        <div class="dropdown-wrap">
+          <div class="dd-item has-dropdown" onclick="toggle('bk-actions',this)">
+            <span><span class="dd-icon">⋯</span> Actions menu</span>
+            <span class="chevron" style="font-size:10px;">▾</span>
+          </div>
+          <div class="dropdown-panel" id="bk-actions">
+            <div class="dd-item"><span class="dd-icon">📅</span> Reschedule</div>
+            <div class="dd-item" style="color:#DC2626;"><span class="dd-icon">🗑</span> Cancel booking</div>
+          </div>
+        </div>
+        <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">🔀</span> Open Workflow</div>
+        <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">👤</span> Open Client's Profile</div>
+      </div>
+    </div>
+
+    <!-- DETAIL PANEL -->
+    <div class="zone zone-detail" id="bk-detail">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Detail</div>
+        <div class="zone-title">Booking Detail</div>
+        <div class="zone-desc">Opens when a booking list item is selected.</div>
+      </div>
+      <div class="zone-body">
+
+        <!-- Date / Duration -->
+        <div class="sub-section">
+          <div class="sub-section-header">Booking Info</div>
+          <div class="sub-section-body">
+            <div class="dd-item"><span class="dd-icon">📅</span> Date and time</div>
+            <div class="dd-item"><span class="dd-icon">⏱</span> Duration</div>
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="sub-section">
+          <div class="sub-section-header">Contact Information</div>
+          <div class="sub-section-body">
+            <div class="dd-item"><span class="dd-icon">📧</span> Email <span style="margin-left:auto;color:#3B82F6;font-size:13px;">⎘</span></div>
+            <div class="dd-item"><span class="dd-icon">📞</span> Contact Phone number <span style="margin-left:auto;color:#3B82F6;font-size:13px;">⎘</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /detail -->
+
+    </div><!-- /right-col -->
+
+  </div><!-- /screen-inner -->
+</div><!-- /screen-outer -->
+
+<script src="../shared/overlays.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  // Local toggleWithDetail for bookings (no group panels to hide)
+  function toggleWithDetail(dropdownId, rowEl, detailId) {
+    toggleDetail(dropdownId, rowEl, detailId, [], null);
+  }
+</script>
+</body>
+</html>

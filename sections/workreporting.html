@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glade — Workflow Reports Screen Map</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+
+<!-- Page header -->
+<div class="page-header">
+  <div class="logo-row">
+    <div class="logo">G</div>
+    <h1 id="page-title">Glade — Workflow Reports Screen Map</h1>
+  </div>
+  <div class="hint">click dropdowns ▾ to expand</div>
+</div>
+
+<div id="section-workreporting" class="screen-outer">
+
+  <!-- NAV -->
+  <div class="zone zone-nav">
+    <div class="zone-header">
+      <div class="zone-tag" style="background:#EEF2FF;color:#4338CA;">Nav</div>
+      <div class="zone-title">Main Nav Bar</div>
+      <div class="zone-desc">Persistent on every page.</div>
+    </div>
+    <div class="zone-body">
+      <a class="nav-item" href="home.html"><span class="nav-icon">🏠</span>Home</a>
+      <a class="nav-item" href="inbox.html"><span class="nav-icon">📬</span>Inbox<span class="nav-badge">n</span></a>
+      <a class="nav-item" href="supportchats.html"><span class="nav-icon">💬</span>Support Chats</a>
+      <a class="nav-item" href="workflows.html"><span class="nav-icon">🔀</span>Workflows</a>
+      <a class="nav-item" href="contacts.html"><span class="nav-icon">👥</span>Contacts</a>
+      <a class="nav-item" href="payments.html"><span class="nav-icon">💰</span>Transactions</a>
+      <a class="nav-item" href="bookings.html"><span class="nav-icon">📅</span>Bookings</a>
+      <div class="nav-item nav-active"><span class="nav-icon">📊</span>Workflow Reporting</div>
+      <div class="divider"></div>
+      <a class="nav-item" href="youraccount.html"><span class="nav-icon">👤</span>Your Account</a>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="screen-inner two-col-wide">
+
+    <!-- LEFT COL: Sub-nav -->
+    <div class="col-left">
+      <div class="zone zone-blue" style="min-width:0;">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+          <div class="zone-title">Workflow Reports
+            <span style="font-size:9px;font-weight:700;background:#DBEAFE;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:4px;padding:2px 5px;margin-left:6px;vertical-align:middle;">BETA</span>
+          </div>
+          <div class="zone-desc">Secondary navigation selecting which report to view.</div>
+        </div>
+        <div class="zone-body">
+          <div class="row clickable row-active" onclick="toggleWRPanel('wr-court-notices',this)" id="wr-nav-court-notices">
+            <span class="row-icon">🏛</span>
+            <div class="row-text"><div class="row-label">Court Notices</div></div>
+            <span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span>
+          </div>
+          <div class="row clickable" onclick="toggleWRPanel('wr-paralegal',this)" id="wr-nav-paralegal">
+            <span class="row-icon">👤</span>
+            <div class="row-text"><div class="row-label">Paralegal</div></div>
+            <span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span>
+          </div>
+          <div class="row clickable" onclick="toggleWRPanel('wr-intake',this)" id="wr-nav-intake">
+            <span class="row-icon">→</span>
+            <div class="row-text"><div class="row-label">Intake Status</div></div>
+            <span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span>
+          </div>
+          <div class="row clickable" onclick="toggleWRPanel('wr-documents',this)" id="wr-nav-documents">
+            <span class="row-icon">📄</span>
+            <div class="row-text"><div class="row-label">Documents</div></div>
+            <span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span>
+          </div>
+          <div class="row clickable" onclick="toggleWRPanel('wr-calendar',this)" id="wr-nav-calendar">
+            <span class="row-icon">⚖️</span>
+            <div class="row-text"><div class="row-label">Court Calendar</div></div>
+            <span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span>
+          </div>
+          <div class="row clickable" onclick="toggleWRPanel('wr-taskefficiency',this)" id="wr-nav-taskefficiency">
+            <span class="row-icon">⚡</span>
+            <div class="row-text"><div class="row-label">Task Efficiency</div></div>
+            <span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span>
+          </div>
+        </div>
+      </div>
+    </div><!-- /col-left -->
+
+    <!-- RIGHT COL: Report panels (only one visible at a time) -->
+    <div class="col-right" style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+
+      <!-- ── COURT NOTICES ── -->
+      <div id="wr-court-notices" class="wr-panel" style="display:flex;flex-direction:column;gap:16px;">
+
+        <div class="zone zone-blue">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+            <div class="zone-title">Court Notices</div>
+      <div class="zone-desc">Date range, search, and CSV export for PACER court notices. Clicking a subject row opens the full email content modal; clicking a document filename opens the PDF viewer modal.</div>
+          </div>
+          <div class="zone-body">
+            <div class="dd-item dd-button-primary dd-item-spaced" style="cursor:pointer;">
+              <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">⬇️</span> Download as CSV</span>
+            </div>
+            <div class="dd-item"><span class="dd-icon">📅</span> Start date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker · NA default</span></div>
+            <div class="dd-item"><span class="dd-icon">📅</span> End date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker · NA default</span></div>
+            <div class="dd-item"><span class="dd-icon">🔍</span> Search <span style="font-size:10px;color:#aaa;margin-left:4px;">text input</span></div>
+
+            <!-- Filter: Workflow Type -->
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cn-filter-wf',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Workflow Type</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cn-filter-wf">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Workflow type option</div>
+              </div>
+            </div>
+
+            <!-- Filter: Notice Type -->
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cn-filter-nt',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Notice Type</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cn-filter-nt">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Notice type option</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zone zone-list" style="margin-top:8px;min-width:0;">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">Table</div>
+            <div class="zone-title">Court Notices</div>
+          </div>
+          <div class="zone-body" style="padding:8px;min-width:0;">
+            <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+              <table class="mini-table" style="min-width:1100px;">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Client</th>
+                    <th>Workflow</th>
+                    <th>Case #</th>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>Documents</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="white-space:nowrap;">Date and time</td>
+                    <td><a href="contacts.html" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">Client name</a></td>
+                    <td><a href="workflows.html" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">Workflow name</a></td>
+                    <td>
+                      <div style="display:flex;flex-direction:column;gap:2px;">
+                        <span>Case ID</span>
+                        <span style="font-size:11px;color:#9CA3AF;">Short ID</span>
+                      </div>
+                    </td>
+                    <td><a href="#" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;" onclick="openFullEmailModal()">Subject line</a></td>
+                    <td>Notice type</td>
+                    <td><a href="#" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;" onclick="openPdfViewerModal()">filename.pdf</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:11px;color:#9CA3AF;padding:6px 2px 2px;">Pagination controls</div>
+          </div>
+        </div>
+
+      </div><!-- /wr-court-notices -->
+
+
+      <!-- ── PARALEGAL ── -->
+      <div id="wr-paralegal" class="wr-panel" style="display:none;flex-direction:column;gap:16px;">
+
+        <div class="zone zone-blue">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+            <div class="zone-title">Paralegal Report</div>
+      <div class="zone-desc">Filters for the Paralegal performance report: date range, paralegal selector, and status filter.</div>
+          </div>
+          <div class="zone-body">
+            <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">⬇️</span> Download as CSV</div>
+            <div class="dd-item"><span class="dd-icon">📅</span> Start date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker</span></div>
+            <div class="dd-item"><span class="dd-icon">📅</span> End date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker</span></div>
+          </div>
+        </div>
+
+        <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:10px;padding:4px 8px 8px;margin-top:0;">
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('wr-para-row',this)">
+              <span class="row-icon">📋</span>
+              <div class="row-text"><div class="row-label">Paralegal row</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel show" id="wr-para-row" data-open="true">
+              <div style="font-size:9px;font-weight:700;color:#aaa;padding:4px 4px 2px;letter-spacing:0.5px;">IDENTITY</div>
+              <div class="dd-item"><span class="dd-icon">👤</span> Paralegal name</div>
+              <div style="font-size:9px;font-weight:700;color:#aaa;padding:4px 4px 2px;letter-spacing:0.5px;">CASE SUMMARY COLS</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Cases in Preparation</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Cases Filed</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> File Rate</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Dropped Cases</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Paused Cases</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Archived Cases</div>
+              <div style="font-size:9px;font-weight:700;color:#aaa;padding:4px 4px 2px;letter-spacing:0.5px;">WORKFLOW STAGE COLS</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Data Collection</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Processing</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Completed</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Archived</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Docs Stage</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Retainer Signed</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Appointment Set</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Prepare Petition</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Discharged</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Working</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Retainer Sent</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Case Filed</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> No Show</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Turn Down</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Retained</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Triage</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Document Collection</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Credit Report</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Questionnaire Collection</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Final Review</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Ready to File</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Signed &amp; Paid</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Post-Filing</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Retaining</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Bankruptcy Forms</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /wr-paralegal -->
+
+
+      <!-- ── INTAKE STATUS ── -->
+      <div id="wr-intake" class="wr-panel" style="display:none;flex-direction:column;gap:16px;">
+
+        <div class="zone zone-blue">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+            <div class="zone-title">Intake Status Report</div>
+      <div class="zone-desc">Filters for the Intake Status report: date range, workflow type, and status filter.</div>
+          </div>
+          <div class="zone-body">
+            <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">⬇️</span> Download as CSV</div>
+            <div class="dd-item"><span class="dd-icon">📅</span> Start date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker</span></div>
+            <div class="dd-item"><span class="dd-icon">📅</span> End date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker</span></div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-is-filter-ws',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Workflow Status</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-is-filter-ws">
+                <div class="dd-item"><span class="dd-icon">○</span> All statuses</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Status option</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-is-filter-para',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Paralegal</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-is-filter-para">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Paralegal name</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-is-filter-init',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Initiated By</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-is-filter-init">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Team member name</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zone zone-list" style="margin-top:8px;min-width:0;">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">Table</div>
+            <div class="zone-title">Intake Status</div>
+          </div>
+          <div class="zone-body" style="padding:8px;min-width:0;">
+            <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+              <table class="mini-table" style="min-width:1400px;">
+                <thead>
+                  <tr>
+                    <th>Workflow</th>
+                    <th>Created Date</th>
+                    <th>Client</th>
+                    <th>Email</th>
+                    <th>Lead Client Advocate</th>
+                    <th>Consultation Date</th>
+                    <th>Workflow Status</th>
+                    <th>Recommended Case Type</th>
+                    <th>Paralegal</th>
+                    <th>Initiated By</th>
+                    <th>Last Activity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><a href="workflows.html" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">Workflow name</a></td>
+                    <td style="white-space:nowrap;">Date and time</td>
+                    <td><a href="contacts.html" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">Client name</a></td>
+                    <td style="font-size:11px;color:#9CA3AF;">email@example.com</td>
+                    <td>
+                      <a href="#" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+                        <span style="width:20px;height:20px;border-radius:50%;background:#E5E7EB;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#6B7280;">A</span>
+                        Name
+                      </a>
+                    </td>
+                    <td style="white-space:nowrap;">Date and time</td>
+                    <td>Workflow status</td>
+                    <td><a href="#" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">Workflow name</a></td>
+                    <td>Name</td>
+                    <td>Name</td>
+                    <td style="white-space:nowrap;">Date and time</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:11px;color:#9CA3AF;padding:6px 2px 2px;">Pagination controls</div>
+          </div>
+        </div>
+      </div><!-- /wr-intake -->
+
+
+      <!-- ── DOCUMENTS ── -->
+      <div id="wr-documents" class="wr-panel" style="display:none;flex-direction:column;gap:16px;">
+
+        <div class="zone zone-blue">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+            <div class="zone-title">Documents Report</div>
+      <div class="zone-desc">Filters for the Documents report: date range and document type.</div>
+          </div>
+          <div class="zone-body">
+            <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">⬇️</span> Download as CSV</div>
+            <div class="dd-item"><span class="dd-icon">📅</span> Start date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker</span></div>
+            <div class="dd-item"><span class="dd-icon">📅</span> End date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker</span></div>
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-doc-filter-tm',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Team Members</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-doc-filter-tm">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Team member name</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zone zone-detail">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Detail</div>
+            <div class="zone-title">Documents Report — Charts &amp; Metrics</div>
+            <div class="zone-desc">Data visualisation zone for the Documents report. Contains charts and summary metrics rendered from the filtered dataset.</div>
+          </div>
+          <div class="zone-body">
+
+            <!-- Key Metrics -->
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-doc-metrics',this)">
+                <span class="row-icon">📊</span>
+                <div class="row-text"><div class="row-label">Key Metrics</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-doc-metrics">
+                <div class="dd-item"><span class="dd-icon">🔢</span> Cases Assigned <span style="font-size:10px;color:#aaa;margin-left:4px;">large number</span></div>
+                <div class="dd-item"><span class="dd-icon">🔢</span> Incoming Cases <span style="font-size:10px;color:#aaa;margin-left:4px;">large number</span></div>
+              </div>
+            </div>
+
+            <!-- Document Checklists Reviewed chart -->
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-doc-checklist',this)">
+                <span class="row-icon">📊</span>
+                <div class="row-text"><div class="row-label">Document Checklists Reviewed</div><div class="row-sublabel">Horizontal bar chart · one bar per team member</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-doc-checklist">
+                <div class="dd-item"><span class="dd-icon">👤</span> Team member name <span style="font-size:10px;color:#aaa;margin-left:4px;">y-axis label</span></div>
+                <div class="dd-item"><span class="dd-icon">📊</span> Bar <span style="font-size:10px;color:#aaa;margin-left:4px;">proportional width · count badge at end</span></div>
+              </div>
+            </div>
+
+            <!-- New Workflow Assigned chart -->
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-doc-newwf',this)">
+                <span class="row-icon">📊</span>
+                <div class="row-text"><div class="row-label">New Workflow Assigned</div><div class="row-sublabel">Horizontal bar chart · one bar per team member</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-doc-newwf">
+                <div class="dd-item"><span class="dd-icon">👤</span> Team member name <span style="font-size:10px;color:#aaa;margin-left:4px;">y-axis label</span></div>
+                <div class="dd-item"><span class="dd-icon">📊</span> Bar <span style="font-size:10px;color:#aaa;margin-left:4px;">proportional width · count badge at end</span></div>
+              </div>
+            </div>
+
+            <!-- Clients Served donut -->
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-doc-donut',this)">
+                <span class="row-icon">🍩</span>
+                <div class="row-text"><div class="row-label">Clients Served</div><div class="row-sublabel">Donut chart · one segment per team member</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-doc-donut">
+                <div class="dd-item"><span class="dd-icon">🎨</span> Colored segment per team member</div>
+                <div class="dd-item"><span class="dd-icon">📋</span> Legend <span style="font-size:10px;color:#aaa;margin-left:4px;">color swatch + name · multi-column grid</span></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div><!-- /wr-documents -->
+
+
+      <!-- ── COURT CALENDAR ── -->
+      <div id="wr-calendar" class="wr-panel" style="display:none;flex-direction:column;gap:16px;">
+
+        <div class="zone zone-blue">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+            <div class="zone-title">Court Calendar</div>
+      <div class="zone-desc">Date range and team member filter for the Court Calendar view.</div>
+          </div>
+          <div class="zone-body">
+            <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">⬇️</span> Download as CSV</div>
+            <div class="dd-item"><span class="dd-icon">📅</span> Start date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker</span></div>
+            <div class="dd-item"><span class="dd-icon">📅</span> End date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker · NA default</span></div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cal-f1',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Hearing Type</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cal-f1">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> 341(a) meeting</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Hearing type option</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cal-f2',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Attorney</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cal-f2">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Attorney name</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cal-f3',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Judge</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cal-f3">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Judge name</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cal-f4',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Trustee</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cal-f4">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Trustee name</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cal-f5',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Client</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cal-f5">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Client name</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cal-f6',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Case Number</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cal-f6">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Case number</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cal-f7',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Location</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cal-f7">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Location option</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-cal-f8',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Room</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-cal-f8">
+                <div class="dd-item"><span class="dd-icon">○</span> All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Room number / name</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zone zone-list" style="margin-top:8px;min-width:0;">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">Table</div>
+            <div class="zone-title">Court Calendar</div>
+          </div>
+          <div class="zone-body" style="padding:8px;min-width:0;">
+            <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+              <table class="mini-table" style="min-width:1500px;">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Client</th>
+                    <th>Hearing Type</th>
+                    <th>Case Number</th>
+                    <th>Details</th>
+                    <th>Location</th>
+                    <th>Room</th>
+                    <th>Zoom</th>
+                    <th>Trustee</th>
+                    <th>Attorney</th>
+                    <th>Judge</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="white-space:nowrap;">Date</td>
+                    <td style="white-space:nowrap;">Time</td>
+                    <td><a href="contacts.html" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">Client name</a></td>
+                    <td>Hearing type</td>
+                    <td>Case number</td>
+                    <td><a href="#" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">Details</a></td>
+                    <td>Location name</td>
+                    <td>Room name</td>
+                    <td><span style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;background:#DBEAFE;color:#1D4ED8;">Zoom</span></td>
+                    <td>Name</td>
+                    <td>Name</td>
+                    <td>Name</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:11px;color:#9CA3AF;padding:6px 2px 2px;">Pagination controls</div>
+          </div>
+        </div>
+      </div><!-- /wr-calendar -->
+
+      <!-- ── TASK EFFICIENCY ── -->
+      <div id="wr-taskefficiency" class="wr-panel" style="display:none;flex-direction:column;gap:16px;">
+
+        <div class="zone zone-blue">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+            <div class="zone-title">Task Efficiency</div>
+          </div>
+          <div class="zone-body">
+            <div class="dd-item"><span class="dd-icon">📅</span> Start date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker · NA default</span></div>
+            <div class="dd-item"><span class="dd-icon">📅</span> End date <span style="font-size:10px;color:#aaa;margin-left:4px;">date picker · NA default</span></div>
+            <div class="dd-item"><span class="dd-icon">🔍</span> Search</div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('wr-te-f1',this)">
+                <span class="row-icon">≡</span>
+                <div class="row-text"><div class="row-label">Filter: Task Type</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="wr-te-f1">
+                <input type="text" placeholder="Search..." style="width:100%;padding:6px 8px;border:1px solid #E5E7EB;border-radius:6px;font-size:12px;margin-bottom:6px;box-sizing:border-box;">
+                <div class="dd-item"><span class="dd-icon">☑</span> Select All</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Booking</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Credit Report</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Document Checklist</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Invoice</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Questionnaire</div>
+                <div class="dd-item"><span class="dd-icon">○</span> Retainer Agreement</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zone zone-list" style="margin-top:8px;min-width:0;">
+          <div class="zone-header">
+            <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">Table</div>
+            <div class="zone-title">Task Efficiency</div>
+          </div>
+          <div class="zone-body" style="padding:8px;min-width:0;">
+            <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+              <table class="mini-table" style="min-width:1200px;">
+                <thead>
+                  <tr>
+                    <th>Template</th>
+                    <th>Task Type</th>
+                    <th>Started</th>
+                    <th>Completed</th>
+                    <th>Rate</th>
+                    <th>Avg Time</th>
+                    <th>Median</th>
+                    <th>P90</th>
+                    <th>Reopen%</th>
+                    <th>Avg Reopens</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Product name</td>
+                    <td>Task type</td>
+                    <td>Number</td>
+                    <td>Number</td>
+                    <td>%</td>
+                    <td>Nh Nm</td>
+                    <td>Nh Nm</td>
+                    <td>Nh Nm</td>
+                    <td>%</td>
+                    <td>Number</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="font-size:11px;color:#9CA3AF;padding:6px 2px 2px;">Pagination controls</div>
+          </div>
+        </div>
+      </div><!-- /wr-taskefficiency -->
+
+    </div><!-- /col-right -->
+
+  </div><!-- /screen-inner -->
+</div><!-- /screen-outer -->
+
+<!-- ═══════════════════════════════════════
+     MODAL: Full Email Content
+     ═══════════════════════════════════════ -->
+<div id="wr-email-overlay" onclick="closeFullEmailModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:200;"></div>
+<div id="wr-email-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:201;background:white;width:860px;max-height:88vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.18);overflow:hidden;flex-direction:column;">
+  <div style="display:flex;align-items:center;padding:14px 18px 12px;border-bottom:1px solid #F0EDE8;flex-shrink:0;">
+    <button onclick="closeFullEmailModal()" style="background:#111;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer;color:white;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+    <div style="flex:1;text-align:center;font-size:14px;font-weight:700;color:#111;">Full Email Content</div>
+    <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+  </div>
+  <div style="padding:16px 20px;overflow-y:auto;flex:1;">
+    <div class="zone-body">
+      <div style="font-size:10px;font-weight:700;color:#aaa;padding:4px 0 2px;letter-spacing:0.5px;">TRIGGERED BY</div>
+      <div class="dd-item"><span class="dd-icon">📄</span> Clicking a Subject link in the Court Notices table row</div>
+      <div style="font-size:10px;font-weight:700;color:#aaa;padding:8px 0 2px;letter-spacing:0.5px;">CONTENT</div>
+      <div style="padding:16px;border:1.5px dashed #D6CFC5;border-radius:10px;background:#FDFCFB;text-align:center;color:#BBB;font-size:12px;font-weight:500;">
+        Notice preview structure<br>
+        Email body text · Case metadata fields · Document stamp / file info
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MODAL: PDF Viewer
+     ═══════════════════════════════════════ -->
+<div id="wr-pdf-overlay" onclick="closePdfViewerModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:200;"></div>
+<div id="wr-pdf-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:201;background:white;width:860px;max-height:88vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.18);overflow:hidden;flex-direction:column;">
+  <div style="display:flex;align-items:center;padding:14px 18px 12px;border-bottom:1px solid #F0EDE8;flex-shrink:0;">
+    <button onclick="closePdfViewerModal()" style="background:#111;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer;color:white;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+    <div style="flex:1;text-align:center;font-size:14px;font-weight:700;color:#111;">PDF Viewer</div>
+    <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+  </div>
+  <div style="padding:16px 20px;overflow-y:auto;flex:1;">
+    <div class="zone-body">
+      <div style="font-size:10px;font-weight:700;color:#aaa;padding:4px 0 2px;letter-spacing:0.5px;">TRIGGERED BY</div>
+      <div class="dd-item"><span class="dd-icon">📎</span> Clicking a Documents filename link in the Court Notices table row</div>
+      <div style="font-size:10px;font-weight:700;color:#aaa;padding:8px 0 2px;letter-spacing:0.5px;">HEADER</div>
+      <div class="dd-item"><span class="dd-icon">🏷</span> Filename <span style="font-size:10px;color:#aaa;margin-left:4px;">displayed in header</span></div>
+      <div style="font-size:10px;font-weight:700;color:#aaa;padding:8px 0 2px;letter-spacing:0.5px;">ACTIONS</div>
+      <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">🤖</span> View AI Reasoning</div>
+      <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">⬇️</span> Download as PDF</div>
+      <div style="font-size:10px;font-weight:700;color:#aaa;padding:8px 0 2px;letter-spacing:0.5px;">CONTENT</div>
+      <div class="dd-item"><span class="dd-icon">📄</span> PDF preview <span style="font-size:10px;color:#aaa;margin-left:4px;">embedded · scrollable · page 1 of n</span></div>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/overlays.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  function toggleWRPanel(panelId, navEl) {
+    document.querySelectorAll('.wr-panel').forEach(p => p.style.display = 'none');
+    var panel = document.getElementById(panelId);
+    if (panel) panel.style.display = 'flex';
+    document.querySelectorAll('#section-workreporting .row.clickable').forEach(r => r.classList.remove('nav-active'));
+    if (navEl) navEl.classList.add('nav-active');
+  }
+
+  function switchReport(id) {
+    document.querySelectorAll('.wr-report').forEach(function(el) { el.style.display = 'none'; });
+    document.querySelectorAll('[id^="wrnav-"]').forEach(function(el) {
+      el.style.background = '';
+      el.style.borderLeft = '';
+      el.style.fontWeight = '';
+    });
+    var report = document.getElementById('wrreport-' + id);
+    if (report) report.style.display = 'block';
+    var nav = document.getElementById('wrnav-' + id);
+    if (nav) {
+      nav.style.background = '#EFF6FF';
+      nav.style.borderLeft = '3px solid #3B82F6';
+    }
+  }
+
+  /* ── Full Email Content Modal ── */
+  function openFullEmailModal() {
+    document.getElementById('wr-email-overlay').style.display = 'block';
+    document.getElementById('wr-email-modal').style.display = 'flex';
+  }
+  function closeFullEmailModal() {
+    document.getElementById('wr-email-overlay').style.display = 'none';
+    document.getElementById('wr-email-modal').style.display = 'none';
+  }
+
+  /* ── PDF Viewer Modal ── */
+  function openPdfViewerModal() {
+    document.getElementById('wr-pdf-overlay').style.display = 'block';
+    document.getElementById('wr-pdf-modal').style.display = 'flex';
+  }
+  function closePdfViewerModal() {
+    document.getElementById('wr-pdf-overlay').style.display = 'none';
+    document.getElementById('wr-pdf-modal').style.display = 'none';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glade — Support Chats Screen Map</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+
+<!-- Page header -->
+<div class="page-header">
+  <div class="logo-row">
+    <div class="logo">G</div>
+    <h1 id="page-title">Glade — Support Chats Screen Map</h1>
+  </div>
+  <div class="hint">click dropdowns ▾ to expand</div>
+</div>
+
+<div class="screen-outer">
+
+  <!-- NAV -->
+  <div class="zone zone-nav">
+    <div class="zone-header">
+      <div class="zone-tag" style="background:#EEF2FF;color:#4338CA;">Nav</div>
+      <div class="zone-title">Main Nav Bar</div>
+      <div class="zone-desc">Persistent on every page.</div>
+    </div>
+    <div class="zone-body">
+      <a class="nav-item" href="home.html"><span class="nav-icon">🏠</span>Home</a>
+      <a class="nav-item" href="inbox.html"><span class="nav-icon">📬</span>Inbox<span class="nav-badge">n</span></a>
+      <div class="nav-item nav-active"><span class="nav-icon">💬</span>Support Chats</div>
+      <a class="nav-item" href="workflows.html"><span class="nav-icon">🔀</span>Workflows</a>
+      <a class="nav-item" href="contacts.html"><span class="nav-icon">👥</span>Contacts</a>
+      <a class="nav-item" href="payments.html"><span class="nav-icon">💰</span>Transactions</a>
+      <a class="nav-item" href="bookings.html"><span class="nav-icon">📅</span>Bookings</a>
+      <a class="nav-item" href="workreporting.html"><span class="nav-icon">📊</span>Workflow Reporting</a>
+      <div class="divider"></div>
+      <a class="nav-item" href="youraccount.html"><span class="nav-icon">👤</span>Your Account</a>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="col-stack">
+
+    <!-- TAB BAR -->
+    <div class="zone" style="border-top:3px solid #10B981;">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#ECFDF5;color:#047857;">Tabs</div>
+        <div class="zone-title">Support Chats Tabs</div>
+        <div class="zone-desc">Switch between conversation types.</div>
+      </div>
+      <div class="zone-body" style="flex-direction:row;gap:8px;flex-wrap:wrap;">
+        <div class="diagram-tab sc-tab sc-tab-active" id="sctab-conversations" onclick="scTab('conversations')">💬 Conversations</div>
+        <div class="diagram-tab sc-tab" id="sctab-comments" onclick="scTab('comments')">🗨 Comments</div>
+        <div class="diagram-tab sc-tab" id="sctab-broadcasts" onclick="scTab('broadcasts')">📢 Broadcasts</div>
+        <div class="diagram-tab sc-tab" id="sctab-aifeed" onclick="scTab('aifeed')">🤖 AI Feed</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CONVERSATIONS PANEL
+    ═══════════════════════════════════════════ -->
+    <div class="sc-panel" id="sc-panel-conversations">
+      <div class="screen-inner two-col-wide" style="max-width:100%;">
+
+        <!-- LEFT COL -->
+        <div class="col-left">
+
+          <!-- CONTROLS -->
+          <div class="zone zone-blue">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+              <div class="zone-title">Search &amp; Filter</div>
+              <div class="zone-desc">Filter conversation list by contact type.</div>
+            </div>
+            <div class="zone-body">
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggle('sc-dd-searchfilter', this)">
+                  <span class="row-icon">🔍</span>
+                  <div class="row-text"><div class="row-label">Search &amp; Filter by: Type</div></div>
+                  <span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="sc-dd-searchfilter">
+                  <div class="dd-item" style="color:#999;font-style:italic;">Filter…</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Select All</div>
+                  <div style="height:1px;background:#F0EDE8;margin:2px 0;"></div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Anonymous</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Leads</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Needs response</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Paid</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Scheduled</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Subscriber</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Workflow</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARROW -->
+          <div class="arrow-connector">
+            <div class="arrow-line"></div>
+            <div class="arrow-head"></div>
+          </div>
+
+          <!-- CONVERSATION LIST -->
+          <div class="zone zone-list">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">List</div>
+              <div class="zone-title">Conversation List</div>
+              <div class="zone-desc">All conversations grouped by type. Click to open thread on the right.</div>
+            </div>
+            <div class="zone-body">
+
+              <!-- Client support chat (AI) -->
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggleWithDetail2('sc-dd-conv-ai', this, 'sc-detail-client-ai')">
+                  <span class="row-icon">🤖</span>
+                  <div class="row-text"><div class="row-label">Client support chat (AI)</div></div>
+                  <span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="sc-dd-conv-ai">
+                  <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+                  <div class="dd-item"><span class="dd-icon">💬</span> Message preview</div>
+                  <div class="dd-item"><span class="dd-icon">🕐</span> Timestamp</div>
+                  <div class="dd-item"><span class="dd-icon">🌀</span> AI twirlie</div>
+                </div>
+              </div>
+
+              <!-- Client support chat -->
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggleWithDetail2('sc-dd-conv-client', this, 'sc-detail-client')">
+                  <span class="row-icon">👤</span>
+                  <div class="row-text"><div class="row-label">Client support chat</div></div>
+                  <span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="sc-dd-conv-client">
+                  <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+                  <div class="dd-item"><span class="dd-icon">💬</span> Message preview</div>
+                  <div class="dd-item"><span class="dd-icon">🕐</span> Timestamp</div>
+                  <div class="dd-item dd-destructive"><span class="dd-icon">✕</span> Dismiss message</div>
+                </div>
+              </div>
+
+              <!-- Glade support chat -->
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggleWithDetail2('sc-dd-conv-glade', this, 'sc-detail-glade')">
+                  <span class="row-icon">🌀</span>
+                  <div class="row-text"><div class="row-label">Glade support chat</div></div>
+                  <span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="sc-dd-conv-glade">
+                  <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+                  <div class="dd-item"><span class="dd-icon">💬</span> Message preview</div>
+                  <div class="dd-item"><span class="dd-icon">🕐</span> Timestamp</div>
+                  <div class="dd-item dd-destructive"><span class="dd-icon">✕</span> Dismiss message</div>
+                </div>
+              </div>
+
+              <div style="font-size:11px;color:#aaa;padding:4px 2px;">Pagination controls</div>
+            </div>
+          </div>
+
+        </div><!-- /col-left -->
+
+        <!-- RIGHT COL: Conversation Thread Detail -->
+        <div class="col-stack">
+          <div class="zone zone-detail">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Detail</div>
+              <div class="zone-title">Conversation Thread</div>
+              <div class="zone-desc">Opens when a conversation is selected from the list.</div>
+            </div>
+            <div class="zone-body">
+
+              <!-- Client Conversation detail -->
+              <div class="sub-section" id="sc-detail-client" style="display:none;">
+                <div class="sub-section-header">👤 Client Conversation</div>
+                <div class="sub-section-body">
+                  <div class="row"><span class="row-icon">👤</span><div class="row-text"><div class="row-label">Contact name</div></div></div>
+                  <div class="divider"></div>
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('sc-dd-client-chat', this)">
+                      <span class="row-icon">💬</span>
+                      <div class="row-text"><div class="row-label">Chat</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="sc-dd-client-chat">
+                      <div class="dd-item"><span class="dd-icon">⚖️</span> Legal team message</div>
+                      <div class="dd-item"><span class="dd-icon">👤</span> Client message</div>
+                      <div class="dd-item"><span class="dd-icon">🤖</span> AI assistant: Off</div>
+                    </div>
+                  </div>
+                  <div class="note-label">Messages are displayed in chronological order. Legal team messages appear on the right, client messages on the left.</div>
+                </div>
+              </div>
+
+              <!-- Client support chat (AI) detail -->
+              <div class="sub-section" id="sc-detail-client-ai" style="display:none;">
+                <div class="sub-section-header">🤖 Client support chat (AI)</div>
+                <div class="sub-section-body">
+                  <div class="row"><span class="row-icon">👤</span><div class="row-text"><div class="row-label">Contact name</div></div></div>
+                  <div class="divider"></div>
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('sc-dd-ai-chat', this)">
+                      <span class="row-icon">💬</span>
+                      <div class="row-text"><div class="row-label">Chat</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="sc-dd-ai-chat">
+                      <div class="dd-item"><span class="dd-icon">🤖</span> AI generated firm message</div>
+                      <div class="dd-item"><span class="dd-icon">👤</span> Client message</div>
+                      <div class="dd-item"><span class="dd-icon">🤖</span> AI assistant: On</div>
+                    </div>
+                  </div>
+                  <div class="note-label">AI handles initial responses. Team can take over at any time.</div>
+                </div>
+              </div>
+
+              <!-- Glade support chat detail -->
+              <div class="sub-section" id="sc-detail-glade" style="display:none;">
+                <div class="sub-section-header">🌀 Glade support chat</div>
+                <div class="sub-section-body">
+                  <div class="row"><span class="row-icon">🌀</span><div class="row-text"><div class="row-label">AI powered Help Center</div></div></div>
+                  <div class="divider"></div>
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('sc-dd-glade-chat', this)">
+                      <span class="row-icon">💬</span>
+                      <div class="row-text"><div class="row-label">Chat</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="sc-dd-glade-chat">
+                      <div class="dd-item"><span class="dd-icon">🌀</span> Glade back office message</div>
+                      <div class="dd-item"><span class="dd-icon">⚖️</span> Legal team message</div>
+                      <div class="dd-item"><span class="dd-icon">🤖</span> AI assistant: Off</div>
+                    </div>
+                  </div>
+                  <div class="note-label">Glade support thread for back-office help. Not visible to clients.</div>
+                </div>
+              </div>
+
+              <!-- Empty state -->
+              <div id="sc-conv-empty" class="note-label" style="padding:16px;text-align:center;">← Select a conversation to see its thread</div>
+
+            </div>
+          </div>
+        </div><!-- /right col -->
+
+      </div><!-- /screen-inner -->
+    </div><!-- /sc-panel-conversations -->
+
+    <!-- ═══════════════════════════════════════════
+         COMMENTS PANEL
+    ═══════════════════════════════════════════ -->
+    <div class="sc-panel" id="sc-panel-comments" style="display:none;">
+      <div class="screen-inner two-col-wide" style="max-width:100%;">
+
+        <!-- LEFT COL -->
+        <div class="col-left">
+
+          <!-- CONTROLS -->
+          <div class="zone zone-blue">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+              <div class="zone-title">Filter</div>
+              <div class="zone-desc">Filter comments by type.</div>
+            </div>
+            <div class="zone-body">
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggle('sc-dd-cmtfilter', this)">
+                  <span class="row-icon">🔍</span>
+                  <div class="row-text"><div class="row-label">Filter by type</div></div>
+                  <span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="sc-dd-cmtfilter">
+                  <div class="dd-item"><span class="dd-icon">☐</span> Discussion</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Notes</div>
+                  <div class="dd-item"><span class="dd-icon">☐</span> Threads</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARROW -->
+          <div class="arrow-connector">
+            <div class="arrow-line"></div>
+            <div class="arrow-head"></div>
+          </div>
+
+          <!-- COMMENT LIST -->
+          <div class="zone zone-list">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">List</div>
+              <div class="zone-title">Comment List</div>
+              <div class="zone-desc">All discussion comments in reverse chronological order.</div>
+            </div>
+            <div class="zone-body">
+              <div class="dropdown-wrap">
+                <div class="row clickable has-dropdown" onclick="toggleWithDetail2('sc-dd-cmt-disc', this, 'sc-detail-cmt')">
+                  <span class="row-icon">💬</span>
+                  <div class="row-text"><div class="row-label">Discussion comment row</div></div>
+                  <span class="chevron">▾</span>
+                </div>
+                <div class="dropdown-panel" id="sc-dd-cmt-disc">
+                  <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+                  <div class="dd-item"><span class="dd-icon">💬</span> Comment preview</div>
+                  <div class="dd-item"><span class="dd-icon">🕐</span> Timestamp</div>
+                  <div class="dd-item"><span class="dd-icon">🔀</span> Workflow type</div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:#aaa;padding:4px 2px;">Pagination controls</div>
+            </div>
+          </div>
+
+        </div><!-- /col-left -->
+
+        <!-- RIGHT COL: Discussion Thread Detail -->
+        <div class="col-stack">
+          <div class="zone zone-detail">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Detail</div>
+              <div class="zone-title">Discussion Thread</div>
+              <div class="zone-desc">Full discussion context for the selected comment.</div>
+            </div>
+            <div class="zone-body">
+
+              <div class="sub-section" id="sc-detail-cmt" style="display:none;">
+                <div class="sub-section-header">💬 Discussion Thread</div>
+                <div class="sub-section-body">
+                  <div class="row" style="background:#EEF2FF;border-color:#C7D2FE;">
+                    <span class="row-icon">👤</span>
+                    <div class="row-text">
+                      <div class="row-label" style="color:#3730A3;">Contact name / Company name</div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <span class="row-icon">🔀</span>
+                    <div class="row-text"><div class="row-label">Workflow type</div></div>
+                  </div>
+                  <div class="dd-item dd-button-primary" style="cursor:pointer;">
+                    <span class="dd-icon">🔗</span> Open workflow
+                  </div>
+                  <div class="divider"></div>
+                  <div class="row">
+                    <span class="row-icon">💬</span>
+                    <div class="row-text">
+                      <div class="row-label">Last message in discussion chat</div>
+                      <div class="row-sublabel">Message preview with timestamp</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Empty state -->
+              <div id="sc-cmt-empty" class="note-label" style="padding:16px;text-align:center;">← Select a comment to see its discussion thread</div>
+
+            </div>
+          </div>
+        </div><!-- /right col -->
+
+      </div><!-- /screen-inner -->
+    </div><!-- /sc-panel-comments -->
+
+    <!-- ═══════════════════════════════════════════
+         BROADCASTS PANEL
+    ═══════════════════════════════════════════ -->
+    <div class="sc-panel" id="sc-panel-broadcasts" style="display:none;">
+      <div class="screen-inner two-col-wide" style="max-width:100%;">
+
+        <!-- LEFT COL -->
+        <div class="col-left">
+
+          <!-- CONTROLS -->
+          <div class="zone zone-blue">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+              <div class="zone-title">Broadcast Controls</div>
+              <div class="zone-desc">Create and manage broadcasts.</div>
+            </div>
+            <div class="zone-body">
+              <div class="dd-item dd-button-primary" style="cursor:pointer;">
+                <span class="dd-icon">＋</span> Create broadcast
+              </div>
+            </div>
+          </div>
+
+          <!-- ARROW -->
+          <div class="arrow-connector">
+            <div class="arrow-line"></div>
+            <div class="arrow-head"></div>
+          </div>
+
+          <!-- BROADCAST LIST -->
+          <div class="zone zone-list">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">List</div>
+              <div class="zone-title">Broadcast List</div>
+              <div class="zone-desc">All broadcasts with title and view count.</div>
+            </div>
+            <div class="zone-body">
+              <div class="row">
+                <span class="row-icon">📢</span>
+                <div class="row-text">
+                  <div class="row-label">Broadcast title</div>
+                  <div class="row-sublabel">👁 view count</div>
+                </div>
+              </div>
+              <div class="row">
+                <span class="row-icon">📢</span>
+                <div class="row-text">
+                  <div class="row-label">Broadcast title</div>
+                  <div class="row-sublabel">👁 view count</div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:#aaa;padding:4px 2px;">Pagination controls</div>
+            </div>
+          </div>
+
+        </div><!-- /col-left -->
+
+        <!-- RIGHT COL: Broadcast Editor -->
+        <div class="col-stack">
+          <div class="zone" style="border-top:3px solid #F59E0B;">
+            <div class="zone-header">
+              <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Form</div>
+              <div class="zone-title">Broadcast Editor</div>
+              <div class="zone-desc">Create or edit a broadcast message.</div>
+            </div>
+            <div class="zone-body">
+              <div class="row"><span class="row-icon">📝</span><div class="row-text"><div class="row-label">Title</div><div class="row-sublabel">Broadcast headline</div></div></div>
+              <div class="row"><span class="row-icon">📄</span><div class="row-text"><div class="row-label">Description</div><div class="row-sublabel">Rich text editor with toolbar (bold, italic, link, image, video)</div></div></div>
+              <div class="row"><span class="row-icon">👥</span><div class="row-text"><div class="row-label">Who should access?</div><div class="row-sublabel">Select audience for this broadcast</div></div></div>
+            </div>
+          </div>
+        </div><!-- /right col -->
+
+      </div><!-- /screen-inner -->
+    </div><!-- /sc-panel-broadcasts -->
+
+    <!-- ═══════════════════════════════════════════
+         AI FEED PANEL
+    ═══════════════════════════════════════════ -->
+    <div class="sc-panel" id="sc-panel-aifeed" style="display:none;">
+
+      <!-- CONTROLS -->
+      <div class="zone zone-blue">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+          <div class="zone-title">AI Feed Controls</div>
+          <div class="zone-desc">Filter the AI feed.</div>
+        </div>
+        <div class="zone-body" style="flex-direction:row;align-items:center;gap:10px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div style="width:32px;height:18px;border-radius:9px;background:#3B82F6;display:inline-flex;align-items:center;justify-content:flex-end;padding:2px;cursor:pointer;">
+              <div style="width:14px;height:14px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:#333;">Only AI Enabled conversations</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow-connector">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+      </div>
+
+      <!-- AI FEED LIST -->
+      <div class="zone" style="border-top:3px solid #7C3AED;">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Feed</div>
+          <div class="zone-title">AI Feed</div>
+          <div class="zone-desc">Live feed of AI-powered conversation activity.</div>
+        </div>
+        <div class="zone-body">
+          <div class="row">
+            <span class="row-icon">🤖</span>
+            <div class="row-text">
+              <div class="row-label">AI message entry</div>
+              <div class="row-sublabel">Contact name · Timestamp · AI response summary</div>
+            </div>
+            <span style="font-size:11px;font-weight:600;color:#1D4ED8;cursor:pointer;margin-left:auto;white-space:nowrap;">Open</span>
+          </div>
+          <div class="row">
+            <span class="row-icon">🤖</span>
+            <div class="row-text">
+              <div class="row-label">AI message entry</div>
+              <div class="row-sublabel">Contact name · Timestamp · AI response summary</div>
+            </div>
+            <span style="font-size:11px;font-weight:600;color:#1D4ED8;cursor:pointer;margin-left:auto;white-space:nowrap;">Open</span>
+          </div>
+          <div class="row">
+            <span class="row-icon">🤖</span>
+            <div class="row-text">
+              <div class="row-label">AI message entry</div>
+              <div class="row-sublabel">Contact name · Timestamp · AI response summary</div>
+            </div>
+            <span style="font-size:11px;font-weight:600;color:#1D4ED8;cursor:pointer;margin-left:auto;white-space:nowrap;">Open</span>
+          </div>
+          <div style="font-size:11px;color:#aaa;padding:4px 2px;">Pagination controls</div>
+        </div>
+      </div>
+
+    </div><!-- /sc-panel-aifeed -->
+
+  </div><!-- /col-stack (right side) -->
+
+</div><!-- /screen-outer -->
+
+<script src="../shared/overlays.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  const scConvDetails = ['sc-detail-client', 'sc-detail-client-ai', 'sc-detail-glade'];
+  const scCmtDetails  = ['sc-detail-cmt'];
+  function toggleWithDetail2(dropdownId, rowEl, detailId) {
+    const group   = scCmtDetails.includes(detailId) ? scCmtDetails : scConvDetails;
+    const emptyId = scCmtDetails.includes(detailId) ? 'sc-cmt-empty' : 'sc-conv-empty';
+    toggleDetail(dropdownId, rowEl, detailId, group, emptyId);
+  }
+  function scTab(name) {
+    document.querySelectorAll('.sc-panel').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.sc-tab').forEach(t => t.classList.remove('sc-tab-active'));
+    const panel = document.getElementById('sc-panel-' + name);
+    if (panel) panel.style.display = 'block';
+    const tab = document.getElementById('sctab-' + name);
+    if (tab) tab.classList.add('sc-tab-active');
+    closeAllDropdowns();
+  }
+</script>
+</body>
+</html>

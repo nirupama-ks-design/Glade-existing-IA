@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glade — Contacts Screen Map</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+
+<!-- Page header -->
+<div class="page-header">
+  <div class="logo-row">
+    <div class="logo">G</div>
+    <h1 id="page-title">Glade — Contacts Screen Map</h1>
+  </div>
+  <div class="hint">click dropdowns ▾ to expand</div>
+</div>
+
+<div class="screen-outer">
+
+  <!-- NAV -->
+  <div class="zone zone-nav">
+    <div class="zone-header">
+      <div class="zone-tag" style="background:#EEF2FF;color:#4338CA;">Nav</div>
+      <div class="zone-title">Main Nav Bar</div>
+      <div class="zone-desc">Persistent on every page.</div>
+    </div>
+    <div class="zone-body">
+      <a class="nav-item" href="home.html"><span class="nav-icon">🏠</span>Home</a>
+      <a class="nav-item" href="inbox.html"><span class="nav-icon">📬</span>Inbox</a>
+      <a class="nav-item" href="supportchats.html"><span class="nav-icon">💬</span>Support Chats</a>
+      <a class="nav-item" href="workflows.html"><span class="nav-icon">🔀</span>Workflows</a>
+      <div class="nav-item nav-active"><span class="nav-icon">👥</span>Contacts</div>
+      <a class="nav-item" href="payments.html"><span class="nav-icon">💰</span>Transactions</a>
+      <a class="nav-item" href="bookings.html"><span class="nav-icon">📅</span>Bookings</a>
+      <a class="nav-item" href="workreporting.html"><span class="nav-icon">📊</span>Workflow Reporting</a>
+      <div class="divider"></div>
+      <a class="nav-item" href="youraccount.html"><span class="nav-icon">👤</span>Your Account</a>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="screen-inner two-col">
+
+    <!-- LEFT COL -->
+    <div class="col-left">
+
+      <!-- CONTROLS -->
+      <div class="zone zone-blue">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+          <div class="zone-title">Section Header</div>
+          <div class="zone-desc">Quick actions and ways to find contacts.</div>
+        </div>
+        <div class="zone-body">
+          <div class="dd-item dd-button dd-item-spaced" style="cursor:pointer;" onclick="openCreateContactModal()">
+            <span class="dd-icon">👤</span> Create Contact
+            <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;margin-left:auto;">MODAL</span>
+          </div>
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('c-dd-search', this)">
+              <span class="row-icon">🔍</span><div class="row-text"><div class="row-label">Search & Filter</div></div><span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="c-dd-search">
+              <div class="dd-item"><span class="dd-icon">👤</span> Contacts</div>
+              <div class="dd-item"><span class="dd-icon">🏢</span> Companies</div>
+              <div class="dd-item"><span class="dd-icon">🔘</span> Status</div>
+              <div class="dd-item"><span class="dd-icon">↕</span> Sort (Asc / Desc)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow-connector">
+        <div class="arrow-line"></div>
+        <div class="arrow-head"></div>
+      </div>
+
+      <!-- LIST -->
+      <div class="zone zone-list">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">List</div>
+          <div class="zone-title">Contact List</div>
+          <div class="zone-desc">Results from the controls above. Click a contact to open their detail.</div>
+        </div>
+        <div class="zone-body">
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('c-dd-listitem', this)">
+              <span class="row-icon">👤</span><div class="row-text"><div class="row-label">Contact list item</div></div><span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="c-dd-listitem">
+              <div class="dd-item"><span class="dd-icon">👤</span> Contact name</div>
+              <div class="dd-item"><span class="dd-icon">📧</span> Contact email</div>
+            </div>
+          </div>
+          <div class="page-nav-note">Page navigation controls</div>
+        </div>
+      </div>
+
+    </div><!-- /col-left -->
+
+    <!-- RIGHT COL -->
+    <div class="col-stack">
+
+      <!-- CONTACT HEADER -->
+      <div class="zone zone-detail" style="border-top:3px solid #F59E0B;">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+          <div class="zone-title">Contact Name</div>
+          <div class="zone-desc">contact@email.com | Created at [timestamp]</div>
+        </div>
+        <div class="zone-body">
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('c-dd-more', this)">
+              <span class="row-icon">•••</span><div class="row-text"><div class="row-label">More Menu</div></div><span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="c-dd-more">
+              <div class="dd-item"><span class="dd-icon">✏️</span> Edit Contact</div>
+              <div class="dd-item"><span class="dd-icon">🔑</span> Login as Contact</div>
+              <div class="dd-item dd-destructive"><span class="dd-icon">🗄</span> Archive Contact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE INFO -->
+      <div class="zone zone-purple">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Detail</div>
+          <div class="zone-title">Case Info</div>
+          <div class="zone-desc">All case-related data for this contact, organised by category.</div>
+        </div>
+        <div class="zone-body">
+          <!-- Tab row -->
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div class="p-tab p-tab-active" onclick="caseTab('info', this)" style="cursor:pointer;">ℹ️ Information</div>
+            <div class="p-tab" onclick="caseTab('convo', this)" style="cursor:pointer;">💬 Conversation</div>
+            <div class="p-tab" onclick="caseTab('docs', this)" style="cursor:pointer;">📁 Documents</div>
+            <div class="p-tab" onclick="caseTab('forms', this)" style="cursor:pointer;">📝 Forms</div>
+            <div class="p-tab" onclick="caseTab('workflows', this)" style="cursor:pointer;">🔀 Workflows</div>
+            <div class="p-tab" onclick="caseTab('invoices', this)" style="cursor:pointer;">🧾 Invoices</div>
+            <div class="p-tab" onclick="caseTab('orders', this)" style="cursor:pointer;">📦 Order History</div>
+            <div class="p-tab" onclick="caseTab('payment', this)" style="cursor:pointer;">💳 Payment Methods</div>
+            <div class="p-tab" onclick="caseTab('ai', this)" style="cursor:pointer;">🤖 AI Follow-up Cadence</div>
+            <div class="p-tab" onclick="caseTab('notes', this)" style="cursor:pointer;">📝 Notes</div>
+          </div>
+          <div class="divider"></div>
+          <!-- Tab panels -->
+          <div id="c-tab-info" data-case-tab>
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-badge">Stat</div>
+                <div class="stat-title">💵 Total Dollar Value</div>
+                <div class="stat-number">$0.00</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-badge">Stat</div>
+                <div class="stat-title">📧 Email</div>
+                <div class="stat-number" style="font-size:14px;">contact@email.com</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-badge">Stat</div>
+                <div class="stat-title">📞 Phone Number</div>
+                <div class="stat-number" style="font-size:14px;">(555) 123-4567</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-badge">Stat</div>
+                <div class="stat-title">🎂 Date of Birth</div>
+                <div class="stat-number" style="font-size:14px;">Date</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-badge">Stat</div>
+                <div class="stat-title">🔒 Social Security Number</div>
+                <div class="stat-number" style="font-size:14px;">XXX-XX-XXXX</div>
+              </div>
+              <div class="stat-card" style="min-width:280px;">
+                <div class="stat-badge">Stat</div>
+                <div class="stat-title">📍 Address</div>
+                <div class="stat-number" style="font-size:12px;">1234 Building, Street Name, Town, City, State, 78912</div>
+              </div>
+            </div>
+          </div>
+          <div id="c-tab-convo" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <a href="supportchats.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">💬</span> Support Chat with Contact</div></a>
+          </div>
+          <div id="c-tab-docs" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">📋</span> Document Checklist</div></a>
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">💰</span> Income Organiser</div></a>
+          </div>
+          <div id="c-tab-forms" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">📝</span> Intake Questionnaire</div></a>
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">📝</span> Client Questionnaire</div></a>
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">📝</span> Schedules</div></a>
+          </div>
+          <div id="c-tab-workflows" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">🔀</span> Initial Workflow 1</div></a>
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">🔀</span> Retaining Workflow 2</div></a>
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">🔀</span> Case Workflow 3</div></a>
+          </div>
+          <div id="c-tab-invoices" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">🧾</span> Invoice #1</div></a>
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">🧾</span> Invoice #2</div></a>
+            <a href="workflows.html" style="text-decoration:none;"><div class="dd-item dd-button-primary dd-item-spaced" style="width:fit-content;cursor:pointer;"><span class="dd-icon">🧾</span> Invoice #3</div></a>
+          </div>
+          <div id="c-tab-orders" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <div class="dd-item"><span class="dd-icon">📅</span> Service Booking 1</div>
+            <div class="dd-item"><span class="dd-icon">📅</span> Service Booking 2</div>
+            <div class="dd-item"><span class="dd-icon">📅</span> Service Booking 3</div>
+          </div>
+          <div id="c-tab-payment" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <div class="dd-item"><span class="dd-icon">💳</span> Payment Method 1</div>
+          </div>
+          <div id="c-tab-ai" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <div class="dd-item"><span class="dd-icon">🔄</span> Workflow Follow-up Cadence</div>
+            <div class="dd-item"><span class="dd-icon">📅</span> Booking Follow-up Cadence</div>
+          </div>
+          <div id="c-tab-notes" data-case-tab style="display:none;flex-direction:column;gap:8px;">
+            <div class="dd-item"><span class="dd-icon">📝</span> Note 1</div>
+            <div class="dd-item"><span class="dd-icon">📝</span> Note 2</div>
+            <div class="dd-item dd-button"><span class="dd-icon">＋</span> Add New Note</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /right col -->
+  </div><!-- /screen-inner -->
+</div><!-- /screen-outer -->
+
+<!-- Create Contact Modal -->
+<div id="create-contact-overlay" onclick="closeCreateContactModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:300;"></div>
+<div id="create-contact-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:301;background:white;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.18);width:480px;max-height:85vh;overflow-y:auto;">
+  <div style="display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid #E8E5DF;">
+    <div onclick="closeCreateContactModal()" style="width:28px;height:28px;border-radius:50%;background:#111;color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0;">✕</div>
+    <div style="flex:1;text-align:center;font-weight:700;font-size:14px;">Create Contact</div>
+    <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL</span>
+  </div>
+  <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+    <div>
+      <label style="display:block;font-size:11px;font-weight:600;color:#6B7280;margin-bottom:4px;">Name</label>
+      <input type="text" placeholder="Full name" style="width:100%;padding:8px 12px;border:1.5px solid #E8E5DF;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;box-sizing:border-box;">
+    </div>
+    <div>
+      <label style="display:block;font-size:11px;font-weight:600;color:#6B7280;margin-bottom:4px;">Email</label>
+      <input type="email" placeholder="email@example.com" style="width:100%;padding:8px 12px;border:1.5px solid #E8E5DF;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;box-sizing:border-box;">
+    </div>
+    <div>
+      <label style="display:block;font-size:11px;font-weight:600;color:#6B7280;margin-bottom:4px;">Phone</label>
+      <input type="tel" placeholder="(555) 123-4567" style="width:100%;padding:8px 12px;border:1.5px solid #E8E5DF;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;box-sizing:border-box;">
+    </div>
+    <div class="dd-item dd-button-primary" style="justify-content:center;cursor:pointer;margin-top:4px;">Save</div>
+  </div>
+</div>
+
+<script src="../shared/overlays.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  function caseTab(tabId, el) {
+    document.querySelectorAll('[data-case-tab]').forEach(function(p) { p.style.display = 'none'; });
+    document.querySelectorAll('.p-tab[onclick*="caseTab"]').forEach(function(t) { t.classList.remove('p-tab-active'); });
+    document.getElementById('c-tab-' + tabId).style.display = 'flex';
+    el.classList.add('p-tab-active');
+  }
+  function openCreateContactModal() {
+    document.getElementById('create-contact-overlay').style.display = 'block';
+    document.getElementById('create-contact-modal').style.display = 'block';
+  }
+  function closeCreateContactModal() {
+    document.getElementById('create-contact-overlay').style.display = 'none';
+    document.getElementById('create-contact-modal').style.display = 'none';
+  }
+</script>
+</body>
+</html>

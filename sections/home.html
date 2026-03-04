@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glade — Home Screen Map</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+
+<div class="page-header"><div class="logo-row"><div class="logo">G</div><h1 id="page-title">Glade — Home Screen Map</h1></div><div class="hint">click dropdowns &#9662; to expand</div></div>
+
+<div class="screen-outer">
+
+  <!-- NAV -->
+  <div class="zone zone-nav">
+    <div class="zone-header">
+      <div class="zone-tag" style="background:#EEF2FF;color:#4338CA;">Nav</div>
+      <div class="zone-title">Main Nav Bar</div>
+      <div class="zone-desc">Persistent on every page.</div>
+    </div>
+    <div class="zone-body">
+      <div class="nav-item nav-active"><span class="nav-icon">🏠</span>Home</div>
+      <a class="nav-item" href="inbox.html"><span class="nav-icon">📬</span>Inbox<span class="nav-badge">n</span></a>
+      <a class="nav-item" href="supportchats.html"><span class="nav-icon">💬</span>Support Chats</a>
+      <a class="nav-item" href="workflows.html"><span class="nav-icon">🔀</span>Workflows</a>
+      <a class="nav-item" href="contacts.html"><span class="nav-icon">👥</span>Contacts</a>
+      <a class="nav-item" href="payments.html"><span class="nav-icon">💰</span>Transactions</a>
+      <a class="nav-item" href="bookings.html"><span class="nav-icon">📅</span>Bookings</a>
+      <a class="nav-item" href="workreporting.html"><span class="nav-icon">📊</span>Workflow Reporting</a>
+      <div class="divider"></div>
+      <a class="nav-item" href="youraccount.html"><span class="nav-icon">👤</span>Your Account</a>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE — single full-width column -->
+  <div class="screen-inner" style="grid-template-columns:1fr;">
+
+    <!-- ── ZONE 1: GLOBAL ACTION BAR ── -->
+    <div class="zone zone-blue">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+        <div class="zone-title">Global Action Bar</div>
+        <div class="zone-desc">Persistent top bar on the Home screen. Quick-access actions and keyboard shortcuts.</div>
+      </div>
+      <div class="zone-body">
+
+        <div class="dd-item dd-button-primary dd-item-spaced" style="cursor:pointer;">
+          <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">💳</span> Get Paid</span>
+        </div>
+
+        <div class="dd-item dd-button has-dropdown" onclick="openInitiateBookingModal()">
+          <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">📅</span> Initiate Booking
+            <span style="font-size:9px;font-weight:700;color:#aaa;background:#F0EDE8;border-radius:4px;padding:2px 5px;">B</span>
+          </span>
+          <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+        </div>
+
+        <div class="dd-item dd-button has-dropdown" onclick="openInitiateCaseModal()">
+          <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">⚡</span> Initiate Case
+            <span style="font-size:9px;font-weight:700;color:#aaa;background:#F0EDE8;border-radius:4px;padding:2px 5px;">C</span>
+          </span>
+          <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+        </div>
+
+        <div class="dd-item dd-button has-dropdown" onclick="toggleRunScriptsModal()">
+          <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">⚙️</span> Run scripts</span>
+          <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+        </div>
+
+
+        <div class="dd-item dd-button" onclick="toggleKbModal()" style="cursor:pointer;">
+          <span class="dd-icon">⌨️</span> Keyboard Shortcuts
+          <span style="font-size:8px;font-weight:700;font-family:monospace;background:#F3F4F6;color:#6B7280;border-radius:4px;padding:1px 5px;margin-left:6px;letter-spacing:0.3px;">PANEL</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── ZONE 2: TEAM TO-DO LIST ── -->
+    <div class="zone zone-list">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">Table</div>
+        <div class="zone-title">Team To-Do List</div>
+        <div class="zone-desc">Team To-Do List</div>
+      </div>
+      <div class="zone-body">
+
+        <div class="dropdown-wrap">
+          <div class="row clickable has-dropdown" onclick="toggle('home-todo-filter',this)">
+            <span class="row-icon">≡</span>
+            <div class="row-text"><div class="row-label">Filter: Team member</div></div>
+            <span class="chevron">▾</span>
+          </div>
+          <div class="dropdown-panel" id="home-todo-filter">
+            <div class="dd-item"><span class="dd-icon">🔍</span> Search input</div>
+            <div class="dd-item"><span class="dd-icon">☐</span> Select All (n)</div>
+            <div class="dd-item" style="background:#EEF2FF;border-radius:6px;border:1px solid #C7D2FE;"><span class="dd-icon">☑</span> Team member name <span style="font-size:10px;color:#6366F1;margin-left:4px;">checked = active filter</span></div>
+            <div class="dd-item"><span class="dd-icon">☐</span> Team member name</div>
+            <div class="dd-item"><span class="dd-icon">☐</span> Team member name</div>
+          </div>
+        </div>
+
+
+        <!-- Table -->
+        <div class="mini-table-wrap" style="overflow:visible;">
+<table class="mini-table">
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Workflow</th>
+                <th>Context</th>
+                <th>Since</th>
+                <th>Assignees</th>
+                <th>Total Amount Paid</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="mini-table-ctrl ctrl-add" style="white-space:nowrap;">Task CTA</span></td>
+                <td><span class="mini-table-ctrl ctrl-action" style="cursor:pointer;">Workflow link</span></td>
+                <td><span style="font-size:10.5px;color:#555;">Contact name</span><br><span style="font-size:9.5px;color:#999;">Type</span></td>
+                <td style="white-space:nowrap;">Date &amp; time</td>
+                <td>Assignee name</td>
+                <td style="white-space:nowrap;">$0.00 USD</td>
+                <td style="position:relative;">
+                  <span style="cursor:pointer;font-size:14px;color:#999;letter-spacing:1px;" onclick="toggle('home-todo-more',this)">⋯</span>
+                  <div class="dropdown-panel" id="home-todo-more" style="position:absolute;right:0;margin-top:4px;min-width:140px;z-index:10;">
+                    <div class="dd-item"><span class="dd-icon">🔕</span> Ignore</div>
+                    <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">✅</span> Complete</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="font-size:11px;color:#aaa;padding:4px 2px;">Pagination controls</div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 2: MONTHLY SUMMARY ── -->
+    <div class="zone zone-list">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">Table</div>
+        <div class="zone-title">Monthly Summary</div>
+        <div class="zone-desc">Monthly Summary</div>
+      </div>
+      <div class="zone-body" style="padding:8px;">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span style="font-size:11px;color:#888;">Month, Year</span>
+          <a href="workflows.html#table" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#1D4ED8;text-decoration:none;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:6px;padding:4px 10px;cursor:pointer;">📊 Open Workflow Tracker <span style="font-size:11px;">↗</span></a>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-badge">Stat</span>
+            <span class="stat-title">Total Earnings</span>
+            <span class="stat-number">$0.00 USD</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-badge">Stat</span>
+            <span class="stat-title">Document Request Tasks</span>
+            <span class="stat-number">n</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-badge">Stat</span>
+            <span class="stat-title">Retainer Agreement Tasks</span>
+            <span class="stat-number">n</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-badge">Stat</span>
+            <span class="stat-title">Form Tasks</span>
+            <span class="stat-number">n</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-badge">Stat</span>
+            <span class="stat-title">Pay Invoice Tasks</span>
+            <span class="stat-number">n</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-badge">Stat</span>
+            <span class="stat-title">Firm Specific Stat</span>
+            <span class="stat-number">n</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SECTION 3: CASELOAD & ASSIGNMENTS ── -->
+    <div class="zone zone-list">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">Table</div>
+        <div class="zone-title">Caseload &amp; Assignments</div>
+        <div class="zone-desc">Team performance and unassigned cases. Shows cases filed/completed per team member with last-month comparison, and a list of unassigned cases with inline assign action.</div>
+      </div>
+      <div class="zone-body" style="padding:8px;min-width:0;">
+
+        <!-- Team Performance table -->
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="font-weight:600;font-size:13px;color:#111;">Team Performance</span>
+          <span style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:0.4px;color:#C2410C;background:#FFF7ED;border:1px solid #FED7AA;border-radius:4px;padding:2px 6px;">VISUALISATION</span>
+        </div>
+        <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+          <table class="mini-table" style="min-width:800px;">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Total Cases</th>
+                <th>Filed</th>
+                <th>Completed</th>
+                <th>Last Month Total</th>
+                <th>Filed Last Month</th>
+                <th>Completed Last Month</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Assignee name (paralegal)</td>
+                <td>Number</td>
+                <td>Number</td>
+                <td>Number</td>
+                <td>Number</td>
+                <td>Number</td>
+                <td>Number</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:11px;color:#9CA3AF;padding:6px 2px 2px;">Pagination controls</div>
+
+        <!-- Unassigned Cases table -->
+        <div style="margin-top:16px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span style="font-weight:600;font-size:13px;color:#111;">Unassigned Cases</span>
+            <span style="font-size:11px;color:#9CA3AF;">n total</span>
+          </div>
+          <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+            <table class="mini-table" style="min-width:400px;">
+              <thead>
+                <tr>
+                  <th>Unassigned Cases</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div style="display:flex;flex-direction:column;gap:2px;">
+                      <span>Contact name</span>
+                      <span style="font-size:10px;color:#9CA3AF;">Workflow name</span>
+                      <span style="font-size:10px;color:#9CA3AF;">Task status</span>
+                      <span style="font-size:10px;color:#9CA3AF;">Context</span>
+                    </div>
+                  </td>
+                  <td><button onclick="toggleAssignModal()" style="background:#F3F0FF;color:#7C3AED;border:1px solid #DDD6FE;border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer;">Assign</button> <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="dd-item dd-button-primary dd-item-spaced" href="workflows.html" style="cursor:pointer;text-decoration:none;justify-content:center;margin-top:6px;width:fit-content;margin-left:auto;display:inline-flex;">View all</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Assign Team Member Modal -->
+    <div id="assign-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);z-index:9998;" onclick="closeAssignModal()"></div>
+    <div id="assign-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.18);padding:24px 28px;z-index:9999;min-width:360px;max-width:440px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <span style="font-weight:600;font-size:15px;">Assign Team Member</span>
+        <button onclick="closeAssignModal()" style="background:none;border:none;font-size:18px;color:#9CA3AF;cursor:pointer;padding:0 2px;">✕</button>
+      </div>
+
+      <input type="text" placeholder="Search..." style="width:100%;padding:8px 10px;border:1px solid #E5E7EB;border-radius:8px;font-size:13px;margin-bottom:14px;box-sizing:border-box;">
+
+      <div style="font-weight:600;font-size:12px;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Team name</div>
+      <label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer;"><input type="checkbox" style="accent-color:#7C3AED;"> <span>Team member #1 <span style="color:#9CA3AF;font-size:11px;margin-left:4px;">member1@email.com</span></span></label>
+      <label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer;"><input type="checkbox" style="accent-color:#7C3AED;"> <span>Team member #2 <span style="color:#9CA3AF;font-size:11px;margin-left:4px;">member2@email.com</span></span></label>
+      <label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer;"><input type="checkbox" style="accent-color:#7C3AED;"> <span>Team member #3 <span style="color:#9CA3AF;font-size:11px;margin-left:4px;">member3@email.com</span></span></label>
+
+      <div style="font-weight:600;font-size:12px;color:#6B7280;text-transform:uppercase;letter-spacing:0.5px;margin:14px 0 8px;">Team name</div>
+      <label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer;"><input type="checkbox" style="accent-color:#7C3AED;"> <span>Team member #1 <span style="color:#9CA3AF;font-size:11px;margin-left:4px;">member1@email.com</span></span></label>
+      <label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer;"><input type="checkbox" style="accent-color:#7C3AED;"> <span>Team member #2 <span style="color:#9CA3AF;font-size:11px;margin-left:4px;">member2@email.com</span></span></label>
+      <label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer;"><input type="checkbox" style="accent-color:#7C3AED;"> <span>Team member #3 <span style="color:#9CA3AF;font-size:11px;margin-left:4px;">member3@email.com</span></span></label>
+
+      <button style="margin-top:16px;width:100%;padding:8px 0;background:#7C3AED;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Next</button>
+    </div>
+
+    <!-- ── SECTION 4: AI ACTIVITY & BOOKINGS ── -->
+    <div class="zone zone-list">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#F0F9FF;color:#0369A1;">Table</div>
+        <div class="zone-title">AI Activity &amp; Bookings</div>
+        <div class="zone-desc">AI activity and upcoming bookings. Shows a log of AI-initiated follow-ups with channel and timestamp, and a team-filtered view of upcoming consultation bookings.</div>
+      </div>
+      <div class="zone-body" style="padding:8px;min-width:0;">
+
+        <!-- AI Followup History table -->
+        <div style="font-weight:600;font-size:13px;color:#111;margin-bottom:8px;">AI Followup History</div>
+        <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+          <table class="mini-table" style="min-width:600px;">
+            <thead>
+              <tr>
+                <th>Contact</th>
+                <th>Message</th>
+                <th>Channel</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a href="contacts.html" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+                    <span style="width:20px;height:20px;border-radius:50%;background:#E5E7EB;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#6B7280;">A</span>
+                    Contact name
+                  </a>
+                </td>
+                <td>AI followed up with [name] via [channel]</td>
+                <td>Email / SMS</td>
+                <td style="white-space:nowrap;">Relative timestamp</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="dd-item dd-button-primary dd-item-spaced" href="workflows.html" style="cursor:pointer;text-decoration:none;justify-content:center;margin-top:6px;width:fit-content;margin-left:auto;display:inline-flex;">View all</a>
+
+        <!-- Upcoming Bookings table -->
+        <div style="margin-top:16px;">
+          <div style="font-weight:600;font-size:13px;color:#111;margin-bottom:8px;">Upcoming Bookings</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:11px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;cursor:pointer;"><span style="width:18px;height:18px;border-radius:50%;background:#DBEAFE;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#1D4ED8;">A</span> Team member</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:11px;background:#F9FAFB;border:1px solid #E5E7EB;color:#6B7280;cursor:pointer;"><span style="width:18px;height:18px;border-radius:50%;background:#E5E7EB;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#6B7280;">B</span> Team member</span>
+          </div>
+          <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+            <table class="mini-table" style="min-width:500px;">
+              <thead>
+                <tr>
+                  <th>Contact</th>
+                  <th>Booking</th>
+                  <th>Date &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <a href="contacts.html" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+                      <span style="width:20px;height:20px;border-radius:50%;background:#E5E7EB;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#6B7280;">A</span>
+                      Contact name
+                    </a>
+                  </td>
+                  <td>Consultation with [contact name]</td>
+                  <td style="white-space:nowrap;">Date and time</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="dd-item dd-button-primary dd-item-spaced" href="bookings.html" style="cursor:pointer;text-decoration:none;justify-content:center;margin-top:6px;width:fit-content;margin-left:auto;display:inline-flex;">View calendar</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /screen-inner -->
+</div><!-- /screen-outer -->
+
+<!-- ══ RUN SCRIPTS / CREATE WORKFLOWS MODAL ══ -->
+<div id="home-runscripts-overlay" onclick="closeRunScriptsModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+<div id="home-runscripts-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;width:480px;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.18);overflow:hidden;">
+
+  <!-- Header -->
+  <div style="display:flex;align-items:center;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;position:relative;">
+    <button onclick="closeRunScriptsModal()" style="background:#111;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer;color:white;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+    <div style="flex:1;text-align:center;font-size:14px;font-weight:600;color:#111;">Create workflows</div>
+    <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL / OVERLAY</span>
+  </div>
+
+  <!-- Body -->
+  <div style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px;">
+
+    <!-- Template select field -->
+    <div>
+      <div style="font-size:12px;color:#888;margin-bottom:8px;">Select Workflow Template</div>
+      <div class="dropdown-wrap">
+        <div class="row clickable has-dropdown" onclick="toggle('home-rs-select',this)" >
+          <div class="row-text"><div class="row-label">Workflow template #1 <span style="color:#aaa;font-weight:400;">(01/01/2025)</span></div></div>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="dropdown-panel" id="home-rs-select">
+          <div class="dd-item dd-item-spaced">
+            <span>Workflow template #1 <span style="color:#aaa;font-size:11px;">(01/01/2025)</span></span>
+            <span style="color:#888;font-size:12px;">✓</span>
+          </div>
+          <div class="dd-item">Workflow template #2 <span style="color:#aaa;font-size:11px;">(02/15/2025)</span></div>
+          <div class="dd-item">Workflow template #3 <span style="color:#aaa;font-size:11px;">(03/22/2025)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="dd-item dd-button-primary" style="justify-content:center;cursor:pointer;border-radius:10px;padding:12px;font-size:13px;font-weight:600;">
+      Create workflows
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ KEYBOARD SHORTCUTS PANEL ══ -->
+<div id="home-kb-overlay" onclick="closeKbModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.2);z-index:100;"></div>
+<div id="home-kb-modal" style="display:none;position:fixed;top:0;right:0;bottom:0;z-index:101;background:white;width:340px;box-shadow:-8px 0 40px rgba(0,0,0,0.12);overflow-y:auto;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">Keyboard Shortcuts</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">PANEL / OVERLAY</span>
+    </div>
+    <button onclick="closeKbModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+  <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+    <div style="font-size:10px;font-weight:700;color:#888;padding:8px 4px 2px;letter-spacing:0.5px;">GENERAL</div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">⌨️</span> Open Keyboard Shortcuts</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">⌘ /</span></div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">👥</span> Switch Teams</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">⌘ K</span></div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">🔍</span> Open Workflow Search</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">⌘ U</span></div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">⚡</span> Initiate Case</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">C</span></div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">📅</span> Initiate Booking</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">B</span></div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">💬</span> Open Customer Support Chat</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">G</span></div>
+    <div style="font-size:10px;font-weight:700;color:#888;padding:8px 4px 2px;letter-spacing:0.5px;">NAVIGATION</div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">🧱</span> Go to Building Blocks</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">F</span></div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">📦</span> Go to Services</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">S</span></div>
+    <div style="font-size:10px;font-weight:700;color:#888;padding:8px 4px 2px;letter-spacing:0.5px;">CASE</div>
+    <div class="dd-item dd-item-spaced"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">📂</span> Open Case Documents</span><span style="font-size:10px;font-family:monospace;background:#F0EDE8;padding:2px 6px;border-radius:4px;">D</span></div>
+  </div>
+</div>
+
+
+<!-- ══ INITIATE CASE MODAL ══ -->
+<div id="ic-overlay" onclick="closeInitiateCaseModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:200;"></div>
+<div id="ic-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:201;background:white;width:860px;max-height:88vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.18);overflow:hidden;flex-direction:column;">
+
+  <!-- Header -->
+  <div style="display:flex;align-items:center;padding:14px 18px 12px;border-bottom:1px solid #F0EDE8;flex-shrink:0;">
+    <button onclick="closeInitiateCaseModal()" style="background:#111;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer;color:white;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+    <div style="flex:1;text-align:center;font-size:14px;font-weight:700;color:#111;">Initiate Case</div>
+    <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+  </div>
+
+  <!-- Body: sidebar + content -->
+  <div style="display:grid;grid-template-columns:210px 1fr;flex:1;overflow:hidden;min-height:0;">
+
+    <!-- LEFT: Stepper sidebar -->
+    <div style="border-right:1px solid #F0EDE8;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:4px;background:#FAFAFA;">
+      <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;align-self:flex-start;margin-bottom:8px;letter-spacing:0.4px;">ZONE — Stepper Sidebar</div>
+
+      <!-- Step items — clicking switches right panel -->
+      <div class="ic-step" id="ic-step-btn-1" onclick="icGoStep(1)" style="cursor:pointer;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="ic-step-dot-1" style="width:20px;height:20px;border-radius:50%;background:#111;color:white;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+          <span style="font-size:12px;font-weight:700;color:#111;">Select Workflow</span>
+        </div>
+        <div id="ic-step-summary-1" style="display:none;font-size:10.5px;color:#888;margin-top:3px;margin-left:28px;line-height:1.4;">Workflow name (selected)</div>
+      </div>
+      <div style="width:1px;height:12px;background:#E5E7EB;margin-left:9px;"></div>
+
+      <div class="ic-step" id="ic-step-btn-2" onclick="icGoStep(2)" style="cursor:pointer;opacity:0.45;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="ic-step-dot-2" style="width:20px;height:20px;border-radius:50%;border:2px solid #D1D5DB;color:#9CA3AF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+          <span style="font-size:12px;font-weight:600;color:#9CA3AF;">Select Customer</span>
+        </div>
+        <div id="ic-step-summary-2" style="display:none;font-size:10.5px;color:#888;margin-top:3px;margin-left:28px;line-height:1.4;">Selected contact name</div>
+      </div>
+      <div style="width:1px;height:12px;background:#E5E7EB;margin-left:9px;"></div>
+
+      <div class="ic-step" id="ic-step-btn-3" onclick="icGoStep(3)" style="cursor:pointer;opacity:0.45;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="ic-step-dot-3" style="width:20px;height:20px;border-radius:50%;border:2px solid #D1D5DB;color:#9CA3AF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+          <span style="font-size:12px;font-weight:600;color:#9CA3AF;">Add Context</span>
+        </div>
+        <div id="ic-step-summary-3" style="display:none;font-size:10.5px;color:#888;margin-top:3px;margin-left:28px;line-height:1.4;"></div>
+      </div>
+      <div style="width:1px;height:12px;background:#E5E7EB;margin-left:9px;"></div>
+
+      <!-- Conditional steps — bankruptcy only -->
+      <div class="ic-step" id="ic-step-btn-4" onclick="icGoStep(4)" style="cursor:pointer;opacity:0.35;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="ic-step-dot-4" style="width:20px;height:20px;border-radius:50%;border:2px solid #D1D5DB;color:#9CA3AF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+          <span style="font-size:12px;font-weight:600;color:#9CA3AF;">Review Invoice <span style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:3px;padding:1px 4px;font-weight:700;">CONDITIONAL</span></span>
+        </div>
+      </div>
+      <div style="width:1px;height:12px;background:#E5E7EB;margin-left:9px;"></div>
+
+      <div class="ic-step" id="ic-step-btn-5" onclick="icGoStep(5)" style="cursor:pointer;opacity:0.35;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="ic-step-dot-5" style="width:20px;height:20px;border-radius:50%;border:2px solid #D1D5DB;color:#9CA3AF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>
+          <span style="font-size:12px;font-weight:600;color:#9CA3AF;">Payment Method <span style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:3px;padding:1px 4px;font-weight:700;">CONDITIONAL</span></span>
+        </div>
+      </div>
+      <div style="width:1px;height:12px;background:#E5E7EB;margin-left:9px;"></div>
+
+      <div class="ic-step" id="ic-step-btn-6" onclick="icGoStep(6)" style="cursor:pointer;opacity:0.35;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="ic-step-dot-6" style="width:20px;height:20px;border-radius:50%;border:2px solid #D1D5DB;color:#9CA3AF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">6</div>
+          <span style="font-size:12px;font-weight:600;color:#9CA3AF;">Select Attorney <span style="font-size:9px;background:#FEF3C7;color:#92400E;border-radius:3px;padding:1px 4px;font-weight:700;">CONDITIONAL</span></span>
+        </div>
+      </div>
+      <div style="width:1px;height:12px;background:#E5E7EB;margin-left:9px;"></div>
+
+      <div class="ic-step" id="ic-step-btn-7" onclick="icGoStep(7)" style="cursor:pointer;opacity:0.45;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="ic-step-dot-7" style="width:20px;height:20px;border-radius:50%;border:2px solid #D1D5DB;color:#9CA3AF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">7</div>
+          <span style="font-size:12px;font-weight:600;color:#9CA3AF;">Assign Owners</span>
+        </div>
+        <div id="ic-step-summary-7" style="display:none;font-size:10.5px;color:#888;margin-top:3px;margin-left:28px;line-height:1.4;">Assigned role name</div>
+      </div>
+      <div style="width:1px;height:12px;background:#E5E7EB;margin-left:9px;"></div>
+
+      <div class="ic-step" id="ic-step-btn-8" onclick="icGoStep(8)" style="cursor:pointer;opacity:0.45;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="ic-step-dot-8" style="width:20px;height:20px;border-radius:50%;border:2px solid #D1D5DB;color:#9CA3AF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">8</div>
+          <span style="font-size:12px;font-weight:600;color:#9CA3AF;">Review</span>
+        </div>
+      </div>
+
+      <!-- Sidebar state key -->
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid #F0EDE8;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:9px;font-weight:700;color:#888;letter-spacing:0.4px;">STEP STATES</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div style="width:16px;height:16px;border-radius:50%;background:#111;flex-shrink:0;"></div>
+          <span style="font-size:10px;color:#555;">Active — bold black text</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div style="width:16px;height:16px;border-radius:50%;background:#10B981;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:white;font-size:9px;">✓</div>
+          <span style="font-size:10px;color:#555;">Completed — green ✓ + summary text</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div style="width:16px;height:16px;border-radius:50%;border:2px solid #D1D5DB;flex-shrink:0;"></div>
+          <span style="font-size:10px;color:#555;">Upcoming — grey circle + grey text</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Step content -->
+    <div style="overflow-y:auto;padding:20px 20px 24px;display:flex;flex-direction:column;gap:0;">
+
+      <!-- ── STEP 1: Select Workflow ── -->
+      <div id="ic-content-1" class="ic-content">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px;">Select Workflow</div>
+        <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:12px;letter-spacing:0.4px;">ZONE — Step Content</div>
+
+        <!-- Search -->
+        <div style="position:relative;margin-bottom:10px;">
+          <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#BBB;font-size:12px;">⌕</span>
+          <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:7px 10px 7px 28px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Search for a workflow" />
+        </div>
+
+        <!-- Product group label -->
+        <div style="font-size:11px;font-weight:700;color:#555;margin-bottom:6px;">Select product</div>
+
+        <!-- Product group #1 — open -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:6px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-pg-1',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Product group #1</span>
+            <span style="font-size:10.5px;color:#888;margin-right:4px;">3 workflows</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-pg-1" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item dd-item-spaced">Workflow #1 <span style="font-size:12px;font-weight:600;color:#3B82F6;cursor:pointer;">Initiate</span></div>
+            <div class="dd-item dd-item-spaced">Workflow #2 <span style="font-size:12px;font-weight:600;color:#3B82F6;cursor:pointer;">Initiate</span></div>
+            <div class="dd-item dd-item-spaced">Workflow #3 <span style="font-size:12px;font-weight:600;color:#3B82F6;cursor:pointer;">Initiate</span></div>
+          </div>
+        </div>
+
+        <!-- Product group #2 — closed -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:6px;">
+          <div class="row clickable has-dropdown" onclick="toggle('ic-pg-2',this)" style="border-radius:0;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Product group #2</span>
+            <span style="font-size:10.5px;color:#888;margin-right:4px;">2 workflows</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-pg-2" class="dropdown-panel" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item dd-item-spaced">Workflow #1 <span style="font-size:12px;font-weight:600;color:#3B82F6;cursor:pointer;">Initiate</span></div>
+            <div class="dd-item dd-item-spaced">Workflow #2 <span style="font-size:12px;font-weight:600;color:#3B82F6;cursor:pointer;">Initiate</span></div>
+          </div>
+        </div>
+
+        <!-- Product group #3 — faded -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;opacity:0.4;margin-bottom:6px;">
+          <div class="row clickable has-dropdown" style="border-radius:0;pointer-events:none;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Product group #3</span>
+            <span style="font-size:10.5px;color:#888;margin-right:4px;">n workflows</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+
+        <!-- Anatomy key -->
+
+        <div class="dd-item dd-button-primary" onclick="icGoStep(2)" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;margin-top:8px;">Next</div>
+      </div>
+
+      <!-- ── STEP 2: Select Customer ── -->
+      <div id="ic-content-2" class="ic-content" style="display:none;">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px;">Select Customer</div>
+        <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:12px;letter-spacing:0.4px;">ZONE — Step Content</div>
+
+        <!-- Create new contact CTA -->
+        <button style="width:100%;background:#EFF6FF;color:#1D4ED8;border:1.5px solid #BFDBFE;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:10px;text-align:left;">＋ Create new contact</button>
+
+        <!-- Search -->
+        <div style="position:relative;margin-bottom:10px;">
+          <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#BBB;font-size:12px;">⌕</span>
+          <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:7px 10px 7px 28px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Search contacts" />
+        </div>
+
+        <!-- Contact list -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;">
+          <!-- Selected contact -->
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#EFF6FF;border-bottom:1px solid #DBEAFE;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#3B82F6;color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">CN</div>
+            <div style="flex:1;">
+              <div style="font-size:12px;font-weight:600;color:#111;">Contact #1</div>
+              <div style="font-size:11px;color:#888;">contact1@email.com</div>
+            </div>
+            <div style="width:16px;height:16px;border-radius:50%;background:#3B82F6;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><div style="width:6px;height:6px;border-radius:50%;background:white;"></div></div>
+          </div>
+          <!-- Unselected contacts -->
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #F5F3F0;opacity:0.6;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#9CA3AF;color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">C2</div>
+            <div style="flex:1;">
+              <div style="font-size:12px;font-weight:600;color:#111;">Contact #2</div>
+              <div style="font-size:11px;color:#888;">contact2@email.com</div>
+            </div>
+            <div style="width:16px;height:16px;border-radius:50%;border:2px solid #D1D5DB;flex-shrink:0;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;opacity:0.35;">
+            <div style="width:30px;height:30px;border-radius:50%;background:#E5E7EB;flex-shrink:0;"></div>
+            <div style="flex:1;"><div style="height:10px;background:#F3F4F6;border-radius:4px;width:60%;"></div></div>
+            <div style="width:16px;height:16px;border-radius:50%;border:2px solid #D1D5DB;flex-shrink:0;"></div>
+          </div>
+        </div>
+
+        <!-- Anatomy key -->
+
+        <div class="dd-item dd-button-primary" onclick="icGoStep(3)" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;margin-top:8px;">Next</div>
+      </div>
+
+      <!-- ── STEP 3: Add Context ── -->
+      <div id="ic-content-3" class="ic-content" style="display:none;">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px;">Add Context</div>
+        <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:4px;letter-spacing:0.4px;">ZONE — Step Content</div>
+        <div style="font-size:10px;color:#F59E0B;font-weight:600;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:4px 8px;margin-bottom:12px;">⚠ Conditional — content varies by workflow type selected in Step 1</div>
+
+        <!-- Variant tabs -->
+        <div style="display:flex;gap:6px;margin-bottom:14px;">
+          <button onclick="icContextTab('immigration')" id="ic-ctx-tab-immigration" style="font-size:11px;font-weight:600;padding:5px 12px;border:1.5px solid #C4B5FD;background:#EDE9FF;color:#5B21B6;cursor:pointer;">Variant A: Immigration</button>
+          <button onclick="icContextTab('bankruptcy')" id="ic-ctx-tab-bankruptcy" style="font-size:11px;font-weight:600;padding:5px 12px;border:1.5px solid #E5E7EB;background:#F9FAFB;color:#555;cursor:pointer;">Variant B: Bankruptcy</button>
+        </div>
+
+        <!-- Variant A: Immigration -->
+        <div id="ic-ctx-immigration">
+
+          <!-- Employer -->
+          <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+            <div class="row clickable has-dropdown open" onclick="toggle('ic-ctx-employer',this)" style="border-radius:0;background:#F8F7F4;">
+              <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Employer</span>
+              <span class="chevron">▾</span>
+            </div>
+            <div id="ic-ctx-employer" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+              <div class="dd-item">Name field <span style="color:#EF4444;font-size:10px;">required</span></div>
+              <div class="dd-item">Email field <span style="color:#EF4444;font-size:10px;">required</span></div>
+              <div class="dd-item">Contact is Employer toggle</div>
+            </div>
+          </div>
+
+          <!-- Employee -->
+          <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+            <div class="row clickable has-dropdown open" onclick="toggle('ic-ctx-employee',this)" style="border-radius:0;background:#F8F7F4;">
+              <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Employee</span>
+              <span class="chevron">▾</span>
+            </div>
+            <div id="ic-ctx-employee" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+              <div class="dd-item">Contact is Employee toggle (on)</div>
+              <div class="dd-item">Selected contact pre-filled <span style="color:#BBB;font-size:10px;">← Step 2</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Variant B: Bankruptcy -->
+        <div id="ic-ctx-bankruptcy" style="display:none;">
+
+          <!-- Filing type -->
+          <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+            <div class="row clickable has-dropdown open" onclick="toggle('ic-ctx-filing',this)" style="border-radius:0;background:#F8F7F4;">
+              <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Filing type <span style="color:#BBB;font-size:10px;font-weight:400;">← Workflow #1</span></span>
+              <span class="chevron">▾</span>
+            </div>
+            <div id="ic-ctx-filing" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+              <div class="dd-item">Workflow #1 (Individual filing)</div>
+              <div class="dd-item">Workflow #1 (Joint filing)</div>
+            </div>
+          </div>
+
+          <!-- Spouse -->
+          <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+            <div class="row clickable has-dropdown open" onclick="toggle('ic-ctx-spouse',this)" style="border-radius:0;background:#F8F7F4;">
+              <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Spouse <span style="color:#BBB;font-size:10px;font-weight:400;">← Joint filing only</span></span>
+              <span class="chevron">▾</span>
+            </div>
+            <div id="ic-ctx-spouse" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+              <div class="dd-item">Name field</div>
+              <div class="dd-item">Email field</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="dd-item dd-button-primary" onclick="icGoStep(7)" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;margin-top:8px;">Next</div>
+      </div>
+
+      <!-- ── STEP 4: Review Invoice (CONDITIONAL) ── -->
+      <div id="ic-content-4" class="ic-content" style="display:none;">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px;">Review Invoice</div>
+        <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:4px;letter-spacing:0.4px;">ZONE — Step Content</div>
+        <div style="font-size:10px;color:#F59E0B;font-weight:600;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:4px 8px;margin-bottom:12px;">⚠ Conditional — bankruptcy workflows only</div>
+
+        <!-- Select invoice template dropdown -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-inv-templates',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Select invoice template</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-inv-templates" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Invoice template #1</div>
+            <div class="dd-item">Invoice template #2</div>
+            <div class="dd-item">Invoice template #3</div>
+          </div>
+        </div>
+
+        <!-- Selected invoice template details preview — dynamic zone -->
+        <div style="border:1.5px dashed #C4B5FD;border-radius:10px;background:#F5F3FF;padding:14px 16px;margin-bottom:8px;">
+          <div style="font-size:9px;font-weight:700;color:#8B5CF6;letter-spacing:0.4px;margin-bottom:6px;">ZONE — Selected invoice template details preview</div>
+          <div style="font-size:11px;color:#7C3AED;line-height:1.5;">Renders the Building Blocks detail panel for the selected invoice template. Content is dynamic — updates when selection changes above.</div>
+        </div>
+
+        <div class="dd-item dd-button-primary" onclick="icGoStep(5)" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;margin-top:8px;">Next</div>
+      </div>
+
+      <!-- ── STEP 5: Payment Method (CONDITIONAL) ── -->
+      <div id="ic-content-5" class="ic-content" style="display:none;">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px;">Payment Method</div>
+        <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:4px;letter-spacing:0.4px;">ZONE — Step Content</div>
+        <div style="font-size:10px;color:#F59E0B;font-weight:600;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:4px 8px;margin-bottom:12px;">⚠ Conditional — bankruptcy workflows only</div>
+
+        <!-- Create payment plan toggle -->
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <div style="width:16px;height:16px;border:1.5px solid #CBD5E1;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+          <span style="font-size:12px;font-weight:600;color:#111;">Create payment plan</span>
+        </div>
+
+        <!-- Payment amount -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-pay-amount',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Payment amount</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-pay-amount" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Initial amount field</div>
+            <div class="dd-item">Currency display (USD)</div>
+          </div>
+        </div>
+
+        <!-- Payment information -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-pay-info',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Payment information</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-pay-info" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Card number field + Autofill link</div>
+            <div class="dd-item">Expiry field (MM/YY)</div>
+            <div class="dd-item">CVC field</div>
+            <div class="dd-item">Name on card field</div>
+          </div>
+        </div>
+
+
+        <div style="display:flex;gap:8px;margin-top:8px;"><div class="dd-item dd-button-primary" onclick="icGoStep(6)" style="flex:1;justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;">Next</div><div class="dd-item" style="font-size:12px;color:#6B7280;text-decoration:underline;cursor:pointer;padding:0 12px;justify-content:center;">Skip</div></div>
+      </div>
+
+      <!-- ── STEP 6: Select Attorney (CONDITIONAL) ── -->
+      <div id="ic-content-6" class="ic-content" style="display:none;">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px;">Select Attorney</div>
+        <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:4px;letter-spacing:0.4px;">ZONE — Step Content</div>
+        <div style="font-size:10px;color:#F59E0B;font-weight:600;background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:4px 8px;margin-bottom:12px;">⚠ Conditional — bankruptcy workflows only</div>
+
+        <div style="position:relative;margin-bottom:10px;">
+          <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#BBB;font-size:12px;">⌕</span>
+          <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:7px 10px 7px 28px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Search attorneys" />
+        </div>
+
+        <!-- Attorney roster -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-atty-roster',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Attorney roster</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-atty-roster" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item" style="background:#EFF6FF;color:#3B82F6;font-weight:600;">None (default) <span style="float:right;">✓</span></div>
+            <div class="dd-item">Attorney #1</div>
+            <div class="dd-item">Attorney #2</div>
+          </div>
+        </div>
+
+        <div class="dd-item dd-button-primary" onclick="icGoStep(7)" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;margin-top:8px;">Next</div>
+      </div>
+
+      <!-- ── STEP 7: Assign Owners ── -->
+      <div id="ic-content-7" class="ic-content" style="display:none;">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px;">Assign Owners</div>
+        <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:12px;letter-spacing:0.4px;">ZONE — Step Content</div>
+
+        <div style="position:relative;margin-bottom:10px;">
+          <span style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#BBB;font-size:12px;">⌕</span>
+          <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:7px 10px 7px 28px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Filter by team, name or email" />
+        </div>
+
+        <!-- Documents Team -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-team-docs',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Documents Team</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-team-docs" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item" style="background:#EFF6FF;">Team member #1 <span style="float:right;color:#3B82F6;">●</span></div>
+            <div class="dd-item">Team member #2</div>
+          </div>
+        </div>
+
+        <!-- Paralegal -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-team-para',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Paralegal</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-team-para" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Paralegal #1</div>
+            <div class="dd-item">Paralegal #2</div>
+          </div>
+        </div>
+
+        <!-- Attorney -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-team-atty',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Attorney</span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-team-atty" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Attorney #1</div>
+          </div>
+        </div>
+
+        <div class="dd-item dd-button-primary" onclick="icGoStep(8)" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;margin-top:8px;">Next</div>
+      </div>
+
+      <!-- ── STEP 8: Review ── -->
+      <div id="ic-content-8" class="ic-content" style="display:none;">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px;">Review</div>
+        <div style="font-size:9px;font-weight:700;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 7px;display:inline-block;margin-bottom:12px;letter-spacing:0.4px;">ZONE — Step Content</div>
+
+
+        <!-- Workflow -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-rev-workflow',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Workflow <span style="font-size:10px;color:#BBB;font-weight:400;">← Step 1</span></span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-rev-workflow" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Attorney Recommendation: Product group #1: Workflow #1</div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-rev-contact',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Contact <span style="font-size:10px;color:#BBB;font-weight:400;">← Step 2</span></span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-rev-contact" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Avatar + Contact name + Firm name</div>
+          </div>
+        </div>
+
+        <!-- Context -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-rev-context',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Context <span style="font-size:10px;color:#BBB;font-weight:400;">← Step 3</span></span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-rev-context" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Employer name · employer email</div>
+            <div class="dd-item">Contact name · contact@email.com</div>
+          </div>
+        </div>
+
+        <!-- Invoice summary -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-rev-invoice',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Invoice summary <span style="font-size:10px;color:#BBB;font-weight:400;">← Step 4</span></span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-rev-invoice" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Invoice name (e.g. Workflow Invoice)</div>
+            <div class="dd-item dd-item-spaced">Attorney fees <span style="color:#888;">amount · USD</span></div>
+            <div class="dd-item dd-item-spaced">Case costs <span style="color:#888;">amount · USD</span></div>
+            <div class="dd-item dd-item-spaced" style="font-weight:700;color:#111;">Total <span style="color:#111;">amount · USD</span></div>
+          </div>
+        </div>
+
+        <!-- Assigned team -->
+        <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;margin-bottom:8px;">
+          <div class="row clickable has-dropdown open" onclick="toggle('ic-rev-team',this)" style="border-radius:0;background:#F8F7F4;">
+            <span style="font-size:12px;font-weight:600;color:#111;flex:1;">Assigned team <span style="font-size:10px;color:#BBB;font-weight:400;">← Step 7</span></span>
+            <span class="chevron">▾</span>
+          </div>
+          <div id="ic-rev-team" class="dropdown-panel show" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+            <div class="dd-item">Documents Team: Team member #1</div>
+            <div class="dd-item">Paralegal: Paralegal #1</div>
+          </div>
+        </div>
+
+        <div class="dd-item dd-button-primary" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;margin-top:8px;">Initiate the case</div>
+
+      </div>
+
+    </div><!-- /right content -->
+  </div><!-- /body grid -->
+</div><!-- /ic-modal -->
+
+
+<!-- ══ INITIATE BOOKING MODAL ══ -->
+<div id="ib-overlay" onclick="closeInitiateBookingModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:200;"></div>
+<div id="ib-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:201;background:white;width:500px;max-height:80vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.18);overflow:hidden;flex-direction:column;">
+
+  <!-- Header -->
+  <div style="display:flex;align-items:center;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;flex-shrink:0;">
+    <button onclick="closeInitiateBookingModal()" style="background:#111;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer;color:white;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+    <div style="flex:1;text-align:center;font-size:14px;font-weight:700;color:#111;">Initiate Booking</div>
+    <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+  </div>
+
+  <!-- Subheader -->
+  <div style="padding:12px 16px 0;font-size:12px;font-weight:700;color:#333;flex-shrink:0;">Select consultation</div>
+
+  <!-- Scrollable consultation list -->
+  <div style="overflow-y:auto;padding:10px 16px 20px;display:flex;flex-direction:column;gap:6px;">
+
+    <!-- Service #1 -->
+    <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;">
+      <div class="row clickable has-dropdown" onclick="toggleIBCard('ib-svc-1',this)" style="border-radius:0;">
+        <span style="font-size:16px;flex-shrink:0;">📅</span>
+        <div style="flex:1;font-size:12px;font-weight:600;color:#111;">Service #1</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div id="ib-svc-1" class="dropdown-panel" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+        <div class="dd-item">Service name</div>
+        <div class="dd-item">Service type</div>
+        <div class="dd-item dd-button-primary" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;">Initiate</div>
+      </div>
+    </div>
+
+    <!-- Service #2 -->
+    <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;">
+      <div class="row clickable has-dropdown" onclick="toggleIBCard('ib-svc-2',this)" style="border-radius:0;">
+        <span style="font-size:16px;flex-shrink:0;">📅</span>
+        <div style="flex:1;font-size:12px;font-weight:600;color:#111;">Service #2</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div id="ib-svc-2" class="dropdown-panel" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+        <div class="dd-item">Service name</div>
+        <div class="dd-item">Service type</div>
+        <div class="dd-item dd-button-primary" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;">Initiate</div>
+      </div>
+    </div>
+
+    <!-- Service #3 -->
+    <div style="border:1.5px solid #E8E5DF;border-radius:10px;overflow:hidden;">
+      <div class="row clickable has-dropdown" onclick="toggleIBCard('ib-svc-3',this)" style="border-radius:0;">
+        <span style="font-size:16px;flex-shrink:0;">📅</span>
+        <div style="flex:1;font-size:12px;font-weight:600;color:#111;">Service #3</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div id="ib-svc-3" class="dropdown-panel" style="border-radius:0;margin-top:0;border-top:1px solid #F0EDE8;box-shadow:none;">
+        <div class="dd-item">Service name</div>
+        <div class="dd-item">Service type</div>
+        <div class="dd-item dd-button-primary" style="justify-content:center;font-size:13px;font-weight:700;padding:11px;cursor:pointer;">Initiate</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /ib-modal -->
+
+
+<script src="../shared/overlays.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  // Run Scripts modal
+  function toggleRunScriptsModal() {
+    const modal = document.getElementById('home-runscripts-modal');
+    const overlay = document.getElementById('home-runscripts-overlay');
+    const isOpen = modal.style.display !== 'none';
+    modal.style.display = isOpen ? 'none' : 'block';
+    overlay.style.display = isOpen ? 'none' : 'block';
+  }
+  function closeRunScriptsModal() {
+    document.getElementById('home-runscripts-modal').style.display = 'none';
+    document.getElementById('home-runscripts-overlay').style.display = 'none';
+  }
+
+  // Keyboard Shortcuts panel
+  function toggleKbModal() {
+    const modal = document.getElementById('home-kb-modal');
+    const overlay = document.getElementById('home-kb-overlay');
+    const isOpen = modal.style.display !== 'none';
+    modal.style.display = isOpen ? 'none' : 'block';
+    overlay.style.display = isOpen ? 'none' : 'block';
+  }
+  function closeKbModal() {
+    document.getElementById('home-kb-modal').style.display = 'none';
+    document.getElementById('home-kb-overlay').style.display = 'none';
+  }
+
+  // Assign Team Member modal
+  function toggleAssignModal() {
+    var o = document.getElementById('assign-overlay');
+    var m = document.getElementById('assign-modal');
+    var show = o.style.display === 'none';
+    o.style.display = show ? 'block' : 'none';
+    m.style.display = show ? 'block' : 'none';
+  }
+  function closeAssignModal() {
+    document.getElementById('assign-overlay').style.display = 'none';
+    document.getElementById('assign-modal').style.display = 'none';
+  }
+
+  // Initiate Booking modal
+  function openInitiateBookingModal() {
+    document.getElementById('ib-modal').style.display = 'flex';
+    document.getElementById('ib-overlay').style.display = 'block';
+  }
+  function closeInitiateBookingModal() {
+    document.getElementById('ib-modal').style.display = 'none';
+    document.getElementById('ib-overlay').style.display = 'none';
+  }
+  function toggleIBCard(id, row) {
+    const panel = document.getElementById(id);
+    if (!panel) return;
+    const isOpen = panel.classList.contains('show');
+    ['ib-svc-1','ib-svc-2','ib-svc-3'].forEach(sid => {
+      const p = document.getElementById(sid);
+      if (p) p.classList.remove('show');
+    });
+    document.querySelectorAll('[onclick^="toggleIBCard"]').forEach(r => r.classList.remove('open'));
+    if (!isOpen) {
+      panel.classList.add('show');
+      row.classList.add('open');
+    }
+  }
+
+  // Initiate Case modal
+  var icCurrentStep = 1;
+  function openInitiateCaseModal() {
+    document.getElementById('ic-modal').style.display = 'flex';
+    document.getElementById('ic-overlay').style.display = 'block';
+    icGoStep(1);
+  }
+  function closeInitiateCaseModal() {
+    document.getElementById('ic-modal').style.display = 'none';
+    document.getElementById('ic-overlay').style.display = 'none';
+  }
+  function icGoStep(n) {
+    document.querySelectorAll('.ic-content').forEach(el => el.style.display = 'none');
+    var target = document.getElementById('ic-content-' + n);
+    if (target) target.style.display = 'flex', target.style.flexDirection = 'column';
+    for (var i = 1; i <= 8; i++) {
+      var dot = document.getElementById('ic-step-dot-' + i);
+      var btn = document.getElementById('ic-step-btn-' + i);
+      var summary = document.getElementById('ic-step-summary-' + i);
+      if (!dot) continue;
+      if (i < n) {
+        dot.style.background = '#10B981';
+        dot.style.border = 'none';
+        dot.style.color = 'white';
+        dot.textContent = '\u2713';
+        if (btn) btn.style.opacity = '1';
+        if (summary) summary.style.display = 'block';
+      } else if (i === n) {
+        dot.style.background = '#111';
+        dot.style.border = 'none';
+        dot.style.color = 'white';
+        dot.textContent = i;
+        if (btn) btn.style.opacity = '1';
+        var label = btn ? btn.querySelector('span') : null;
+        if (label) label.style.color = '#111';
+      } else {
+        dot.style.background = 'transparent';
+        dot.style.border = '2px solid #D1D5DB';
+        dot.style.color = '#9CA3AF';
+        dot.textContent = i;
+        if (btn) btn.style.opacity = (i === 4 || i === 5 || i === 6) ? '0.35' : '0.45';
+        if (summary) summary.style.display = 'none';
+      }
+    }
+    icCurrentStep = n;
+  }
+  function icContextTab(variant) {
+    document.getElementById('ic-ctx-immigration').style.display = variant === 'immigration' ? 'block' : 'none';
+    document.getElementById('ic-ctx-bankruptcy').style.display = variant === 'bankruptcy' ? 'block' : 'none';
+    document.getElementById('ic-ctx-tab-immigration').style.background = variant === 'immigration' ? '#EDE9FF' : '#F9FAFB';
+    document.getElementById('ic-ctx-tab-immigration').style.borderColor = variant === 'immigration' ? '#C4B5FD' : '#E5E7EB';
+    document.getElementById('ic-ctx-tab-immigration').style.color = variant === 'immigration' ? '#5B21B6' : '#555';
+    document.getElementById('ic-ctx-tab-bankruptcy').style.background = variant === 'bankruptcy' ? '#EDE9FF' : '#F9FAFB';
+    document.getElementById('ic-ctx-tab-bankruptcy').style.borderColor = variant === 'bankruptcy' ? '#C4B5FD' : '#E5E7EB';
+    document.getElementById('ic-ctx-tab-bankruptcy').style.color = variant === 'bankruptcy' ? '#5B21B6' : '#555';
+  }
+</script>
+
+</body>
+</html>

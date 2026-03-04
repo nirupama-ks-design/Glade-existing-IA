@@ -1,0 +1,2880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glade — Your Account Screen Map</title>
+<link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+
+<div class="page-header">
+  <div class="logo-row">
+    <div class="logo">G</div>
+    <h1 id="page-title">Glade — Your Account Screen Map</h1>
+  </div>
+  <div class="hint">click dropdowns ▾ to expand</div>
+</div>
+
+<div id="section-youraccount" class="screen-outer">
+
+  <!-- NAV -->
+  <div class="zone zone-nav">
+    <div class="zone-header">
+      <div class="zone-tag" style="background:#EEF2FF;color:#4338CA;">Nav</div>
+      <div class="zone-title">Main Nav Bar</div>
+      <div class="zone-desc">Persistent on every page.</div>
+    </div>
+    <div class="zone-body">
+      <a class="nav-item" href="home.html"><span class="nav-icon">🏠</span>Home</a>
+      <a class="nav-item" href="inbox.html"><span class="nav-icon">📬</span>Inbox</a>
+      <a class="nav-item" href="supportchats.html"><span class="nav-icon">💬</span>Support Chats</a>
+      <a class="nav-item" href="workflows.html"><span class="nav-icon">🔀</span>Workflows</a>
+      <a class="nav-item" href="contacts.html"><span class="nav-icon">👥</span>Contacts</a>
+      <a class="nav-item" href="payments.html"><span class="nav-icon">💰</span>Transactions</a>
+      <a class="nav-item" href="bookings.html"><span class="nav-icon">📅</span>Bookings</a>
+      <a class="nav-item" href="workreporting.html"><span class="nav-icon">📊</span>Workflow Reporting</a>
+      <div class="divider"></div>
+      <div class="nav-item nav-active"><span class="nav-icon">👤</span>Your Account</div>
+    </div>
+  </div>
+
+  <!-- INNER: controls + detail -->
+  <div class="screen-inner two-col-wide">
+
+    <!-- CONTROLS -->
+    <div class="col-stack">
+      <div class="zone zone-blue">
+        <div class="zone-header">
+          <div class="zone-tag" style="background:#FFFBEB;color:#B45309;">Controls</div>
+          <div class="zone-title">Your Account</div>
+          <div class="zone-desc">Firm settings, team management, integrations, and personal account options.</div>
+        </div>
+        <div class="zone-body">
+
+          <!-- Your AI Agents -->
+          <div id="ya-row-aiagents" class="row ya-active clickable" onclick="yaDetail('aiagents', this)"><span class="row-icon">🤖</span><div class="row-text"><div class="row-label" style="color:#5B21B6;font-weight:700;">Your AI Agents</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="row clickable" onclick="yaDetail('buildingblocks', this)"><span class="row-icon">🧩</span><div class="row-text"><div class="row-label">Building Blocks</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="row clickable" onclick="yaDetail('services', this)"><span class="row-icon">📦</span><div class="row-text"><div class="row-label">Services</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+
+          <div class="divider"></div>
+
+          <!-- Business Details sub-header -->
+          <div class="sub-section-header" style="margin:4px 0 2px;background:none;border:none;">🏢 Business Details</div>
+          <div class="row clickable" onclick="yaDetail('bizdetails', this)"><span class="row-icon">✏️</span><div class="row-text"><div class="row-label">Edit Business Details</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="row clickable" onclick="yaDetail('team', this)"><span class="row-icon">👥</span><div class="row-text"><div class="row-label">Team</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="row clickable" onclick="yaDetail('workflowroles', this)"><span class="row-icon">🎭</span><div class="row-text"><div class="row-label">Workflow Roles</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="dd-item dd-button has-dropdown" style="cursor:pointer;" onclick="toggleGladeAIModal()"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">🌐</span> Add Glade AI to my website</span><span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span></div>
+          <div class="row clickable" onclick="yaDetail('billing', this)"><span class="row-icon">💳</span><div class="row-text"><div class="row-label">Plans and Billing</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="row clickable" onclick="yaDetail('integrations', this)"><span class="row-icon">🔌</span><div class="row-text"><div class="row-label">Integrations</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="row clickable" onclick="yaDetail('customstatuses', this)"><span class="row-icon">🏷</span><div class="row-text"><div class="row-label">Custom Statuses</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+
+          <div class="divider"></div>
+
+          <!-- Follow-ups sub-header -->
+          <div class="sub-section-header" style="margin:4px 0 2px;background:none;border:none;">↩️ Follow-ups</div>
+          <div class="row clickable" onclick="yaDetail('sms', this)"><span class="row-icon">💬</span><div class="row-text"><div class="row-label">SMS</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+
+          <div class="divider"></div>
+
+          <!-- Your Account Details sub-header -->
+          <div class="sub-section-header" style="margin:4px 0 2px;background:none;border:none;">👤 Your Account Details</div>
+          <div class="row clickable" onclick="yaDetail('editprofile', this)"><span class="row-icon">🖊</span><div class="row-text"><div class="row-label">Edit Profile</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="row clickable" onclick="yaDetail('attorney', this)"><span class="row-icon">⚖️</span><div class="row-text"><div class="row-label">Attorney Information</div></div><span style="font-size:10px;color:#3B82F6;margin-left:auto;">→</span></div>
+          <div class="row" style="opacity:0.6;cursor:default;"><span class="row-icon">🚪</span><div class="row-text"><div class="row-label" style="color:#DC2626;">Log out</div></div></div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="zone zone-detail">
+      <div class="zone-header">
+        <div class="zone-tag" style="background:#F5F3FF;color:#6D28D9;">Detail</div>
+        <div class="zone-title">Detail Panel</div>
+        <div class="zone-desc">Opens when a settings item is selected from the controls panel.</div>
+      </div>
+      <div class="zone-body">
+
+        <!-- Empty state -->
+        <div id="ya-detail-empty" class="note-label" style="padding:16px;text-align:center;">← Select a settings item to see its detail view</div>
+
+        <!-- Your AI Agents detail -->
+        <div id="ya-detail-aiagents" style="display:none;">
+
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;">🤖 Your AI Agents</div>
+
+          <!-- Customer Management Agent -->
+          <div class="sub-section-header" style="background:none;border:none;">👥 Customer Management Agent</div>
+          <div class="sub-section-body">
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('ya-dd-cmvoice', this)">
+                <span class="row-icon">🎙</span>
+                <div class="row-text"><div class="row-label">Tone of voice</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="ya-dd-cmvoice">
+                <div class="dropdown-wrap">
+                  <div class="dd-item" style="cursor:pointer;" onclick="openAiPanel('cmvoice')">
+                    <span class="dd-icon">✏️</span> Customize tone of voice
+                    <span style="font-size:8px;font-weight:700;font-family:monospace;background:#F3F4F6;color:#6B7280;border-radius:4px;padding:1px 5px;margin-left:6px;letter-spacing:0.3px;">PANEL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('ya-dd-cmfaq', this)">
+                <span class="row-icon">❓</span>
+                <div class="row-text"><div class="row-label">Provide an FAQ</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="ya-dd-cmfaq">
+                <div class="dropdown-wrap">
+                  <div class="dd-item" style="cursor:pointer;" onclick="openAiPanel('cmfaq')">
+                    <span class="dd-icon">📋</span> Provide an FAQ
+                    <span style="font-size:8px;font-weight:700;font-family:monospace;background:#F3F4F6;color:#6B7280;border-radius:4px;padding:1px 5px;margin-left:6px;letter-spacing:0.3px;">PANEL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Exemptions Agent -->
+          <div class="sub-section-header" style="background:none;border:none;">💲 Exemptions Agent</div>
+          <div class="sub-section-body">
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('ya-dd-exempt', this)">
+                <span class="row-icon">📝</span>
+                <div class="row-text"><div class="row-label">Add exemption instructions</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="ya-dd-exempt">
+                <div class="dropdown-wrap">
+                  <div class="dd-item" style="cursor:pointer;" onclick="openAiPanel('exempt')">
+                    <span class="dd-icon">➕</span> Add specialized instructions
+                    <span style="font-size:8px;font-weight:700;font-family:monospace;background:#F3F4F6;color:#6B7280;border-radius:4px;padding:1px 5px;margin-left:6px;letter-spacing:0.3px;">PANEL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Document Agent -->
+          <div class="sub-section-header" style="background:none;border:none;">📄 Document Agent</div>
+          <div class="sub-section-body">
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">📂</span><div class="row-text"><div class="row-label">Document Collection & Review</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">⚖️</span><div class="row-text"><div class="row-label">Petition Review & PACER eFiling</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">🏛</span><div class="row-text"><div class="row-label">USCIS, DoS, DoL Form Fills</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">✉️</span><div class="row-text"><div class="row-label">Cover & Support Letter Writing</div></div><span class="chevron">▾</span></div>
+            <div class="note-label" style="margin-top:4px;">Customization coming soon</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Finance Agent -->
+          <div class="sub-section-header" style="background:none;border:none;">💰 Finance Agent</div>
+          <div class="sub-section-body">
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">🧾</span><div class="row-text"><div class="row-label">Invoicing and Payment Plans</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">📊</span><div class="row-text"><div class="row-label">Credit, Financial and Property Reports</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">🔢</span><div class="row-text"><div class="row-label">Means Test & Exemptions</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">💼</span><div class="row-text"><div class="row-label">Payroll Organizer</div></div><span class="chevron">▾</span></div>
+            <div class="note-label" style="margin-top:4px;">Customization coming soon</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Specialized Service Agent -->
+          <div class="sub-section-header" style="background:none;border:none;">⭐ Specialized Service Agent</div>
+          <div class="sub-section-body">
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">📋</span><div class="row-text"><div class="row-label">Bankruptcy Schedule Builder</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">🏛</span><div class="row-text"><div class="row-label">USCIS Case Types</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">🏥</span><div class="row-text"><div class="row-label">Personal Injury Medical Chronologies</div></div><span class="chevron">▾</span></div>
+            <div class="row has-dropdown" style="opacity:0.45;cursor:not-allowed;"><span class="row-icon">📁</span><div class="row-text"><div class="row-label">Document Expiry & Organization</div></div><span class="chevron">▾</span></div>
+            <div class="note-label" style="margin-top:4px;">Customization coming soon</div>
+          </div>
+
+        </div><!-- /ya-detail-aiagents -->
+
+        <!-- ═══════════════════════════════
+             BUILDING BLOCKS DETAIL PANEL
+             ═══════════════════════════════ -->
+        <div id="ya-detail-buildingblocks" style="display:none;">
+
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">🧩 Building Blocks</div>
+
+          <!-- Tab bar -->
+          <div style="display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid #F0EDE8;margin-bottom:0;">
+            <button class="bb-tab bb-tab-active" id="bbtab-ctt"    onclick="bbTab('ctt')"    >Custom Terms</button>
+            <button class="diagram-tab bb-tab"              id="bbtab-docreq"  onclick="bbTab('docreq')" >Doc Requests</button>
+            <button class="diagram-tab bb-tab"              id="bbtab-formreq" onclick="bbTab('formreq')">Form Requests</button>
+            <button class="diagram-tab bb-tab"              id="bbtab-casedoc" onclick="bbTab('casedoc')">Case Documents</button>
+            <button class="diagram-tab bb-tab"              id="bbtab-invreq"  onclick="bbTab('invreq')" >Invoice Requests</button>
+            <button class="diagram-tab bb-tab"              id="bbtab-cred"    onclick="bbTab('cred')"   >Creditors</button>
+            <button class="diagram-tab bb-tab"              id="bbtab-govt"    onclick="bbTab('govt')"   >Gov't Forms</button>
+          </div>
+
+          <!-- Inner two-col: list + item detail -->
+          <div style="display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start;">
+
+            <!-- LIST SIDE -->
+            <div style="border:1.5px solid #E8E5DF;border-radius:12px;overflow:hidden;">
+
+              <!-- CTT list -->
+              <div class="bb-panel bb-panel-active" id="bbpanel-ctt">
+                <div style="padding:12px 14px;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:8px;">
+                  <button class="bb-create-btn">＋ Create</button>
+                  <div class="bb-search-wrap"><span class="bb-search-icon">⌕</span><input class="bb-search" placeholder="Search" /></div>
+                </div>
+                <div style="padding:8px 10px;">
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('bb-anatomy-ctt', this); bbDetail('ctt','retainer-h1b',this)">
+                      <span class="row-icon">📋</span>
+                      <div class="row-text"><div class="row-label">Custom Terms Template</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="bb-anatomy-ctt">
+                      <div class="dd-item"><span class="dd-icon">📌</span> Template name</div>
+                      <div class="dd-item"><span class="dd-icon">🔢</span> No. of variables</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Doc Requests list -->
+              <div class="bb-panel" id="bbpanel-docreq">
+                <div style="padding:12px 14px;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:8px;">
+                  <button class="bb-create-btn">＋ Create</button>
+                  <div class="bb-search-wrap"><span class="bb-search-icon">⌕</span><input class="bb-search" placeholder="Search" /></div>
+                </div>
+                <div style="padding:8px 10px;">
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('bb-anatomy-docreq', this); bbDetail('docreq','eb2-niw',this)">
+                      <span class="row-icon">📁</span>
+                      <div class="row-text"><div class="row-label">Doc Request Template</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="bb-anatomy-docreq">
+                      <div class="dd-item"><span class="dd-icon">📌</span> Template name</div>
+                      <div class="dd-item"><span class="dd-icon">🔢</span> No. of docs</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Requests list -->
+              <div class="bb-panel" id="bbpanel-formreq">
+                <div style="padding:12px 14px;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:8px;">
+                  <button class="bb-create-btn">＋ Create</button>
+                  <div class="bb-search-wrap"><span class="bb-search-icon">⌕</span><input class="bb-search" placeholder="Search" /></div>
+                </div>
+                <div style="padding:8px 10px;">
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('bb-anatomy-formreq', this); bbDetail('formreq','i192',this)">
+                      <span class="row-icon">📝</span>
+                      <div class="row-text"><div class="row-label">Form Request Template</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="bb-anatomy-formreq">
+                      <div class="dd-item"><span class="dd-icon">📌</span> Template name</div>
+                      <div class="dd-item"><span class="dd-icon">🏷</span> Anvil / Glade</div>
+                      <div class="dd-item"><span class="dd-icon">✦</span> Glade native / Firm built</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Case Documents list -->
+              <div class="bb-panel" id="bbpanel-casedoc">
+                <div style="padding:12px 14px;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:8px;">
+                  <button class="bb-create-btn">＋ Create</button>
+                  <div class="bb-search-wrap"><span class="bb-search-icon">⌕</span><input class="bb-search" placeholder="Search" /></div>
+                </div>
+                <div style="padding:8px 10px;">
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('bb-anatomy-casedoc', this); bbDetail('casedoc','b2030',this)">
+                      <span class="row-icon">🗂</span>
+                      <div class="row-text"><div class="row-label">Case Doc Template</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="bb-anatomy-casedoc">
+                      <div class="dd-item"><span class="dd-icon">📌</span> Template name</div>
+                      <div class="dd-item"><span class="dd-icon">🏷</span> Glade</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Invoice Requests list -->
+              <div class="bb-panel" id="bbpanel-invreq">
+                <div style="padding:12px 14px;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:8px;">
+                  <button class="bb-create-btn">＋ Create</button>
+                  <div class="bb-search-wrap"><span class="bb-search-icon">⌕</span><input class="bb-search" placeholder="Search" /></div>
+                </div>
+                <div style="padding:8px 10px;">
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('bb-anatomy-invreq', this); bbDetail('invreq','uscis-h1b',this)">
+                      <span class="row-icon">💰</span>
+                      <div class="row-text"><div class="row-label">Invoice Template</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="bb-anatomy-invreq">
+                      <div class="dd-item"><span class="dd-icon">📌</span> Template name</div>
+                      <div class="dd-item"><span class="dd-icon">🔢</span> No. of items</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Creditors list -->
+              <div class="bb-panel" id="bbpanel-cred">
+                <div style="padding:12px 14px;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:8px;">
+                  <button class="bb-create-btn">＋ Create</button>
+                  <div class="bb-search-wrap"><span class="bb-search-icon">⌕</span><input class="bb-search" placeholder="Search" /></div>
+                </div>
+                <div style="padding:8px 10px;">
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('bb-anatomy-cred', this); bbDetail('cred','irs',this)">
+                      <span class="row-icon">🏦</span>
+                      <div class="row-text"><div class="row-label">Creditor Template</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="bb-anatomy-cred">
+                      <div class="dd-item"><span class="dd-icon">📌</span> Creditor name</div>
+                      <div class="dd-item"><span class="dd-icon">📍</span> Address preview</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Gov't Forms list -->
+              <div class="bb-panel" id="bbpanel-govt">
+                <div style="padding:12px 14px;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:8px;">
+                  <button class="bb-create-btn">＋ Create</button>
+                  <div class="bb-search-wrap"><span class="bb-search-icon">⌕</span><input class="bb-search" placeholder="Search" /></div>
+                </div>
+                <div style="padding:8px 10px;">
+                  <div class="dropdown-wrap">
+                    <div class="row clickable has-dropdown" onclick="toggle('bb-anatomy-govt', this); bbDetail('govt','form101',this)">
+                      <span class="row-icon">🏛</span>
+                      <div class="row-text"><div class="row-label">Govt Form Template</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="bb-anatomy-govt">
+                      <div class="dd-item"><span class="dd-icon">📌</span> Form name</div>
+                      <div class="dd-item"><span class="dd-icon">🔑</span> Slug</div>
+                      <div class="dd-item"><span class="dd-icon">🏷</span> Version badge</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /list side -->
+
+            <!-- ITEM DETAIL SIDE -->
+            <div style="border:1.5px solid #E8E5DF;border-radius:12px;overflow:hidden;">
+
+              <!-- Empty state -->
+              <div id="bb-item-empty" style="padding:24px 16px;color:#888;font-size:12px;line-height:1.7;">
+                <div style="font-weight:700;color:#555;margin-bottom:6px;">Detail Panel</div>
+                Expand a list item on the left to see its information elements. The detail panel opens when a firm clicks into a specific asset — showing its full configuration.
+              </div>
+
+              <!-- CTT: Retainer H-1B -->
+              <div id="bb-detail-ctt-retainer-h1b" class="bb-detail-panel" style="display:none;">
+
+                <!-- Header — static section, not a dropdown -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">🏷</span>
+                    <div class="row-label">Template title</div>
+                  </div>
+                  <!-- Workflow usage dropdown -->
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('ctt-workflow-usage',this)">
+                        <span class="row-icon" style="font-size:11px;">🔗</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Workflow usage (2)</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ctt-workflow-usage">
+                        <div class="dd-item">Workflow template 1</div>
+                        <div class="dd-item">Workflow template 2</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- More menu dropdown -->
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('ctt-more-menu',this)">
+                        <span class="row-icon" style="font-size:11px;">•••</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">More menu</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ctt-more-menu">
+                        <div class="dd-item">Edit title</div>
+                        <div class="dd-item dd-destructive">Archive</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('ctt-d-settings',this)">
+                    <span class="row-icon">⚙️</span>
+                    <div class="row-text"><div class="row-label">Settings</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="ctt-d-settings">
+                    <div class="dd-item">Email notifications toggle</div>
+                  </div>
+                </div>
+
+                <!-- Company Signatory -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('ctt-d-signatory',this)">
+                    <span class="row-icon">✍️</span>
+                    <div class="row-text"><div class="row-label">Company Signatory</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="ctt-d-signatory">
+                    <!-- Collect automatically -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('ctt-collect-auto',this)">
+                        <span>Collect automatically</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ctt-collect-auto" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">Attorney name field</div>
+                        <!-- Signature field toggle nested -->
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('ctt-sig-toggle',this)">
+                            <span>Signature field toggle</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="ctt-sig-toggle" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">Handwritten</div>
+                            <div class="dd-item">Standard</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Explicit signature -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('ctt-explicit-sig',this)">
+                        <span>Explicit signature</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ctt-explicit-sig" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">Counter-signer option</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inputs -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('ctt-d-inputs',this)">
+                    <span class="row-icon">📥</span>
+                    <div class="row-text"><div class="row-label">Inputs</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="ctt-d-inputs">
+                    <!-- Available inputs -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('ctt-avail-inputs',this)">
+                        <span>Available inputs</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ctt-avail-inputs" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item dd-item-spaced">customerName <span style="color:#AAA;font-size:11px;">⧉</span></div>
+                        <div class="dd-item dd-item-spaced">contactEmail <span style="color:#AAA;font-size:11px;">⧉</span></div>
+                        <div class="dd-item dd-item-spaced">creatorName <span style="color:#AAA;font-size:11px;">⧉</span></div>
+                        <div class="dd-item dd-item-spaced">initialPaymentAmount <span style="color:#AAA;font-size:11px;">⧉</span></div>
+                        <div class="dd-item dd-item-spaced">todaysDate <span style="color:#AAA;font-size:11px;">⧉</span></div>
+                        <div class="dd-item dd-item-spaced">dateSigned <span style="color:#AAA;font-size:11px;">⧉</span></div>
+                        <div class="dd-item dd-item-spaced">signatorySignature <span style="color:#AAA;font-size:11px;">⧉</span></div>
+                        <div class="dd-item dd-item-spaced">signatoryName <span style="color:#AAA;font-size:11px;">⧉</span></div>
+                      </div>
+                    </div>
+                    <!-- Custom inputs -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('ctt-custom-inputs',this)">
+                        <span>Custom inputs</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ctt-custom-inputs" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">Custom input #1</div>
+                        <div class="dd-item">Custom input #2</div>
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown dd-item-add" onclick="toggle('ctt-add-input',this)">
+                            <span>＋ Add custom input</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="ctt-add-input" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">Custom text input field</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Custom Signatures -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('ctt-d-sigs',this)">
+                    <span class="row-icon">🖊</span>
+                    <div class="row-text"><div class="row-label">Custom Signatures</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="ctt-d-sigs">
+                    <div class="dd-item">Signature input #1</div>
+                    <div class="dd-item">Signature input #2</div>
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown dd-item-add" onclick="toggle('ctt-add-sig',this)">
+                        <span>＋ Add signature input</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ctt-add-sig" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">Custom text input field</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('ctt-d-terms',this)">
+                    <span class="row-icon">📄</span>
+                    <div class="row-text"><div class="row-label">Terms</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="ctt-d-terms">
+                    <!-- Text edit menu -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('ctt-text-edit',this)">
+                        <span>Text edit menu</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ctt-text-edit" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">Bold</div>
+                        <div class="dd-item">Italic</div>
+                        <div class="dd-item">Underline</div>
+                        <div class="dd-item">Bullet points</div>
+                        <div class="dd-item">Numbered list</div>
+                        <div class="dd-item">Hyperlink text</div>
+                      </div>
+                    </div>
+                    <div class="dd-item">Custom terms input field</div>
+                  </div>
+                </div>
+
+                <!-- Save -->
+                <div class="row" style="background:#EEF2FF;border-color:#C7D2FE;">
+                  <span class="row-icon">💾</span>
+                  <div class="row-text"><div class="row-label" style="color:#3730A3;">Save</div></div>
+                </div>
+
+              </div>
+
+              <!-- Doc Request: EB-2/NIW -->
+              <div id="bb-detail-docreq-eb2-niw" class="bb-detail-panel" style="display:none;">
+
+                <!-- Template title — static header -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">🏷</span>
+                    <div class="row-label">Template title</div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('docreq-workflow-usage',this)">
+                        <span class="row-icon" style="font-size:11px;">🔗</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Workflow usage (2)</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="docreq-workflow-usage">
+                        <div class="dd-item">Workflow template 1</div>
+                        <div class="dd-item">Workflow template 2</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('docreq-more-menu',this)">
+                        <span class="row-icon" style="font-size:11px;">•••</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">More menu</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="docreq-more-menu">
+                        <div class="dd-item">Edit title</div>
+                        <div class="dd-item dd-destructive">Archive</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('docreq-d-settings',this)">
+                    <span class="row-icon">⚙️</span>
+                    <div class="row-text"><div class="row-label">Settings</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="docreq-d-settings">
+                    <div class="dd-item">☐ For creator to upload</div>
+                    <!-- Pay Organizer -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('docreq-pay-org',this)">
+                        <span>☐ Pay Organizer</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="docreq-pay-org" style="margin-left:16px;margin-top:2px;">
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('docreq-data-ref',this)">
+                            <span>Internal Data Reference Type</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="docreq-data-ref" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">☐ None</div>
+                            <div class="dd-item">☐ Pay organizer main debtor</div>
+                            <div class="dd-item">☐ Pay organizer debtor 2</div>
+                            <div class="dd-item">☐ Pay organizer non filing</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="dd-item">☐ Email notifications</div>
+                  </div>
+                </div>
+
+                <!-- Reviewers -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('docreq-d-reviewers',this)">
+                    <span class="row-icon">👁</span>
+                    <div class="row-text"><div class="row-label">Reviewers</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="docreq-d-reviewers">
+                    <div class="dd-item">Reviewer name</div>
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('docreq-update-reviewers',this)">
+                        <span>Update reviewers</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="docreq-update-reviewers" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">☐ Team member #1</div>
+                        <div class="dd-item">☐ Team member #2</div>
+                        <div class="dd-item">☐ Team member #3</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Documents -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('docreq-d-docs',this)">
+                    <span class="row-icon">📁</span>
+                    <div class="row-text"><div class="row-label">Documents</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="docreq-d-docs">
+
+                    <!-- Document #1 -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('docreq-doc1',this)">
+                        <span>Document #1</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="docreq-doc1" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">👁 Doc request preview</div>
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('docreq-doc1-edit',this)">
+                            <span>Edit</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="docreq-doc1-edit" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">✏️ Document name field</div>
+                            <div class="dd-item">📝 Description field</div>
+                            <div class="dd-item">🔘 Required</div>
+                            <div class="dd-item">↕️ Reorder</div>
+                            <div class="dd-item dd-destructive">Remove</div>
+                          </div>
+                        </div>
+                        <div class="dd-item">↕️ Reorder</div>
+                        <div class="dd-item dd-destructive">Remove</div>
+                      </div>
+                    </div>
+
+                    <!-- Document #2 -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('docreq-doc2',this)">
+                        <span>Document #2</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="docreq-doc2" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">👁 Doc request preview</div>
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('docreq-doc2-edit',this)">
+                            <span>Edit</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="docreq-doc2-edit" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">✏️ Document name field</div>
+                            <div class="dd-item">📝 Description field</div>
+                            <div class="dd-item">🔘 Required</div>
+                            <div class="dd-item">↕️ Reorder</div>
+                            <div class="dd-item dd-destructive">Remove</div>
+                          </div>
+                        </div>
+                        <div class="dd-item">↕️ Reorder</div>
+                        <div class="dd-item dd-destructive">Remove</div>
+                      </div>
+                    </div>
+
+                    <!-- Add document -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown dd-item-add" onclick="toggle('docreq-add-doc',this)">
+                        <span>＋ Add document</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="docreq-add-doc" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">✏️ Document name field</div>
+                        <div class="dd-item">📝 Description field</div>
+                        <div class="dd-item">🔘 Required</div>
+                        <div class="dd-item">↕️ Reorder</div>
+                        <div class="dd-item dd-destructive">Remove</div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- Save -->
+                <div class="row" style="background:#EEF2FF;border-color:#C7D2FE;">
+                  <span class="row-icon">💾</span>
+                  <div class="row-text"><div class="row-label" style="color:#3730A3;">Save</div></div>
+                </div>
+
+              </div>
+
+              <!-- Form Request: I-192 -->
+              <div id="bb-detail-formreq-i192" class="bb-detail-panel" style="display:none;">
+
+                <!-- Template title — static -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">🏷</span>
+                    <div class="row-label">Template title</div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('fr-workflow-usage',this)">
+                        <span class="row-icon" style="font-size:11px;">🔗</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Workflow usage (2)</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="fr-workflow-usage">
+                        <div class="dd-item">Workflow template 1</div>
+                        <div class="dd-item">Workflow template 2</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('fr-more-menu',this)">
+                        <span class="row-icon" style="font-size:11px;">•••</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">More menu</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="fr-more-menu">
+                        <div class="dd-item">✏️ Edit title</div>
+                        <div class="dd-item">📋 Edit questionnaire</div>
+                        <div class="dd-item dd-destructive">Archive</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Settings — static header -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">⚙️</span>
+                    <div class="row-label">Settings</div>
+                  </div>
+                  <!-- Options -->
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('fr-options',this)">
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Options</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="fr-options">
+                        <div class="dd-item">☐ Auto submit</div>
+                        <div class="dd-item">☐ Enable review state</div>
+                        <div class="dd-item">☐ Email notifications</div>
+                        <div class="dd-item">☐ Is case document</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Inheritance scheme -->
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('fr-inheritance',this)">
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Inheritance scheme</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="fr-inheritance">
+                        <div class="dd-item">None</div>
+                        <div class="dd-item">Inherit from last submission by creator</div>
+                        <div class="dd-item">Inherit from last submission by the customer</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Use existing Glade Questionnaire -->
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('fr-glade-q',this)">
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Use existing Glade Questionnaire</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="fr-glade-q">
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('fr-glade-q-select',this)">
+                            <span>Select</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="fr-glade-q-select" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">📝 Questionnaire template slug field</div>
+                          </div>
+                        </div>
+                        <div class="dd-item">Unselect</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preview -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('fr-preview',this)">
+                    <span class="row-icon">👁</span>
+                    <div class="row-text"><div class="row-label">Preview</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="fr-preview">
+                    <div class="dd-item">✏️ Input field #1</div>
+                    <div class="dd-item">✏️ Input field #2</div>
+                    <div class="dd-item">✏️ Input field #3</div>
+                    <div class="dd-item">☐ Amended filing</div>
+                  </div>
+                </div>
+
+                <!-- AI summary -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('fr-ai-summary',this)">
+                    <span class="row-icon">✦</span>
+                    <div class="row-text"><div class="row-label">AI summary</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="fr-ai-summary">
+                    <div class="dd-item">🔘 Summarize toggle</div>
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('fr-add-instructions',this)">
+                        <span>Add instructions</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="fr-add-instructions" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">📝 Custom text input field</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Save -->
+                <div class="row" style="background:#EEF2FF;border-color:#C7D2FE;">
+                  <span class="row-icon">💾</span>
+                  <div class="row-text"><div class="row-label" style="color:#3730A3;">Save</div></div>
+                </div>
+
+              </div>
+
+              <div id="bb-detail-casedoc-b2030" class="bb-detail-panel" style="display:none;">
+
+                <!-- Template title — static -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">🏷</span>
+                    <div class="row-label">Template title</div>
+                    <span style="font-size:10px;font-weight:700;background:#EDE9FE;color:#6D28D9;padding:2px 7px;border-radius:20px;margin-left:auto;">Glade native</span>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('cd-more-menu',this)">
+                        <span class="row-icon" style="font-size:11px;">•••</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">More menu</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="cd-more-menu">
+                        <div class="dd-item">✏️ Edit title</div>
+                        <div class="dd-item">📋 Edit questionnaire</div>
+                        <div class="dd-item dd-destructive">Archive</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Forms -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('cd-forms',this)">
+                    <span class="row-icon">📄</span>
+                    <div class="row-text"><div class="row-label">Forms</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="cd-forms">
+                    <div class="dd-item">⬆️ Upload files button</div>
+                  </div>
+                </div>
+
+                <!-- Settings — static header -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">⚙️</span>
+                    <div class="row-label">Settings</div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('cd-options',this)">
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Options</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="cd-options">
+                        <div class="dd-item">☐ Auto submit</div>
+                        <div class="dd-item">☐ Enable review state</div>
+                        <div class="dd-item">☐ Email notifications</div>
+                        <div class="dd-item">☐ Is case document</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('cd-inheritance',this)">
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Inheritance scheme</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="cd-inheritance">
+                        <div class="dd-item">None</div>
+                        <div class="dd-item">Inherit from last submission by creator</div>
+                        <div class="dd-item">Inherit from last submission by the customer</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('cd-glade-q',this)">
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Use existing Glade Questionnaire</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="cd-glade-q">
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('cd-glade-q-select',this)">
+                            <span>Select</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="cd-glade-q-select" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">📝 Questionnaire template slug field</div>
+                          </div>
+                        </div>
+                        <div class="dd-item">Unselect</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preview -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('cd-preview',this)">
+                    <span class="row-icon">👁</span>
+                    <div class="row-text"><div class="row-label">Preview</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="cd-preview">
+                    <div class="dd-item">✏️ Input field #1</div>
+                    <div class="dd-item">✏️ Input field #2</div>
+                    <div class="dd-item">✏️ Input field #3</div>
+                  </div>
+                </div>
+
+                <!-- AI summary -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('cd-ai-summary',this)">
+                    <span class="row-icon">✦</span>
+                    <div class="row-text"><div class="row-label">AI summary</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="cd-ai-summary">
+                    <div class="dd-item">🔘 Summarize toggle</div>
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('cd-add-instructions',this)">
+                        <span>Add instructions</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="cd-add-instructions" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">📝 Custom text input field</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Save -->
+                <div class="row" style="background:#EEF2FF;border-color:#C7D2FE;">
+                  <span class="row-icon">💾</span>
+                  <div class="row-text"><div class="row-label" style="color:#3730A3;">Save</div></div>
+                </div>
+
+              </div>
+
+              <div id="bb-detail-invreq-uscis-h1b" class="bb-detail-panel" style="display:none;">
+
+                <!-- Template title — static -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">🏷</span>
+                    <div class="row-label">Template title</div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="row row-context">
+                      <span class="row-icon" style="font-size:11px;">🔗</span>
+                      <div class="row-text"><div class="row-label" style="font-size:11.5px;">Slug</div></div>
+                    </div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('inv-workflow-usage',this)">
+                        <span class="row-icon" style="font-size:11px;">🔗</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">Workflow usage (2)</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="inv-workflow-usage">
+                        <div class="dd-item">Workflow template 1</div>
+                        <div class="dd-item">Workflow template 2</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('inv-more-menu',this)">
+                        <span class="row-icon" style="font-size:11px;">•••</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">More menu</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="inv-more-menu">
+                        <div class="dd-item">✏️ Edit title</div>
+                        <div class="dd-item dd-destructive">Archive</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Payment processing -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('inv-payment',this)">
+                    <span class="row-icon">💳</span>
+                    <div class="row-text"><div class="row-label">Payment processing</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="inv-payment">
+                    <div class="dd-item" style="font-weight:800;color:#6772E5;letter-spacing:-0.5px;">stripe</div>
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('inv-bank-account',this)">
+                        <span>🏦 Bank account</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="inv-bank-account" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">Primary account</div>
+                        <div class="dd-item">Filing fees account</div>
+                        <div class="dd-item dd-item-add">＋ Add new account</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('inv-settings',this)">
+                    <span class="row-icon">⚙️</span>
+                    <div class="row-text"><div class="row-label">Settings</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="inv-settings">
+                    <!-- Pass fees to contact -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('inv-pass-fees',this)">
+                        <span>☐ Pass fees to contact</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="inv-pass-fees" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">📝 Description</div>
+                      </div>
+                    </div>
+                    <!-- Allow partial payments -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('inv-partial',this)">
+                        <span>☐ Allow partial payments</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="inv-partial" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">✏️ Minimum amount input field</div>
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('inv-client-mod',this)">
+                            <span>🔘 Client modification of payment plans</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="inv-client-mod" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">📝 Message for client</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="dd-item">☐ Allow ACH</div>
+                    <!-- Allow card -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('inv-allow-card',this)">
+                        <span>☐ Allow card</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="inv-allow-card" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">☐ Email notifications</div>
+                      </div>
+                    </div>
+                    <div class="dd-item">☐ Force debit only</div>
+                  </div>
+                </div>
+
+                <!-- Line items -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('inv-line-items',this)">
+                    <span class="row-icon">☰</span>
+                    <div class="row-text"><div class="row-label">Line items</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="inv-line-items">
+                    <!-- Line item #1 -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown" onclick="toggle('inv-li-1',this)">
+                        <span>Line item #1</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="inv-li-1" style="margin-left:16px;margin-top:2px;">
+                        <div class="dd-item">📝 Description</div>
+                        <div class="dd-item"># Qty</div>
+                        <div class="dd-item">💲 Price</div>
+                        <div class="dd-item">💲 Total</div>
+                        <div class="dd-item dd-destructive">Remove</div>
+                      </div>
+                    </div>
+                    <!-- Add line item -->
+                    <div class="dropdown-wrap">
+                      <div class="dd-item has-dropdown dd-item-add" onclick="toggle('inv-add-li',this)">
+                        <span>＋ Add line item</span>
+                        <span style="font-size:9px;color:#BBB;">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="inv-add-li" style="margin-left:16px;margin-top:2px;">
+                        <!-- Custom line item -->
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('inv-custom-li',this)">
+                            <span>Custom line item</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="inv-custom-li" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">📝 Description field</div>
+                            <div class="dd-item">☐ Amount</div>
+                            <div class="dd-item"># Qty field</div>
+                            <div class="dd-item">💲 Price field</div>
+                            <div class="dd-item">🔑 Custom terms variable name</div>
+                          </div>
+                        </div>
+                        <!-- Select price -->
+                        <div class="dropdown-wrap">
+                          <div class="dd-item has-dropdown" onclick="toggle('inv-select-price',this)">
+                            <span>Select price</span>
+                            <span style="font-size:9px;color:#BBB;">▾</span>
+                          </div>
+                          <div class="dropdown-panel" id="inv-select-price" style="margin-left:16px;margin-top:2px;">
+                            <div class="dd-item">🔍 Filter field</div>
+                            <div class="dropdown-wrap">
+                              <div class="dd-item has-dropdown" onclick="toggle('inv-svc-1',this)">
+                                <span>Service #1</span>
+                                <span style="font-size:9px;color:#BBB;">▾</span>
+                              </div>
+                              <div class="dropdown-panel" id="inv-svc-1" style="margin-left:16px;margin-top:2px;">
+                                <div class="dd-item">💲 Price detail</div>
+                              </div>
+                            </div>
+                            <div class="dropdown-wrap">
+                              <div class="dd-item has-dropdown" onclick="toggle('inv-svc-2',this)">
+                                <span>Service #2</span>
+                                <span style="font-size:9px;color:#BBB;">▾</span>
+                              </div>
+                              <div class="dropdown-panel" id="inv-svc-2" style="margin-left:16px;margin-top:2px;">
+                                <div class="dd-item">💲 Price detail</div>
+                              </div>
+                            </div>
+                            <div class="dropdown-wrap">
+                              <div class="dd-item has-dropdown" onclick="toggle('inv-svc-3',this)">
+                                <span>Service #3</span>
+                                <span style="font-size:9px;color:#BBB;">▾</span>
+                              </div>
+                              <div class="dropdown-panel" id="inv-svc-3" style="margin-left:16px;margin-top:2px;">
+                                <div class="dd-item">💲 Price detail</div>
+                              </div>
+                            </div>
+                            <div class="dd-item">🔑 Custom terms variable name</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Save -->
+                <div class="row" style="background:#EEF2FF;border-color:#C7D2FE;">
+                  <span class="row-icon">💾</span>
+                  <div class="row-text"><div class="row-label" style="color:#3730A3;">Save</div></div>
+                </div>
+
+              </div>
+
+              <!-- Creditor: IRS -->
+              <div id="bb-detail-cred-irs" class="bb-detail-panel" style="display:none;">
+
+                <!-- Creditor name — static -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">🏢</span>
+                    <div class="row-label">Creditor name</div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('cred-more-menu',this)">
+                        <span class="row-icon" style="font-size:11px;">•••</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">More menu</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="cred-more-menu">
+                        <div class="dd-item dd-destructive">🗑 Delete</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Creditor details -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('cred-details',this)">
+                    <span class="row-icon">📋</span>
+                    <div class="row-text"><div class="row-label">Creditor details</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="cred-details">
+                    <div class="dd-item">✏️ Creditor name field</div>
+                    <div class="dd-item">✏️ Attention field</div>
+                  </div>
+                </div>
+
+                <!-- Address -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('cred-address',this)">
+                    <span class="row-icon">📍</span>
+                    <div class="row-text"><div class="row-label">Address</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="cred-address">
+                    <div class="dd-item">✏️ Street line 1</div>
+                    <div class="dd-item">✏️ Street line 2</div>
+                    <div class="dd-item">✏️ City</div>
+                    <div class="dd-item">✏️ State</div>
+                    <div class="dd-item">✏️ Zip</div>
+                  </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="row" style="background:#EEF2FF;border-color:#C7D2FE;">
+                  <span class="row-icon">✅</span>
+                  <div class="row-text"><div class="row-label" style="color:#3730A3;">Submit</div></div>
+                </div>
+
+              </div>
+
+              <!-- Gov't Form: Form 101 -->
+              <div id="bb-detail-govt-form101" class="bb-detail-panel" style="display:none;">
+
+                <!-- Form name — static -->
+                <div class="row" style="margin-bottom:6px;flex-direction:column;align-items:flex-start;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:8px;width:100%;">
+                    <span class="row-icon">📑</span>
+                    <div class="row-label">Form name</div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="row row-context">
+                      <span class="row-icon" style="font-size:11px;">🔖</span>
+                      <div class="row-text"><div class="row-label" style="font-size:11.5px;">Version selector</div></div>
+                    </div>
+                  </div>
+                  <div style="width:100%;box-sizing:border-box;">
+                    <div class="dropdown-wrap">
+                      <div class="row clickable has-dropdown row-context" onclick="toggle('govt-more-menu',this)">
+                        <span class="row-icon" style="font-size:11px;">•••</span>
+                        <div class="row-text"><div class="row-label" style="font-size:11.5px;">More menu</div></div>
+                        <span class="chevron">▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="govt-more-menu">
+                        <div class="dd-item">✏️ Edit form</div>
+                        <div class="dd-item dd-destructive">Archive</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Version controls -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('govt-version-controls',this)">
+                    <span class="row-icon">⚙️</span>
+                    <div class="row-text"><div class="row-label">Version controls</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="govt-version-controls">
+                    <div class="dd-item">🚀 Publish</div>
+                    <div class="dd-item">🖊 Open editor</div>
+                  </div>
+                </div>
+
+                <!-- Form preview -->
+                <div class="dropdown-wrap" style="margin-bottom:6px;">
+                  <div class="row clickable has-dropdown" onclick="toggle('govt-form-preview',this)">
+                    <span class="row-icon">👁</span>
+                    <div class="row-text"><div class="row-label">Form preview</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="govt-form-preview">
+                    <div class="dd-item" style="color:#999;font-style:italic;">Form renders here</div>
+                  </div>
+                </div>
+
+                <!-- Save -->
+                <div class="row" style="background:#EEF2FF;border-color:#C7D2FE;">
+                  <span class="row-icon">💾</span>
+                  <div class="row-text"><div class="row-label" style="color:#3730A3;">Save</div></div>
+                </div>
+
+              </div>
+
+            </div><!-- /item detail side -->
+          </div><!-- /inner two-col -->
+        </div><!-- /ya-detail-buildingblocks -->
+
+        <!-- ═══════════════════════════════════════════
+             SERVICES DETAIL PANEL
+        ════════════════════════════════════════════ -->
+        <div id="ya-detail-services" style="display:none;">
+
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">📦 Services</div>
+
+          <!-- Inner two-col: list + item detail -->
+          <div style="display:grid;grid-template-columns:240px 1fr;gap:12px;align-items:start;">
+
+            <!-- ── LEFT: SERVICE LIST ── -->
+            <div style="border:1.5px solid #E8E5DF;border-radius:12px;overflow:visible;" id="svc-list">
+
+              <!-- List header: actions -->
+              <div style="padding:12px 14px;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:8px;">
+
+                <!-- Edit service — opens modal -->
+                <div class="dd-item dd-button-primary" onclick="toggleSvcModal()" style="justify-content:space-between;">
+                  <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">✏️</span> Edit service</span>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+                </div>
+
+                <!-- Reorder — opens modal -->
+                <div class="dd-item dd-button" onclick="toggleReorderModal()" style="justify-content:space-between;">
+                  <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">↕</span> Reorder</span>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+                </div>
+
+                <!-- Search & Filter — single combined dropdown -->
+                <div class="dropdown-wrap">
+                  <div class="row clickable has-dropdown" onclick="toggle('svc-search-filter',this)">
+                    <span class="row-icon">⌕</span>
+                    <div class="row-text"><div class="row-label">Search &amp; Filter</div></div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="svc-search-filter">
+                    <div class="bb-search-wrap">
+                      <span class="bb-search-icon">⌕</span>
+                      <input class="bb-search" placeholder="Search services" />
+                    </div>
+                    <div style="font-size:10.5px;font-weight:700;color:#888;padding:2px 4px 0;">Filter by: Type</div>
+                    <div class="dd-item"><span class="dd-icon">☐</span> Select All</div>
+                    <div class="dd-item"><span class="dd-icon">☐</span> Consultation</div>
+                    <div class="dd-item"><span class="dd-icon">☐</span> In Person Service</div>
+                    <div class="dd-item"><span class="dd-icon">☐</span> Remote Service</div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Service list — single "Service template" dropdown -->
+              <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+
+                <div class="dropdown-wrap">
+                  <div class="row clickable has-dropdown" onclick="toggle('svc-anatomy-template',this); svcDetail('ch7',this)">
+                    <span class="row-icon">📦</span>
+                    <div class="row-text">
+                      <div class="row-label">Service template</div>
+                    </div>
+                    <span class="chevron">▾</span>
+                  </div>
+                  <div class="dropdown-panel" id="svc-anatomy-template">
+                    <div class="dd-item"><span class="dd-icon">🏷</span> Service name</div>
+                    <div class="dd-item"><span class="dd-icon">📂</span> Service type</div>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- /left list -->
+
+            <!-- ── RIGHT: DETAIL PANEL ── -->
+            <div>
+              <!-- Empty state -->
+              <div id="svc-detail-empty" style="border:1.5px solid #E8E5DF;border-radius:12px;padding:40px 24px;text-align:center;display:block;">
+                <div style="font-size:13px;font-weight:600;color:#333;margin-bottom:4px;">Detail Panel</div>
+                <div style="font-size:11.5px;color:#888;">Select a service on the left to see its information elements.</div>
+              </div>
+
+              <!-- ── ch7 detail ── -->
+              <div id="svc-detail-ch7" class="bb-detail-panel" style="display:none;border:1.5px solid #E8E5DF;border-radius:12px;overflow:hidden;">
+
+                <!-- Header -->
+                <div style="padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+                  <div class="bb-detail-title">Service Title</div>
+                  <div class="bb-detail-sub">Service type</div>
+                  <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+                    <div class="dd-item dd-button-primary" onclick="toggleShareModal()" style="cursor:pointer;gap:5px;padding:5px 10px;">
+                      <span class="dd-icon">↑</span> Share
+                      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
+                    </div>
+                    <button class="svc-action-btn">Create workflow templates</button>
+                    <button class="svc-action-btn">Preview as customer</button>
+                  </div>
+                </div>
+
+                <!-- Scrollable body -->
+                <div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+
+                  <!-- Product details -->
+                  <div class="dropdown-wrap">
+                    <div class="row has-dropdown" onclick="toggle('svc-ch7-prod',this)">
+                      <span class="row-icon">ℹ</span>
+                      <div class="row-text"><div class="row-label" style="font-weight:700;">Product details</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="svc-ch7-prod">
+                      <div class="dd-item"><span class="dd-icon">🏷</span> Product title field</div>
+                      <!-- Product description -->
+                      <div class="dropdown-wrap">
+                        <div class="dd-item has-dropdown" onclick="toggle('svc-ch7-prod-desc',this)">
+                          <span><span class="dd-icon">📝</span> Product description field</span>
+                          <span class="chevron" style="font-size:10px;">▾</span>
+                        </div>
+                        <div class="dropdown-panel" id="svc-ch7-prod-desc">
+                          <div class="dd-item"><span class="dd-icon">🖋</span> Rich text toolbar</div>
+                          <div class="dd-item"><span class="dd-icon">📄</span> Text area</div>
+                        </div>
+                      </div>
+                      <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Active</div>
+                      <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Hide from clients</div>
+                      <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Include as intake consultation</div>
+                      <div class="dd-item"><span class="dd-icon">💵</span> Glade Application Flat Fee field</div>
+                      <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">💾</span> Update</div>
+                    </div>
+                  </div>
+
+                  <!-- Payments processing -->
+                  <div class="dropdown-wrap">
+                    <div class="row has-dropdown" onclick="toggle('svc-ch7-pay',this)">
+                      <span class="row-icon">🏦</span>
+                      <div class="row-text"><div class="row-label" style="font-weight:700;">Payments processing</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="svc-ch7-pay">
+                      <div class="dd-item"><span class="dd-icon">🔷</span> stripe icon</div>
+                      <!-- Bank account -->
+                      <div class="dropdown-wrap">
+                        <div class="dd-item has-dropdown" onclick="toggle('svc-ch7-bank',this)">
+                          <span><span class="dd-icon">🏛</span> Bank account</span>
+                          <span class="chevron" style="font-size:10px;">▾</span>
+                        </div>
+                        <div class="dropdown-panel" id="svc-ch7-bank">
+                          <div class="dd-item"><span class="dd-icon">✓</span> Primary account</div>
+                          <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">＋</span> Add bank account</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Prices -->
+                  <div class="dropdown-wrap">
+                    <div class="row has-dropdown" onclick="toggle('svc-ch7-prices',this)">
+                      <span class="row-icon">🏷</span>
+                      <div class="row-text"><div class="row-label" style="font-weight:700;">Prices (2)</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="svc-ch7-prices">
+                      <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">＋</span> Add price</div>
+                      <!-- Price #1 -->
+                      <div class="dropdown-wrap">
+                        <div class="dd-item has-dropdown" onclick="toggle('svc-ch7-price1',this)">
+                          <span><span class="dd-icon">💰</span> Price #1</span>
+                          <span class="chevron" style="font-size:10px;">▾</span>
+                        </div>
+                        <div class="dropdown-panel" id="svc-ch7-price1">
+                          <div class="dd-item"><span class="dd-icon">🏷</span> Title</div>
+                          <div class="dd-item"><span class="dd-icon">📝</span> Description</div>
+                          <div class="dd-item"><span class="dd-icon">💵</span> Price</div>
+                          <!-- Actions menu -->
+                          <div class="dropdown-wrap">
+                            <div class="dd-item has-dropdown" onclick="toggle('svc-ch7-price1-actions',this)">
+                              <span><span class="dd-icon">⋯</span> Actions</span>
+                              <span class="chevron" style="font-size:10px;">▾</span>
+                            </div>
+                            <div class="dropdown-panel" id="svc-ch7-price1-actions">
+                              <div class="dd-item"><span class="dd-icon">⧉</span> Clone price</div>
+                              <div class="dd-item"><span class="dd-icon">🔗</span> Show payment link</div>
+                              <div class="dd-item" style="color:#DC2626;"><span class="dd-icon">🗑</span> Archive price</div>
+                            </div>
+                          </div>
+                          <!-- Edit price -->
+                          <div class="dropdown-wrap">
+                            <div class="dd-item has-dropdown" onclick="toggle('svc-ch7-price1-edit',this)">
+                              <span><span class="dd-icon">✏️</span> Edit price</span>
+                              <span class="chevron" style="font-size:10px;">▾</span>
+                            </div>
+                            <div class="dropdown-panel" id="svc-ch7-price1-edit">
+                              <div class="dd-item"><span class="dd-icon">💵</span> Price field</div>
+                              <div class="dd-item"><span class="dd-icon">🔢</span> # of services stepper</div>
+                              <div class="dd-item"><span class="dd-icon">🏷</span> Price title field + Generate</div>
+                              <div class="dd-item"><span class="dd-icon">📝</span> Price description + Generate</div>
+                              <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Requires scheduling</div>
+                              <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Private price</div>
+                              <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Allow ACH</div>
+                              <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Allow card</div>
+                              <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Force debit only</div>
+                              <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Is Filing Fee</div>
+                              <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">💾</span> Update price</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Availability -->
+                  <div class="dropdown-wrap">
+                    <div class="row has-dropdown" onclick="toggle('svc-ch7-avail',this)">
+                      <span class="row-icon">📅</span>
+                      <div class="row-text"><div class="row-label" style="font-weight:700;">Availability</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="svc-ch7-avail">
+                      <div class="dd-item" style="font-size:11px;font-weight:700;color:#555;">Set up your availability</div>
+                      <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Allow multiple bookings</div>
+                      <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Allow video conference link</div>
+                      <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Calendar event note</div>
+                      <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Allow rescheduling within 48 hrs</div>
+                      <!-- Team member table -->
+                      <div style="font-size:9px;font-weight:700;letter-spacing:0.5px;color:#B45309;background:#FEF3C7;border:1px solid #FDE68A;border-radius:4px;padding:2px 7px;display:inline-block;margin:8px 0 6px 4px;">TABLE</div>
+                      <div class="dd-item"><span class="dd-icon">👤</span> Team member</div>
+                      <div class="dd-item"><span class="dd-icon">✓/✗</span> Availability</div>
+                      <div class="dd-item"><span class="dd-icon">✓/✗</span> Connected calendars</div>
+                      <div class="dd-item"><span class="dd-icon">☐</span> Is default assignee</div>
+                      <div class="dd-item"><span class="dd-icon">⋯</span> Actions</div>
+                    </div>
+                  </div>
+
+                  <!-- Workflows -->
+                  <div class="dropdown-wrap">
+                    <div class="row has-dropdown" onclick="toggle('svc-ch7-wf',this)">
+                      <span class="row-icon">🔀</span>
+                      <div class="row-text"><div class="row-label" style="font-weight:700;">Workflows (2)</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="svc-ch7-wf">
+                      <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">＋</span> Create new workflow</div>
+                      <!-- Workflow #1 -->
+                      <div class="dropdown-wrap">
+                        <div class="dd-item has-dropdown" onclick="toggle('svc-ch7-wf1',this)">
+                          <span><span class="dd-icon">🔀</span> Chapter 7 Retainer Pre/Post</span>
+                          <span class="chevron" style="font-size:10px;">▾</span>
+                        </div>
+                        <div class="dropdown-panel" id="svc-ch7-wf1">
+                          <div class="dd-item"><span class="dd-icon">🏷</span> Title</div>
+                          <div class="dd-item"><span class="dd-icon">🔢</span> Version 16</div>
+                          <div class="dd-item" style="gap:8px;"><svg width="28" height="16" viewBox="0 0 28 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><rect width="28" height="16" rx="8" fill="#6366F1"/><circle cx="20" cy="8" r="5" fill="white"/></svg> Enabled</div>
+                          <div class="dropdown-wrap">
+                            <div class="dd-item has-dropdown" onclick="toggle('svc-ch7-wf1-act',this)">
+                              <span><span class="dd-icon">⋯</span> Actions</span>
+                              <span class="chevron" style="font-size:10px;">▾</span>
+                            </div>
+                            <div class="dropdown-panel" id="svc-ch7-wf1-act">
+                              <div class="dd-item" style="color:#DC2626;"><span class="dd-icon">🗑</span> Archive workflow</div>
+                            </div>
+                          </div>
+                          <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">✏️</span> Edit workflow</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Custom Terms -->
+                  <div class="dropdown-wrap">
+                    <div class="row has-dropdown" onclick="toggle('svc-ch7-terms',this)">
+                      <span class="row-icon">✍</span>
+                      <div class="row-text"><div class="row-label" style="font-weight:700;">Custom Terms</div></div>
+                      <span class="chevron">▾</span>
+                    </div>
+                    <div class="dropdown-panel" id="svc-ch7-terms">
+                      <div class="dd-item"><span class="dd-icon">📋</span> Require customer to agree before purchasing</div>
+                      <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">＋</span> Add custom terms</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div><!-- /svc-detail-ch7 -->
+
+              <!-- ── bkm detail (simplified) ── -->
+              <div id="svc-detail-bkm" class="bb-detail-panel" style="display:none;border:1.5px solid #E8E5DF;border-radius:12px;overflow:hidden;">
+                <div style="padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+                  <div class="bb-detail-title">Bankruptcy Matter</div>
+                  <div class="bb-detail-sub">Remote Service</div>
+                  <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+                    <button class="svc-action-btn svc-action-primary">↑ Share</button>
+                    <button class="svc-action-btn">Create workflow templates</button>
+                    <button class="svc-action-btn">Preview as customer</button>
+                  </div>
+                </div>
+                <div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+                  <div class="dd-item" style="color:#888;font-size:11.5px;">Same anatomy as Chapter 7 — Product details · Payments processing · Prices · Availability · Workflows · Custom Terms</div>
+                </div>
+              </div>
+
+              <!-- ── consult detail (simplified) ── -->
+              <div id="svc-detail-consult" class="bb-detail-panel" style="display:none;border:1.5px solid #E8E5DF;border-radius:12px;overflow:hidden;">
+                <div style="padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+                  <div class="bb-detail-title">Consultation</div>
+                  <div class="bb-detail-sub">Consultation</div>
+                  <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+                    <button class="svc-action-btn svc-action-primary">↑ Share</button>
+                    <button class="svc-action-btn">Create workflow templates</button>
+                    <button class="svc-action-btn">Preview as customer</button>
+                  </div>
+                </div>
+                <div style="padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+                  <div class="dd-item" style="color:#888;font-size:11.5px;">Same anatomy as Chapter 7 — includes Availability with team member table</div>
+                </div>
+              </div>
+
+            </div><!-- /right detail -->
+          </div><!-- /two-col -->
+        </div><!-- /ya-detail-services -->
+
+        <!-- ═══════════════════════════════
+             EDIT BUSINESS DETAILS
+             ═══════════════════════════ -->
+        <div id="ya-detail-bizdetails" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">✏️ Edit Business Details</div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-logos', this)">
+              <span class="row-icon">🖼</span>
+              <div class="row-text"><div class="row-label">Logos</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-logos">
+              <div class="dd-item"><span class="dd-icon">🖼</span> Full Logo — Upload (400×200px)</div>
+              <div class="dd-item"><span class="dd-icon">🖼</span> Compact Logo — Upload (100×100px)</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-brand', this)">
+              <span class="row-icon">🎨</span>
+              <div class="row-text"><div class="row-label">Brand & identity</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-brand">
+              <div class="dd-item"><span class="dd-icon">🎨</span> Brand color — color picker</div>
+              <div class="dd-item"><span class="dd-icon">🏢</span> Business name</div>
+              <div class="dd-item"><span class="dd-icon">🌐</span> Website URL</div>
+              <div class="dd-item"><span class="dd-icon">📞</span> Business contact number</div>
+              <div class="dd-item"><span class="dd-icon">📋</span> Business category — dropdown</div>
+              <div class="dd-item"><span class="dd-icon">📝</span> Short description — rich text + AI assist</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-locale', this)">
+              <span class="row-icon">🌍</span>
+              <div class="row-text"><div class="row-label">Locale & ops</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-locale">
+              <div class="dd-item"><span class="dd-icon">💵</span> Default currency — dropdown</div>
+              <div class="dd-item"><span class="dd-icon">🕐</span> Timezone — dropdown</div>
+              <div class="dd-item"><span class="dd-icon">🌎</span> Country — dropdown</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-cadence', this)">
+              <span class="row-icon">📧</span>
+              <div class="row-text"><div class="row-label">Follow-up cadence</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-cadence">
+              <div class="dd-item"><span class="dd-icon">🔢</span> Email cadence — number stepper</div>
+              <div class="dd-item"><span class="dd-icon">📅</span> Cadence units — Days / Weeks dropdown</div>
+              <div class="dd-item"><span class="dd-icon">📊</span> Cadence % for clients with bookings</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-docpin', this)">
+              <span class="row-icon">🔒</span>
+              <div class="row-text"><div class="row-label">Document access PIN</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-docpin">
+              <div class="dd-item"><span class="dd-icon">🔢</span> 4-digit PIN fields</div>
+              <div class="dd-item"><span class="dd-icon">ℹ️</span> Owner-only notice</div>
+            </div>
+          </div>
+
+          <div class="dd-item dd-button" style="margin-top:4px;"><span class="dd-icon">💾</span> Save button</div>
+        </div><!-- /ya-detail-bizdetails -->
+
+
+        <!-- ═══════════════════════════════
+             TEAM
+             ═══════════════════════════ -->
+        <div id="ya-detail-team" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">👥 Team</div>
+
+          <div class="dd-item dd-button has-dropdown" style="cursor:pointer;margin-bottom:8px;" onclick="toggleAddMemberModal()"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">➕</span> Add member</span><span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span></div>
+
+          <div class="mini-table-wrap" style="overflow:auto;max-width:100%;padding-bottom:60px;">
+            <table class="mini-table" style="min-width:900px;">
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Default Workflow Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="width:24px;height:24px;border-radius:50%;background:#E5E7EB;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#6B7280;">AB</span>
+                      Name
+                    </div>
+                  </td>
+                  <td>Phone number</td>
+                  <td style="font-size:11px;color:#9CA3AF;">email@example.com</td>
+                  <td>
+                    <div class="dropdown-wrap" style="position:relative;">
+                      <div class="dd-item has-dropdown" onclick="toggle('ya-tm-role',this)" style="cursor:pointer;padding:4px 8px;">
+                        <span>Role ▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ya-tm-role" style="position:absolute;top:100%;left:0;z-index:10;min-width:160px;">
+                        <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:6px;padding:5px 8px;font-size:11px;background:#F9FAFB;box-sizing:border-box;outline:none;margin-bottom:4px;" placeholder="Search..." />
+                        <div class="dd-item"><span class="dd-icon">○</span> Caseworker</div>
+                        <div class="dd-item"><span class="dd-icon">○</span> Admin</div>
+                        <div class="dd-item"><span class="dd-icon">○</span> Owner</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="dropdown-wrap" style="position:relative;">
+                      <div class="dd-item has-dropdown" onclick="toggle('ya-tm-wfrole',this)" style="cursor:pointer;padding:4px 8px;">
+                        <span>Workflow Role ▾</span>
+                      </div>
+                      <div class="dropdown-panel" id="ya-tm-wfrole" style="position:absolute;top:100%;left:0;z-index:10;min-width:160px;">
+                        <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:6px;padding:5px 8px;font-size:11px;background:#F9FAFB;box-sizing:border-box;outline:none;margin-bottom:4px;" placeholder="Search..." />
+                        <div class="dd-item"><span class="dd-icon">○</span> Role option</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="mini-table-ctrl" style="cursor:pointer;color:#DC2626;background:#FEE2E2;border-color:#FECACA;">Delete</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-label" style="padding-top:4px;">Sortable by name. Owner role is non-editable.</div>
+        </div><!-- /ya-detail-team -->
+
+
+        <!-- ═══════════════════════════════
+             WORKFLOW ROLES
+             ═══════════════════════════ -->
+        <div id="ya-detail-workflowroles" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">🎭 Workflow Roles</div>
+
+          <div class="dd-item dd-button has-dropdown" style="cursor:pointer;margin-bottom:8px;" onclick="toggleAddWfRoleModal()"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">➕</span> Add Workflow Role</span><span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span></div>
+
+          <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Role Title</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="width:24px;cursor:grab;color:#9CA3AF;">⠿</td>
+                  <td>Role title</td>
+                  <td>
+                    <div style="display:flex;gap:6px;">
+                      <span class="mini-table-ctrl ctrl-action" style="cursor:pointer;">Edit</span>
+                      <span class="mini-table-ctrl" style="cursor:pointer;color:#DC2626;background:#FEE2E2;border-color:#FECACA;">Delete</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-label" style="padding-top:4px;">Roles are draggable to reorder. Used as Default Workflow Role assignment on Team page.</div>
+        </div><!-- /ya-detail-workflowroles -->
+
+
+        <!-- ═══════════════════════════════
+             PLANS AND BILLING
+             ═══════════════════════════ -->
+        <div id="ya-detail-billing" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">💳 Plans and Billing</div>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 12px;">
+            <button class="bb-tab bb-tab-active" id="biltab-overview" onclick="bilTab('overview')">Overview</button>
+            <button class="bb-tab" id="biltab-payment" onclick="bilTab('payment')">Payment methods</button>
+            <button class="bb-tab" id="biltab-history" onclick="bilTab('history')">Billing history</button>
+          </div>
+
+          <div id="bilpanel-overview" class="bil-panel">
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('ya-dd-plan-active', this)">
+                <span class="row-icon">⭐</span>
+                <div class="row-text"><div class="row-label">Active plan</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="ya-dd-plan-active">
+                <div class="dd-item"><span class="dd-icon">🏷</span> Plan name badge</div>
+                <div class="dd-item"><span class="dd-icon">📊</span> Feature stats — Leads, Chats, Bytes, Broadcasts, Members, Handbook, Lite, Subscription</div>
+                <div class="dd-item"><span class="dd-icon">📊</span> Session stats — In Person, Online, Charge, Invoices</div>
+                <div class="dd-item dd-button"><span class="dd-icon">⬆️</span> Upgrade button</div>
+              </div>
+            </div>
+            <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Workflow</th>
+                    <th>Pricing</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Workflow name</td>
+                    <td>$ per case</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="bilpanel-payment" class="bil-panel" style="display:none;">
+            <div style="background:#FDFCFB;border:1.5px solid #D6CFC5;border-radius:10px;padding:14px 16px;margin-bottom:4px;">
+              <div style="font-size:14px;font-weight:700;color:#111;">Card brand logo · •••• 1234</div>
+              <div style="font-size:13px;color:#9CA3AF;margin-top:2px;">Expiry MM/YY</div>
+              <div style="margin-top:8px;">
+                <span style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;background:#D1FAE5;color:#059669;">Primary</span>
+              </div>
+              <div style="margin-top:8px;">
+                <div class="dd-item dd-button has-dropdown" style="cursor:pointer;" onclick="toggleEditPaymentModal()"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">✏️</span> Edit</span><span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="bilpanel-history" class="bil-panel" style="display:none;">
+
+            <div class="dd-item dd-button-primary" style="cursor:pointer;margin-bottom:8px;"><span class="dd-icon">⬇️</span> Download as CSV</div>
+
+            <!-- Upcoming -->
+            <div style="font-size:12px;font-weight:700;color:#111;padding:4px 0 6px;">Upcoming</div>
+            <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+              <table class="mini-table" style="min-width:900px;">
+                <thead>
+                  <tr>
+                    <th>Payment ID</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date Paid</th>
+                    <th>Payment Method</th>
+                    <th>View Invoice</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-family:monospace;">ID</td>
+                    <td>Description</td>
+                    <td>$0.00 USD</td>
+                    <td><span style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;background:#FEF3C7;color:#B45309;">Status badge</span></td>
+                    <td style="white-space:nowrap;">Date and time</td>
+                    <td>•••• 1234</td>
+                    <td><a href="#" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">View invoice</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Recent -->
+            <div style="font-size:12px;font-weight:700;color:#111;padding:12px 0 6px;">Recent</div>
+            <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+              <table class="mini-table" style="min-width:900px;">
+                <thead>
+                  <tr>
+                    <th>Payment ID</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Date Paid</th>
+                    <th>Payment Method</th>
+                    <th>View Invoice</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-family:monospace;">ID</td>
+                    <td>Description</td>
+                    <td>$0.00 USD</td>
+                    <td><span style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;background:#FEF3C7;color:#B45309;">Status badge</span></td>
+                    <td style="white-space:nowrap;">Date and time</td>
+                    <td>•••• 1234</td>
+                    <td><a href="#" class="mini-table-ctrl ctrl-action" style="cursor:pointer;text-decoration:none;">View invoice</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div><!-- /ya-detail-billing -->
+
+
+        <!-- ═══════════════════════════════
+             INTEGRATIONS
+             ═══════════════════════════ -->
+        <div id="ya-detail-integrations" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">🔌 Integrations</div>
+
+          <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:10px;padding:4px 8px 8px;margin-bottom:4px;">
+
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('ya-dd-int-row', this)">
+                <span class="row-icon">🔌</span>
+                <div class="row-text"><div class="row-label">Integration row</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel show" id="ya-dd-int-row" data-open="true">
+                <div class="dd-item"><span class="dd-icon">🖼</span> Integration logo</div>
+                <div class="dd-item"><span class="dd-icon">🏷</span> Integration name</div>
+
+                <!-- Status nested -->
+                <div class="dropdown-wrap">
+                  <div class="dd-item has-dropdown" onclick="toggle('ya-dd-int-status', this)">
+                    <span><span class="dd-icon">🔘</span> Status</span>
+                    <span class="chevron" style="font-size:10px;">▾</span>
+                  </div>
+                  <div class="dropdown-panel show" id="ya-dd-int-status" data-open="true">
+                    <div class="dd-item"><span class="dd-icon">🟢</span> Active</div>
+                    <div class="dd-item"><span class="dd-icon">⚫</span> Inactive</div>
+                    <div class="dd-item"><span class="dd-icon">🚫</span> Disabled</div>
+                  </div>
+                </div>
+
+                <!-- Set up states nested -->
+                <div class="dropdown-wrap">
+                  <div class="dd-item has-dropdown" onclick="toggle('ya-dd-int-setup', this)">
+                    <span><span class="dd-icon">⚙️</span> Set up states</span>
+                    <span class="chevron" style="font-size:10px;">▾</span>
+                  </div>
+                  <div class="dropdown-panel show" id="ya-dd-int-setup" data-open="true">
+                    <div class="dd-item"><span class="dd-icon">🔗</span> Connect</div>
+                    <div class="dd-item"><span class="dd-icon">↗️</span> Open</div>
+                    <div class="dd-item"><span class="dd-icon">⚙️</span> Settings</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <div class="note-label" style="padding-top:4px;">Active: CRS, Pacer Efiling, Stripe. Inactive: CourtAPI, Dept of Labor, QuickBooks, USCIS. Disabled: Dept of State.</div>
+        </div><!-- /ya-detail-integrations -->
+
+        <!-- ═══════════════════════════════
+             CUSTOM STATUSES
+             ═══════════════════════════ -->
+        <div id="ya-detail-customstatuses" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">🏷 Custom Statuses</div>
+
+          <div class="dd-item dd-button has-dropdown" style="cursor:pointer;margin-bottom:8px;" onclick="toggleAddStatusModal()"><span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">➕</span> Add Custom Status</span><span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span></div>
+
+          <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Icon</th>
+                  <th>Title</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>🏷</td>
+                  <td>Status title</td>
+                  <td>
+                    <div style="display:flex;gap:6px;">
+                      <span class="mini-table-ctrl ctrl-action" style="cursor:pointer;">Edit</span>
+                      <span class="mini-table-ctrl" style="cursor:pointer;color:#DC2626;background:#FEE2E2;border-color:#FECACA;">Delete</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-label" style="padding-top:4px;">Used to label contacts in workflows (e.g. Retaining, Ready to File, Signed & Paid).</div>
+        </div><!-- /ya-detail-customstatuses -->
+
+
+        <!-- ═══════════════════════════════
+             SMS FOLLOW-UPS
+             ═══════════════════════════ -->
+        <div id="ya-detail-sms" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">💬 SMS Follow-ups</div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-sms-toggle', this)">
+              <span class="row-icon">⏽</span>
+              <div class="row-text"><div class="row-label">Enable toggle</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-sms-toggle">
+              <div class="dd-item"><span class="dd-icon">⏽</span> SMS Follow-ups enabled toggle</div>
+              <div class="dd-item"><span class="dd-icon">💵</span> Cost note — 3¢ per message sent</div>
+            </div>
+          </div>
+
+          <div class="mini-table-wrap" style="overflow:auto;max-width:100%;">
+            <table class="mini-table" style="min-width:820px;">
+              <thead><tr>
+                <th>Person</th><th>To Number</th><th>Sent At</th><th>Type</th><th>Status</th><th>Message</th><th>Related Workflows</th><th>Billing Status</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td>Person name</td>
+                  <td>Phone number</td>
+                  <td>Date and time</td>
+                  <td>Followup / Booking Reminder / Chat Reminder</td>
+                  <td>Status badge</td>
+                  <td><button onclick="toggleSmsMessageModal()" style="background:#F3F0FF;color:#7C3AED;border:1px solid #DDD6FE;border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer;">View message</button></td>
+                  <td><a href="contacts.html" style="background:#F3F0FF;color:#7C3AED;border:1px solid #DDD6FE;border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block;">View workflow(s)</a></td>
+                  <td>Status badge</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-label" style="padding-top:4px;">Read-only log. Sorted newest first. Billing status reflects Stripe charge cycle.</div>
+
+          <!-- SMS View Message Modal -->
+          <div id="sms-message-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);z-index:9998;" onclick="closeSmsMessageModal()"></div>
+          <div id="sms-message-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.18);padding:24px 28px;z-index:9999;min-width:340px;max-width:420px;">
+            <div style="font-weight:600;font-size:15px;margin-bottom:14px;">SMS Message</div>
+            <div style="border:1.5px dashed #D6CFC5;border-radius:10px;background:#FDFCFB;padding:16px;color:#888;font-size:13px;margin-bottom:12px;">Message text</div>
+            <span style="display:inline-block;padding:2px 10px;border-radius:6px;font-size:11px;background:#F3F0FF;color:#7C3AED;border:1px solid #DDD6FE;">Generated by Glade AI</span>
+          </div>
+
+        </div><!-- /ya-detail-sms -->
+
+
+        <!-- ═══════════════════════════════
+             EDIT PROFILE
+             ═══════════════════════════ -->
+        <div id="ya-detail-editprofile" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">🖊 Edit Profile</div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-profile-avatar', this)">
+              <span class="row-icon">🖼</span>
+              <div class="row-text"><div class="row-label">Avatar</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-profile-avatar">
+              <div class="dd-item"><span class="dd-icon">🖼</span> Avatar image — click to upload</div>
+              <div class="dd-item"><span class="dd-icon">ℹ️</span> Note: used in chat as messaging icon</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-profile-name', this)">
+              <span class="row-icon">👤</span>
+              <div class="row-text"><div class="row-label">Your Name</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-profile-name">
+              <div class="dd-item"><span class="dd-icon">🏷</span> Full name field</div>
+              <div class="dd-item dd-button"><span class="dd-icon">💾</span> Save button</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-profile-email', this)">
+              <span class="row-icon">📧</span>
+              <div class="row-text"><div class="row-label">Your Email</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-profile-email">
+              <div class="dd-item"><span class="dd-icon">📧</span> Email address field</div>
+              <div class="dd-item dd-button"><span class="dd-icon">💾</span> Save button</div>
+            </div>
+          </div>
+        </div><!-- /ya-detail-editprofile -->
+
+
+        <!-- ═══════════════════════════════
+             ATTORNEY INFORMATION
+             ═══════════════════════════ -->
+        <div id="ya-detail-attorney" style="display:none;">
+          <div class="sub-section-header" style="background:none;border:none;font-size:13px;color:#111;margin-bottom:8px;">⚖️ Attorney Information</div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-atty-controls', this)">
+              <span class="row-icon">🔧</span>
+              <div class="row-text"><div class="row-label">Controls</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-atty-controls">
+              <div class="dd-item"><span class="dd-icon">📋</span> Select Attorney — dropdown</div>
+              <div class="dd-item dd-button"><span class="dd-icon">➕</span> Add Attorney</div>
+              <div class="dd-item"><span class="dd-icon">✏️</span> Edit Attorney</div>
+              <div class="dd-item dd-destructive"><span class="dd-icon">🗑</span> Delete Attorney</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-atty-personal', this)">
+              <span class="row-icon">👤</span>
+              <div class="row-text"><div class="row-label">Personal information</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-atty-personal">
+              <div class="dd-item"><span class="dd-icon">🏷</span> Name</div>
+              <div class="dd-item"><span class="dd-icon">📧</span> Email</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-atty-phones', this)">
+              <span class="row-icon">📞</span>
+              <div class="row-text"><div class="row-label">Phone numbers</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-atty-phones">
+              <div class="dd-item"><span class="dd-icon">📱</span> Daytime phone</div>
+              <div class="dd-item"><span class="dd-icon">📱</span> Mobile phone</div>
+              <div class="dd-item"><span class="dd-icon">📠</span> Fax number</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-atty-addresses', this)">
+              <span class="row-icon">📍</span>
+              <div class="row-text"><div class="row-label">Addresses</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-atty-addresses">
+              <div class="dd-item"><span class="dd-icon">📬</span> Mailing address — street, city, state, suite, ZIP</div>
+              <div class="dd-item"><span class="dd-icon">📍</span> Physical address — street, city, state, suite, ZIP</div>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <div class="row clickable has-dropdown" onclick="toggle('ya-dd-atty-additional', this)">
+              <span class="row-icon">📋</span>
+              <div class="row-text"><div class="row-label">Additional information</div></div>
+              <span class="chevron">▾</span>
+            </div>
+            <div class="dropdown-panel" id="ya-dd-atty-additional">
+              <div class="dd-item"><span class="dd-icon">🆔</span> USCIS account number</div>
+              <div class="dd-item"><span class="dd-icon">🔢</span> Bar number</div>
+              <div class="dd-item"><span class="dd-icon">🏛</span> Licensing authority</div>
+              <div class="dd-item"><span class="dd-icon">🏢</span> Law firm / organization name</div>
+            </div>
+          </div>
+        </div><!-- /ya-detail-attorney -->
+
+        <!-- ═══════════════════════════════════════════
+             SHARE MODAL
+        ════════════════════════════════════════════ -->
+        <div id="svc-share-overlay" onclick="closeShareModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+        <div id="svc-share-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;border-radius:16px;width:360px;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:0;">
+
+          <!-- Modal header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="font-size:13px;font-weight:700;color:#111;">Share [Service Title]</div>
+              <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL / OVERLAY</span>
+            </div>
+            <button onclick="closeShareModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+          </div>
+
+          <!-- IA anatomy rows -->
+          <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+
+            <div class="row">
+              <span class="row-icon">⬛</span>
+              <div class="row-text">
+                <div class="row-label">QR code</div>
+                <div class="row-sub">Generated from service link</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <span class="row-icon">🏢</span>
+              <div class="row-text">
+                <div class="row-label">Firm name</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <span class="row-icon">🏷</span>
+              <div class="row-text">
+                <div class="row-label">Service title</div>
+              </div>
+            </div>
+
+            <div class="dd-divider" style="margin:4px 0;"></div>
+
+            <div class="dd-item" style="color:#3B82F6;font-weight:600;justify-content:center;"><span class="dd-icon">👁</span> Preview link<span style="margin-left:auto;font-size:11px;color:#3B82F6;">↗</span></div>
+            <div class="dd-item dd-button-primary" style="justify-content:center;"><span class="dd-icon">📋</span> Copy link</div>
+
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════
+             REORDER MODAL
+        ════════════════════════════════════════════ -->
+        <div id="svc-reorder-overlay" onclick="closeReorderModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+        <div id="svc-reorder-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;border-radius:16px;width:360px;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:0;">
+
+          <!-- Modal header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="font-size:13px;font-weight:700;color:#111;">Reorder Services</div>
+              <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL / OVERLAY</span>
+            </div>
+            <button onclick="closeReorderModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+          </div>
+
+          <!-- IA anatomy rows -->
+          <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+
+            <div class="dd-item" style="cursor:grab;"><span class="dd-icon">⠿</span> Service #1 <span style="font-size:10px;color:#aaa;margin-left:4px;">Draggable row</span></div>
+            <div class="dd-item" style="cursor:grab;"><span class="dd-icon">⠿</span> Service #2 <span style="font-size:10px;color:#aaa;margin-left:4px;">Draggable row</span></div>
+            <div class="dd-item" style="cursor:grab;"><span class="dd-icon">⠿</span> Service #3 <span style="font-size:10px;color:#aaa;margin-left:4px;">Draggable row</span></div>
+
+            <div class="dd-divider" style="margin:4px 0;"></div>
+
+            <div class="dd-item dd-button" style="cursor:pointer;"><span class="dd-icon">✕</span> Cancel</div>
+            <div class="dd-item dd-button-primary" style="cursor:pointer;"><span class="dd-icon">💾</span> Save</div>
+
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════
+             CREATE SERVICE MODAL
+        ════════════════════════════════════════════ -->
+        <div id="svc-modal-overlay" onclick="closeSvcModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+        <div id="svc-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;border-radius:16px;width:400px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:0;">
+
+          <!-- Modal header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="font-size:13px;font-weight:700;color:#111;">Create Product or Service</div>
+              <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL / OVERLAY</span>
+            </div>
+            <button onclick="closeSvcModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+          </div>
+
+          <!-- IA anatomy rows -->
+          <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('svc-modal-type',this)">
+                <span class="row-icon">📂</span>
+                <div class="row-text"><div class="row-label">Service type</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="svc-modal-type">
+                <div class="dd-item">🤝 In Person</div>
+                <div class="dd-item">🌐 Remotely</div>
+                <div class="dd-item">💬 Private Chat</div>
+                <div class="dd-item">📅 Consultation</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <span class="row-icon">📝</span>
+              <div class="row-text">
+                <div class="row-label">Description</div>
+                <div class="row-sub">Contextual — changes per selected type</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <span class="row-icon">📅</span>
+              <div class="row-text">
+                <div class="row-label">Scheduling tag</div>
+                <div class="row-sub">Conditional — shown when type requires or supports scheduling</div>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <div class="row clickable has-dropdown" onclick="toggle('svc-modal-video',this)">
+                <span class="row-icon">▶</span>
+                <div class="row-text"><div class="row-label">See video on how it works</div></div>
+                <span class="chevron">▾</span>
+              </div>
+              <div class="dropdown-panel" id="svc-modal-video">
+                <div class="dd-item" style="color:#aaa;font-style:italic;">Embedded video player</div>
+              </div>
+            </div>
+
+            <div class="dd-divider" style="margin:4px 0;"></div>
+
+            <div class="row">
+              <span class="row-icon">🏷</span>
+              <div class="row-text">
+                <div class="row-label">Service title</div>
+                <div class="row-sub">Text input</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <span class="row-icon">🪄</span>
+              <div class="row-text">
+                <div class="row-label">Generate Service Title</div>
+                <div class="row-sub">AI action</div>
+              </div>
+            </div>
+
+            <div class="dd-divider" style="margin:4px 0;"></div>
+
+            <div class="row">
+              <span class="row-icon">✅</span>
+              <div class="row-text">
+                <div class="row-label">Create Service</div>
+                <div class="row-sub">Primary CTA</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+
+  </div><!-- /screen-inner -->
+</div><!-- /screen-outer -->
+
+
+<!-- ═══════════════════════════════════════════
+     GLADE AI MODAL (global)
+════════════════════════════════════════════ -->
+<div id="gladeai-modal-overlay" onclick="toggleGladeAIModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+<div id="gladeai-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;border-radius:16px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:0;">
+
+  <!-- Modal header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">Add Glade AI to my website</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL / OVERLAY</span>
+    </div>
+    <button onclick="toggleGladeAIModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+
+  <!-- IA anatomy rows -->
+  <div style="padding:8px 10px;display:flex;flex-direction:column;gap:4px;">
+
+    <div class="dropdown-wrap">
+      <div class="row clickable has-dropdown" onclick="toggle('gladeai-snippet',this)">
+        <span class="row-icon">🔢</span>
+        <div class="row-text"><div class="row-label">Code snippet</div></div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="dropdown-panel" id="gladeai-snippet">
+        <div class="dd-item"><span class="dd-icon">🌐</span> Script src — Glade widget URL</div>
+        <div class="dd-item"><span class="dd-icon">🏷</span> data-creator-slug — auto from firm slug</div>
+        <div class="dd-item"><span class="dd-icon">🎨</span> data-creator-color — auto from brand color</div>
+      </div>
+    </div>
+
+    <div class="dd-divider" style="margin:4px 0;"></div>
+
+    <div class="dd-item dd-button-primary" style="cursor:pointer;justify-content:center;"><span class="dd-icon">📋</span> Copy the code</div>
+
+  </div>
+</div>
+
+
+<!-- ══ AI AGENT PANELS (slide-in, keyboard-shortcuts style) ══ -->
+
+<!-- Tone of Voice panel -->
+<div id="ai-panel-cmvoice-overlay" onclick="closeAiPanel('cmvoice')" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.2);z-index:100;"></div>
+<div id="ai-panel-cmvoice" style="display:none;position:fixed;top:0;right:0;bottom:0;z-index:101;background:white;width:380px;box-shadow:-8px 0 40px rgba(0,0,0,0.12);overflow-y:auto;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">✏️ Customize Tone of Voice</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">PANEL</span>
+    </div>
+    <button onclick="closeAiPanel('cmvoice')" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+  <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="note-label">Customer Management Agent</div>
+    <div style="font-size:11.5px;color:#666;line-height:1.5;">Describe how the Customer Management Agent should communicate with your clients. This affects AI-generated messages, chat responses, and email drafts.</div>
+    <div>
+      <div style="font-size:11px;font-weight:600;color:#555;margin-bottom:4px;">Tone of voice instructions</div>
+      <div class="bb-input-field" style="border-radius:9px;min-height:120px;color:#BBB;">Write your tone of voice instructions here…</div>
+    </div>
+    <div class="dd-item dd-button-primary" style="cursor:pointer;justify-content:center;font-weight:700;padding:10px;">Save</div>
+  </div>
+</div>
+
+<!-- FAQ panel -->
+<div id="ai-panel-cmfaq-overlay" onclick="closeAiPanel('cmfaq')" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.2);z-index:100;"></div>
+<div id="ai-panel-cmfaq" style="display:none;position:fixed;top:0;right:0;bottom:0;z-index:101;background:white;width:380px;box-shadow:-8px 0 40px rgba(0,0,0,0.12);overflow-y:auto;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">📋 Provide an FAQ</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">PANEL</span>
+    </div>
+    <button onclick="closeAiPanel('cmfaq')" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+  <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="note-label">Customer Management Agent</div>
+    <div style="font-size:11.5px;color:#666;line-height:1.5;">Provide frequently asked questions and answers that the Customer Management Agent can reference when responding to clients.</div>
+    <div>
+      <div style="font-size:11px;font-weight:600;color:#555;margin-bottom:4px;">FAQ content</div>
+      <div class="bb-input-field" style="border-radius:9px;min-height:120px;color:#BBB;">Paste or type your FAQ here…</div>
+    </div>
+    <div class="dd-item dd-button-primary" style="cursor:pointer;justify-content:center;font-weight:700;padding:10px;">Save</div>
+  </div>
+</div>
+
+<!-- Exemption Instructions panel -->
+<div id="ai-panel-exempt-overlay" onclick="closeAiPanel('exempt')" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.2);z-index:100;"></div>
+<div id="ai-panel-exempt" style="display:none;position:fixed;top:0;right:0;bottom:0;z-index:101;background:white;width:380px;box-shadow:-8px 0 40px rgba(0,0,0,0.12);overflow-y:auto;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">➕ Specialized Instructions</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">PANEL</span>
+    </div>
+    <button onclick="closeAiPanel('exempt')" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+  <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="note-label">Exemptions Agent</div>
+    <div style="font-size:11.5px;color:#666;line-height:1.5;">Add specialized instructions for the Exemptions Agent to follow when processing exemption analysis and recommendations.</div>
+    <div>
+      <div style="font-size:11px;font-weight:600;color:#555;margin-bottom:4px;">Exemption instructions</div>
+      <div class="bb-input-field" style="border-radius:9px;min-height:120px;color:#BBB;">Write your exemption instructions here…</div>
+    </div>
+    <div class="dd-item dd-button-primary" style="cursor:pointer;justify-content:center;font-weight:700;padding:10px;">Save</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     EDIT PAYMENT METHOD MODAL
+════════════════════════════════════════════ -->
+<div id="edit-payment-overlay" onclick="closeEditPaymentModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+<div id="edit-payment-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;border-radius:16px;width:400px;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:0;">
+
+  <!-- Modal header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">Edit Payment Method</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL / OVERLAY</span>
+    </div>
+    <button onclick="closeEditPaymentModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+
+  <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+
+    <!-- Current payment method -->
+    <div style="font-size:10px;font-weight:700;color:#aaa;letter-spacing:0.5px;">CURRENT PAYMENT METHOD</div>
+    <div style="background:#F8F7F4;border:1.5px solid #E8E5DF;border-radius:10px;padding:12px 14px;">
+      <div style="font-size:14px;font-weight:600;color:#111;letter-spacing:1px;">•••• •••• •••• XXXX</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+        <span style="font-size:12px;color:#9CA3AF;">MM/YY</span>
+        <span style="font-size:12px;color:#9CA3AF;">·</span>
+        <span style="font-size:12px;color:#9CA3AF;">Logo</span>
+      </div>
+    </div>
+
+    <div class="dd-divider" style="margin:4px 0;"></div>
+
+    <!-- New card input fields -->
+    <div style="font-size:10px;font-weight:700;color:#aaa;letter-spacing:0.5px;">NEW CARD DETAILS</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:9px 12px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Card number" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:9px 12px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Expiration date (MM/YY)" />
+        <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:9px 12px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="CVC" />
+      </div>
+    </div>
+
+    <div class="dd-item dd-button-primary" style="cursor:pointer;justify-content:center;font-weight:700;padding:10px;">Save</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ADD CUSTOM STATUS MODAL
+════════════════════════════════════════════ -->
+<div id="add-status-overlay" onclick="closeAddStatusModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+<div id="add-status-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;border-radius:16px;width:400px;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:0;">
+
+  <!-- Modal header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">Add Custom Status</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL / OVERLAY</span>
+    </div>
+    <button onclick="closeAddStatusModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+
+  <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+    <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:9px 12px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Status name" />
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-size:12px;color:#555;">Colour</span>
+      <div style="width:28px;height:28px;border-radius:8px;background:#3B82F6;border:1.5px solid #E5E7EB;cursor:pointer;"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-size:12px;color:#555;">Icon</span>
+      <select style="border:1.5px solid #E5E7EB;border-radius:9px;padding:6px 10px;font-size:12px;background:#F9FAFB;outline:none;cursor:pointer;">
+        <option>Select icon</option>
+      </select>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#555;cursor:pointer;">
+      <input type="checkbox" style="width:16px;height:16px;accent-color:#3B82F6;cursor:pointer;" /> Use archive behaviour
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#555;cursor:pointer;">
+      <input type="checkbox" style="width:16px;height:16px;accent-color:#3B82F6;cursor:pointer;" /> Disable follow ups
+    </label>
+    <div class="dd-item dd-button-primary" style="cursor:pointer;justify-content:center;font-weight:700;padding:10px;">Add Status</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ADD TEAM MEMBER MODAL
+════════════════════════════════════════════ -->
+<div id="add-member-overlay" onclick="closeAddMemberModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+<div id="add-member-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;border-radius:16px;width:400px;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:0;">
+
+  <!-- Modal header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">Add Team Member</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL / OVERLAY</span>
+    </div>
+    <button onclick="closeAddMemberModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+
+  <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+    <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:9px 12px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Email address" />
+    <select style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:9px 12px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;cursor:pointer;">
+      <option>Select role</option>
+      <option>Caseworker</option>
+      <option>Admin</option>
+    </select>
+    <div class="dd-item dd-button-primary" style="cursor:pointer;justify-content:center;font-weight:700;padding:10px;">Send Invite</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ADD WORKFLOW ROLE MODAL
+════════════════════════════════════════════ -->
+<div id="add-wfrole-overlay" onclick="closeAddWfRoleModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:100;"></div>
+<div id="add-wfrole-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:101;background:white;border-radius:16px;width:400px;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:0;">
+
+  <!-- Modal header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;border-bottom:1px solid #F0EDE8;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:#111;">Add Workflow Role</div>
+      <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;">MODAL / OVERLAY</span>
+    </div>
+    <button onclick="closeAddWfRoleModal()" style="background:none;border:none;font-size:16px;cursor:pointer;color:#999;line-height:1;">✕</button>
+  </div>
+
+  <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+    <input style="width:100%;border:1.5px solid #E5E7EB;border-radius:9px;padding:9px 12px;font-size:12px;background:#F9FAFB;box-sizing:border-box;outline:none;" placeholder="Role title" />
+    <div class="dd-item dd-button-primary" style="cursor:pointer;justify-content:center;font-weight:700;padding:10px;">Add Role</div>
+  </div>
+</div>
+
+<script src="../shared/overlays.js"></script>
+<script src="../shared/nav.js"></script>
+<script>
+  // Add Workflow Role modal
+  // SMS View Message modal
+  function toggleSmsMessageModal() {
+    var o = document.getElementById('sms-message-overlay');
+    var m = document.getElementById('sms-message-modal');
+    var show = o.style.display === 'none';
+    o.style.display = show ? 'block' : 'none';
+    m.style.display = show ? 'block' : 'none';
+  }
+  function closeSmsMessageModal() {
+    document.getElementById('sms-message-overlay').style.display = 'none';
+    document.getElementById('sms-message-modal').style.display = 'none';
+  }
+
+  function toggleAddWfRoleModal() {
+    var o = document.getElementById('add-wfrole-overlay');
+    var m = document.getElementById('add-wfrole-modal');
+    var show = o.style.display === 'none';
+    o.style.display = show ? 'block' : 'none';
+    m.style.display = show ? 'block' : 'none';
+  }
+  function closeAddWfRoleModal() {
+    document.getElementById('add-wfrole-overlay').style.display = 'none';
+    document.getElementById('add-wfrole-modal').style.display = 'none';
+  }
+
+  // Add Team Member modal
+  function toggleAddMemberModal() {
+    var o = document.getElementById('add-member-overlay');
+    var m = document.getElementById('add-member-modal');
+    var show = o.style.display === 'none';
+    o.style.display = show ? 'block' : 'none';
+    m.style.display = show ? 'block' : 'none';
+  }
+  function closeAddMemberModal() {
+    document.getElementById('add-member-overlay').style.display = 'none';
+    document.getElementById('add-member-modal').style.display = 'none';
+  }
+
+  // Add Custom Status modal
+  function toggleAddStatusModal() {
+    var o = document.getElementById('add-status-overlay');
+    var m = document.getElementById('add-status-modal');
+    var show = o.style.display === 'none';
+    o.style.display = show ? 'block' : 'none';
+    m.style.display = show ? 'block' : 'none';
+  }
+  function closeAddStatusModal() {
+    document.getElementById('add-status-overlay').style.display = 'none';
+    document.getElementById('add-status-modal').style.display = 'none';
+  }
+
+  // Edit Payment Method modal
+  function toggleEditPaymentModal() {
+    var o = document.getElementById('edit-payment-overlay');
+    var m = document.getElementById('edit-payment-modal');
+    var show = o.style.display === 'none';
+    o.style.display = show ? 'block' : 'none';
+    m.style.display = show ? 'block' : 'none';
+  }
+  function closeEditPaymentModal() {
+    document.getElementById('edit-payment-overlay').style.display = 'none';
+    document.getElementById('edit-payment-modal').style.display = 'none';
+  }
+
+  // AI Agent panel open/close
+  function openAiPanel(id) {
+    document.getElementById('ai-panel-' + id + '-overlay').style.display = 'block';
+    document.getElementById('ai-panel-' + id).style.display = 'block';
+  }
+  function closeAiPanel(id) {
+    document.getElementById('ai-panel-' + id + '-overlay').style.display = 'none';
+    document.getElementById('ai-panel-' + id).style.display = 'none';
+  }
+
+  function toggleSvcModal() {
+    document.getElementById('svc-modal').style.display = 'block';
+    document.getElementById('svc-modal-overlay').style.display = 'block';
+  }
+  function closeSvcModal() {
+    document.getElementById('svc-modal').style.display = 'none';
+    document.getElementById('svc-modal-overlay').style.display = 'none';
+  }
+
+  function toggleShareModal() {
+    document.getElementById('svc-share-modal').style.display = 'block';
+    document.getElementById('svc-share-overlay').style.display = 'block';
+  }
+  function closeShareModal() {
+    document.getElementById('svc-share-modal').style.display = 'none';
+    document.getElementById('svc-share-overlay').style.display = 'none';
+  }
+
+  function toggleReorderModal() {
+    document.getElementById('svc-reorder-modal').style.display = 'block';
+    document.getElementById('svc-reorder-overlay').style.display = 'block';
+  }
+  function closeReorderModal() {
+    document.getElementById('svc-reorder-modal').style.display = 'none';
+    document.getElementById('svc-reorder-overlay').style.display = 'none';
+  }
+
+  function svcDetail(id, el) {
+    document.querySelectorAll('[id^="svc-detail-"]').forEach(p => p.style.display = 'none');
+    document.getElementById('svc-detail-empty').style.display = 'none';
+    const target = document.getElementById('svc-detail-' + id);
+    if (target) target.style.display = 'block';
+    document.querySelectorAll('#svc-list .row.clickable').forEach(r => r.classList.remove('svc-row-active'));
+    if (el) el.classList.add('svc-row-active');
+  }
+
+
+
+  // ══════════════════════════════════════════
+  // BUILDING BLOCKS
+  // ══════════════════════════════════════════
+
+  function bbTab(name) {
+    document.querySelectorAll('.bb-tab[id^="bbtab-"]').forEach(t => t.classList.remove('bb-tab-active'));
+    const activeTab = document.getElementById('bbtab-' + name);
+    if (activeTab) activeTab.classList.add('bb-tab-active');
+    document.querySelectorAll('.bb-panel').forEach(p => p.classList.remove('bb-panel-active'));
+    const panel = document.getElementById('bbpanel-' + name);
+    if (panel) panel.classList.add('bb-panel-active');
+    document.querySelectorAll('.bb-detail-panel').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.bb-list-item').forEach(i => i.classList.remove('bb-selected'));
+    const empty = document.getElementById('bb-item-empty');
+    if (empty) empty.style.display = 'block';
+    if (panel) {
+      const firstItem = panel.querySelector('.row.clickable[onclick*="bbDetail"]');
+      if (firstItem) {
+        const attr = firstItem.getAttribute('onclick');
+        if (attr) {
+          const tm = attr.match(/toggle\('([^']+)'/);
+          if (tm) {
+            const ap = document.getElementById(tm[1]);
+            if (ap) { ap.classList.add('show'); firstItem.classList.add('open'); }
+          }
+          const dm = attr.match(/bbDetail\('([^']+)','([^']+)'/);
+          if (dm) bbDetail(dm[1], dm[2], firstItem);
+        }
+      }
+    }
+  }
+
+  function bbDetail(type, id, el) {
+    document.querySelectorAll('.bb-list-item').forEach(i => i.classList.remove('bb-selected'));
+    if (el) el.classList.add('bb-selected');
+    document.querySelectorAll('.bb-detail-panel').forEach(p => p.style.display = 'none');
+    const empty = document.getElementById('bb-item-empty');
+    if (empty) empty.style.display = 'none';
+    const target = document.getElementById('bb-detail-' + type + '-' + id);
+    if (target) target.style.display = 'block';
+  }
+
+  function bbSubTab(panelId, tabName, btnEl) {
+    btnEl.parentElement.querySelectorAll('.bb-tab').forEach(t => t.classList.remove('bb-tab-active'));
+    btnEl.classList.add('bb-tab-active');
+    const settingsEl = document.getElementById('bb-sub-' + panelId + '-settings');
+    const previewEl  = document.getElementById('bb-sub-' + panelId + '-preview');
+    if (settingsEl) settingsEl.style.display = tabName === 'settings' ? 'block' : 'none';
+    if (previewEl)  previewEl.style.display  = tabName === 'preview'  ? 'block' : 'none';
+  }
+
+  // ══════════════════════════════════════════
+  // YOUR ACCOUNT
+  // ══════════════════════════════════════════
+
+  function yaDetail(name, rowEl) {
+    document.querySelectorAll('[id^="ya-detail-"]').forEach(p => p.style.display = 'none');
+    document.getElementById('ya-detail-empty').style.display = 'block';
+    // Class-only active state — no inline style
+    document.querySelectorAll('#section-youraccount .row.ya-active').forEach(r => r.classList.remove('ya-active'));
+    const panel = document.getElementById('ya-detail-' + name);
+    if (panel) {
+      panel.style.display = 'flex';
+      document.getElementById('ya-detail-empty').style.display = 'none';
+    }
+    if (rowEl) rowEl.classList.add('ya-active');
+    if (name === 'buildingblocks') bbTab('ctt');
+    if (name === 'services') {
+      setTimeout(() => {
+        const firstSvc = document.querySelector('#svc-list .row.clickable[onclick*="svcDetail"]');
+        if (firstSvc) {
+          const m = firstSvc.getAttribute('onclick').match(/svcDetail\('([^']+)'/);
+          if (m) svcDetail(m[1], firstSvc);
+        }
+      }, 0);
+    }
+    if (name === 'billing') bilTab('overview');
+  }
+
+  function bilTab(name) {
+    document.querySelectorAll('.bil-panel').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('[id^="biltab-"]').forEach(t => t.classList.remove('bb-tab-active'));
+    const panel = document.getElementById('bilpanel-' + name);
+    if (panel) panel.style.display = 'flex';
+    const tab = document.getElementById('biltab-' + name);
+    if (tab) tab.classList.add('bb-tab-active');
+  }
+
+  function toggleGladeAIModal() {
+    const overlay = document.getElementById('gladeai-modal-overlay');
+    const modal   = document.getElementById('gladeai-modal');
+    const show = overlay.style.display === 'none' || overlay.style.display === '';
+    overlay.style.display = show ? 'block' : 'none';
+    modal.style.display   = show ? 'block' : 'none';
+  }
+
+  // ── DOMContentLoaded init ──
+  document.addEventListener('DOMContentLoaded', function() {
+    yaDetail('aiagents', document.getElementById('ya-row-aiagents'));
+  });
+</script>
+
+</body>
+</html>
