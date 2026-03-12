@@ -7,8 +7,11 @@
   <link rel="stylesheet" href="../shared/styles.css">
 </head>
 <body>
+<script src="../shared/trail.js"></script>
+<script src="../shared/tour.js"></script>
 
 <div class="page-header"><div class="logo-row"><div class="logo">G</div><h1 id="page-title">Glade — Home Screen Map</h1></div><div class="hint">click dropdowns &#9662; to expand</div></div>
+
 
 <div class="screen-outer">
 
@@ -56,7 +59,7 @@
           <span style="font-size:9px;font-weight:700;letter-spacing:0.4px;color:#8B5CF6;background:#EDE9FF;border:1px solid #C4B5FD;border-radius:4px;padding:2px 6px;flex-shrink:0;">MODAL</span>
         </div>
 
-        <div class="dd-item dd-button has-dropdown" onclick="openInitiateCaseModal()">
+        <div id="initiate-case-btn" class="dd-item dd-button has-dropdown" onclick="openInitiateCaseModal()">
           <span style="display:flex;align-items:center;gap:6px;"><span class="dd-icon">⚡</span> Initiate Case
             <span style="font-size:9px;font-weight:700;color:#aaa;background:#F0EDE8;border-radius:4px;padding:2px 5px;">C</span>
           </span>
@@ -1125,6 +1128,7 @@
     document.getElementById('ic-ctx-tab-bankruptcy').style.color = variant === 'bankruptcy' ? '#5B21B6' : '#555';
   }
 </script>
+
 
 </body>
 </html>

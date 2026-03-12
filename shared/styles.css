@@ -624,3 +624,159 @@ body {
 .stat-change { font-size: 10px; font-weight: 600; font-family: 'DM Mono', monospace; }
 .stat-change-up { color: #16A34A; }
 .stat-change-down { color: #DC2626; }
+
+/* ══════════════════════════════════════════
+   PERSONA TRAIL BAR
+   Persistent horizontal stage indicator for
+   the filing-paralegal petition-prep journey.
+══════════════════════════════════════════ */
+.trail-bar {
+  display: flex;
+  align-items: center;
+  padding: 10px 24px;
+  background: white;
+  border-bottom: 1.5px solid #E8E5DF;
+  gap: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 250;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.trail-bar-spacer {
+  height: 52px;
+}
+.trail-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #999;
+  transition: background 0.12s, color 0.12s;
+  cursor: default;
+  flex-shrink: 0;
+}
+a.trail-node, .trail-node[data-stage], .trail-node.trail-link { cursor: pointer; }
+a.trail-node:hover, .trail-node[data-stage]:hover, .trail-node.trail-link:hover { background: #F8F7F4; color: #555; }
+.trail-node.trail-active {
+  background: #EDE9FF;
+  border: 1.5px solid #C4B5FD;
+  color: #5B21B6;
+  font-weight: 700;
+}
+.trail-node-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'DM Mono', monospace;
+  background: #F0EDE8;
+  color: #999;
+  flex-shrink: 0;
+}
+.trail-active .trail-node-num {
+  background: #7C3AED;
+  color: white;
+}
+.trail-connector {
+  flex: 1;
+  min-width: 12px;
+  height: 2px;
+  background: #E8E5DF;
+}
+.trail-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: #BBB;
+  letter-spacing: 0.5px;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+/* ── Flow selector dropdown ── */
+.trail-flow-selector {
+  position: relative;
+  flex-shrink: 0;
+  margin-right: 20px;
+}
+.trail-flow-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: #888;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+  white-space: nowrap;
+  user-select: none;
+}
+.trail-flow-trigger:hover {
+  background: #F8F7F4;
+  border-color: #E8E5DF;
+}
+.trail-flow-trigger .trail-flow-arrow {
+  font-size: 7px;
+  color: #AAA;
+  transition: transform 0.15s;
+}
+.trail-flow-trigger.open .trail-flow-arrow {
+  transform: rotate(180deg);
+}
+.trail-flow-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 180px;
+  background: white;
+  border: 1px solid #E8E5DF;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+  z-index: 300;
+  padding: 6px 0;
+  font-family: 'DM Sans', sans-serif;
+}
+.trail-flow-menu.open { display: block; }
+.trail-flow-option {
+  padding: 8px 14px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.1s;
+}
+.trail-flow-option:hover { background: #F8F7F4; }
+.trail-flow-option.active {
+  color: #5B21B6;
+  font-weight: 600;
+}
+.trail-flow-option.active::after {
+  content: '✓';
+  font-size: 11px;
+  color: #7C3AED;
+}
+.trail-flow-option.disabled {
+  color: #C4C0B8;
+  cursor: default;
+  pointer-events: none;
+}
+.trail-flow-option.disabled:hover { background: transparent; }
